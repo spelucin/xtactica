@@ -1,0 +1,19 @@
+# Build output
+dist/
+.astro/
+.cache/
+
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Logs & OS artifacts
+npm-debug.log*
+.DS_Store
+*:Zone.Identifier
+
+# Environment
+.env
+.env.*
