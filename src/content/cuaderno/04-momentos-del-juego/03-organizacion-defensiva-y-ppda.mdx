@@ -1,0 +1,216 @@
+---
+chapterNumber: 4
+chapterCode: "04"
+chapterTitle: "Los 4 momentos del juego y balón parado"
+sheetOrder: "4.3"
+title: "Organización defensiva: presión, bloques y PAdj"
+summary: "Cómo medir altura de bloque, intensidad real de presión (PPDA) y recuperaciones altas sin caer en la ilusión de volumen defensivo, aplicando ajuste por posesión (PAdj) en Camerún 1–1 Guinea."
+metrics:
+  - "Bloques alto / medio / bajo"
+  - "PPDA (umbral x ≥ 48)"
+  - "Altura media defensiva"
+  - "Recuperaciones altas (x ≥ 80)"
+  - "Ajuste por posesión (PAdj)"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Camerún 1–1 Guinea (match_id 3920389)"
+    detail: "AFCON 2023 (2024-01-15). PPDA global y por tramos de 15', altura defensiva en 120×80, recuperaciones altas y ajuste PAdj colectivo e individual."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Colin Trainor (2014) · Defensive Metrics: Measuring the Intensity of a High Press (PPDA)"
+    detail: "Definición original del umbral del 60% del campo adelantado (x ≥ 48 en 120×80) en StatsBomb."
+    url: "https://statsbomb.com/articles/soccer/defensive-metrics-measuring-the-intensity-of-a-high-press/"
+  - type: "theory"
+    label: "Marek Kwiatkowski & Ted Knutson (2014) · Possession-Adjusted Defensive Stats (PAdj)"
+    detail: "Fundamento estadístico para corregir entradas, intercepciones y acciones defensivas según el tiempo que el equipo pasa sin balón."
+  - type: "theory"
+    label: "René Marić (Spielverlagerung) · Cover Shadows & Pressing Traps"
+    detail: "Teoría táctica de sombras de cobertura, disparadores de presión y orientación hacia bandas."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { PressingBlockExplorer } from '../../../components/interactive/PressingBlockExplorer';
+
+<AnalystQuestion>
+  Al terminar un encuentro, los tres jugadores con más entradas, despejes e intercepciones suelen
+  pertenecer al equipo que defendió encerrado cerca de su área con menos del 30% de posesión. Si
+  tomamos esas cifras brutas al pie de la letra, confundiremos estar sometido con defender bien.
+  ¿Dónde, cómo y con qué intensidad real intenta recuperar el balón un equipo sin posesión?
+</AnalystQuestion>
+
+## Geometría del bloque, disparadores y sombras de cobertura
+
+En fase de **organización defensiva**, el equipo sin balón elige una altura de intervención —**bloque
+alto** (presión sobre salida en $x \ge 60$), **bloque medio** (contención compacta alrededor de la
+divisoria) o **bloque bajo** (protección del área y reducción del espacio a la espalda)— y coordina
+cuatro mecanismos tácticos:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Activación" title="Disparadores de presión (Pressing Triggers)" tone="green">
+    Señales acordadas para saltar en bloque: un pase hacia la banda donde la línea de cal limita al
+    receptor a 180°, un control defectuoso de espaldas, un pase atrás hacia el central débil o al
+    arquero. Permiten coordinar el salto colectivo sin romper distancias entre líneas.
+  </EditorialCard>
+  <EditorialCard kicker="Geometría invisible" title="Sombras de cobertura (Cover Shadows)">
+    Al acosar al poseedor con un ángulo diagonal, el defensor bloquea simultáneamente la línea de pase
+    hacia un receptor situado detrás de su espalda (<a href="/glosario?q=Sombra+de+cobertura">sombra de cobertura</a>).
+    Un solo delantero bien perfilado anula al poseedor y al pivote rival a la vez sin figurar en la
+    tabla de intercepciones.
+  </EditorialCard>
+</EditorialDeck>
+
+## Cuantificar la defensa sobre `120×80`: `PPDA`, altura defensiva y recuperaciones altas
+
+Para traducir el comportamiento sin balón a métricas auditables se combinan tres indicadores espaciales
+definidos sobre el plano `120×80`:
+
+<SpecLedger>
+  <SpecRow term="PPDA (umbral 60%)" badge="x ≥ 48" tone="green">
+    Formulado por Colin Trainor (2014), <a href="/glosario?q=PPDA">PPDA</a> divide los pases rivales
+    completados en su propio 60% del campo ($x_{\text{rival}} \le 72$) entre las acciones defensivas
+    propias (entradas, intercepciones y faltas) en el 60% más adelantado ($x \ge 48$). Valores bajos
+    (p. ej. <code>&lt; 9</code>) señalan presión intensa; valores altos (<code>&gt; 15</code>) indican
+    espera pasiva en bloque medio o bajo.
+  </SpecRow>
+  <SpecRow term="Altura media defensiva" badge="Eje x">
+    Promedio (o mediana) de la coordenada $x$ de todas las presiones, entradas, intercepciones,
+    bloqueos y recuperaciones del equipo. Diferencia un bloque que defiende en campo contrario
+    ($x \approx 58\text{–}62$) de uno hundido cerca de su área ($x \approx 38\text{–}44$).
+  </SpecRow>
+  <SpecRow term="Recuperaciones altas" badge="x ≥ 80" tone="green">
+    Robos e intercepciones logradas dentro del último tercio rival (<a href="/glosario?q=Recuperacion+alta">high turnovers</a>),
+    registrando cuántas derivan en remate en los 15 segundos posteriores. Miden si la presión alta es
+    productiva o simplemente desgasta al bloque.
+  </SpecRow>
+</SpecLedger>
+
+La expresión formal de `PPDA` y del ajuste proporcional por posesión (`PAdj`) se define así:
+
+$$\text{PPDA} = \frac{\text{Pases rivales completados en su } 60\% \; (x_{\text{rival}} \le 72)}{\text{Entradas} + \text{Intercepciones} + \text{Faltas en } x \ge 48}$$
+
+$$\text{Acciones}_{\text{PAdj}} = \text{Acciones}_{\text{brutas}} \times \frac{50}{\text{Posesión rival (\%)}}$$
+
+<div class="xt-formula-key">
+  <p>
+    Un $\text{PPDA}$ menor indica presión más agresiva en campo rival; el factor $50 / \text{Posesión rival}$
+    normaliza el volumen defensivo a un escenario neutro de $50\%$ de tenencia contraria.
+  </p>
+</div>
+
+## Regla de datos integrada: normalización `p90` y ajuste por posesión (`PAdj`)
+
+Mientras el ataque depende de cuánta pelota tienes, **el volumen defensivo bruto depende de cuánta
+pelota tiene el rival**. Un defensa central de un equipo con 26% de posesión pasa casi tres veces más
+tiempo defendiendo que un central de un conjunto con 74% de posesión; por pura exposición, el primero
+liderará siempre entradas, bloqueos y despejes brutos (y por 90 minutos `p90`). El{' '}
+<a href="/glosario?q=PAdj">ajuste por posesión (PAdj)</a> reescala todas las acciones defensivas a un
+escenario neutral de 50% de posesión rival, permitiendo comparar actividad defensiva por unidad de
+tiempo real sin balón.
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Leer un <code>PPDA</code> bajo como sinónimo automático de «buena defensa»:</strong> un
+      equipo puede saltar sin coordinación con <code>PPDA 6.5</code> y quedar partido a su espalda en
+      cada envío directo. <em>Mitigación:</em> cruzar siempre <code>PPDA</code> con recuperaciones
+      altas, tiros concedidos y <code>xG</code> permitido tras superar la primera línea.
+    </li>
+    <li>
+      <strong>Comparar defensores con cifras brutas o solo <code>p90</code>:</strong> sin ajustar por
+      posesión rival, los radares defensivos castigan sistemáticamente a zagueros de equipos
+      dominantes. <em>Mitigación:</em> aplicar <code>PAdj</code> tanto al total colectivo como al
+      ranking individual.
+    </li>
+    <li>
+      <strong>Ignorar la ceguera del <em>event data</em> ante el posicionamiento perfecto:</strong> si
+      un mediocentro cierra con su sombra de cobertura el pase interior y obliga al rival a reiniciar
+      con el arquero, el evento defensivo nunca se registra. <em>Mitigación:</em> complementar con
+      video y, cuando existe, datos de <em>tracking</em>.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: `Camerún 1–1 Guinea` (AFCON 2023)
+
+El estreno del Grupo C de la Copa Africana de Naciones 2023 (`match_id 3920389`, 15 de enero de 2024)
+opone dos planes defensivos extremos y demuestra en vivo cómo `PAdj` invierte por completo el ranking
+individual:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Selección</th>
+        <th class="is-num">Posesión</th>
+        <th class="is-num">PPDA (pases/acc.)</th>
+        <th class="is-num">Altura def. (x)</th>
+        <th class="is-num">Recup. altas (→ tiro ≤15 s)</th>
+        <th class="is-num">Acc. brutas</th>
+        <th class="is-num">Factor PAdj</th>
+        <th class="is-num">Acc. PAdj</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <EntityMark id="cameroon" />
+        </td>
+        <td class="is-num">74.2%</td>
+        <td class="is-num"><strong>6.39</strong> (115/18)</td>
+        <td class="is-num"><strong>60.0 yd</strong></td>
+        <td class="is-num"><strong>16</strong> (5)</td>
+        <td class="is-num">40</td>
+        <td class="is-num">×1.94</td>
+        <td class="is-num"><strong>77.5</strong></td>
+      </tr>
+      <tr>
+        <td>
+          <EntityMark id="guinea" />
+        </td>
+        <td class="is-num">25.8%</td>
+        <td class="is-num">25.20 (252/10)</td>
+        <td class="is-num">41.2 yd</td>
+        <td class="is-num">6 (4)</td>
+        <td class="is-num"><strong>66</strong></td>
+        <td class="is-num">×0.67</td>
+        <td class="is-num">44.5</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Camerún sostuvo el bloque **18.8 yardas más arriba** (`x = 60.0` vs. `41.2`), asfixió la salida
+guineana con un **PPDA de 6.39** (llegando a un pico de `2.9` entre los minutos `30–45+'`) y forzó
+**16 recuperaciones altas** (`5` terminaron en remate en menos de 15 segundos). Guinea, condicionada
+además por proteger el resultado con un bloque compacto (`PPDA 25.20`, sin acciones defensivas en
+`x ≥ 48` durante el tramo `15–30'`), registró **66** acciones defensivas brutas frente a **40** de
+Camerún. Sin embargo, al ajustar por posesión rival (`25.8%` vs. `74.2%`), el ranking **se da la
+vuelta por completo**: **Darlin Yongwa** (`8` brutas → **`15.5 PAdj`**) y **Frank Anguissa** (`6` →
+**`11.6 PAdj`**) superan ampliamente a los líderes brutos guineanos (**Mouctar Diakhaby** `11` →
+`7.4 PAdj`, **Aguibou Camara** `10` → `6.7 PAdj`, **Julian Jeanvier** `10` → `6.7 PAdj`).
+
+<FigureFrame
+  figureNumber="Figura 4.3"
+  caption="Mapa defensivo con el umbral PPDA (x = 48), comparación directa de alturas de bloque (línea activa vs. rival) y capas filtrables; debajo, inversión individual Bruto vs. PAdj junto al PPDA por tramos de 15 minutos."
+  source="StatsBomb Open Data · AFCON 2023 · match_id 3920389"
+>
+  <PressingBlockExplorer client:visible />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  Traduce siempre el <strong>PPDA</strong> y la <strong>altura defensiva</strong> del rival en una
+  regla concreta de salida de balón: ante un bloque que presiona con <code>PPDA &lt; 8</code> y altura
+  en <code>x ≈ 60</code> (como Camerún aquí), intentar salir en corto por el lado cerrado regala
+  recuperaciones altas en tu propio tercio; conviene atraer su primera línea por dentro para saltar
+  con pase directo a la espalda o girar hacia el lado débil. Frente a un bloque de espera con{' '}
+  <code>PPDA &gt; 20</code>, el reto no es evitar pérdidas atrás sino generar superioridades entre
+  líneas sin caer en centros precipitados.
+</DressingRoomTakeaway>

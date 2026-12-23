@@ -1,0 +1,217 @@
+---
+chapterNumber: 4
+chapterCode: "04"
+chapterTitle: "Los 4 momentos del juego y balón parado"
+sheetOrder: "4.5"
+title: "Balón parado (ABP) y contaminación de datasets"
+summary: "Cuánto xG y goles produce el balón parado en una temporada completa (ISL 2021/22, 115 PJ), eficiencia por zona y perfil de córner, y por qué separar juego abierto de ABP es obligatorio para no contaminar ningún análisis."
+metrics:
+  - "Córners (cerrado / abierto / corto)"
+  - "Tiros libres directos vs. indirectos"
+  - "Retención en saques de banda"
+  - "Zonas del área ABP"
+  - "Separación juego abierto vs. ABP"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Corpus Indian Super League 2021/22 (115 PJ) + Odisha 2–2 Chennaiyin (match_id 3817880)"
+    detail: "1,117 córners, 965 tiros libres ofensivos, 2,538 saques de banda ofensivos y 43 secuencias ABP del partido destacado sobre StatsBomb 120×80."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "StatsBomb Set Piece Research · Twenty3 · The Analyst"
+    detail: "Eficiencia comparada de córners cerrados (inswingers), abiertos (outswingers) y en corto; marcaje zonal, individual y mixto."
+  - type: "theory"
+    label: "Thomas Grønnemark · Throw-in Analytics & Retention Frameworks"
+    detail: "Importancia táctica de la retención en saques de banda ofensivos y generación de segundas jugadas en el último tercio."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { SetPieceExplorer } from '../../../components/interactive/SetPieceExplorer';
+
+<AnalystQuestion>
+  El balón parado es el único momento del fútbol donde el juego se detiene por completo y el cuerpo
+  técnico controla la posición inicial exacta de sus diez jugadores de campo. Sin embargo, muchos
+  clubes siguen tratándolo como un añadido menor del viernes. ¿Dónde se genera o se regala{' '}
+  <code>xG</code> en acciones a balón parado, y por qué mezclarlo con el juego abierto arruina las
+  métricas de los capítulos anteriores?
+</AnalystQuestion>
+
+## Anatomía táctica de las acciones a balón parado (ABP)
+
+Las <a href="/glosario?q=Acciones+a+balon+parado">acciones a balón parado (ABP)</a> agrupan tres
+familias operativas en el último tercio, cada una con una geometría y un retorno esperado distinto:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="ABP 01 · Córners" title="Cerrado, abierto y en corto" tone="green">
+    El <strong>cerrado (<em>inswinger</em>)</strong> curva hacia la portería y exige una salida aérea
+    decisiva del arquero; el <strong>abierto (<em>outswinger</em>)</strong> aleja el balón del portero
+    para habilitar llegadas en carrera hacia el punto de penal; el <strong>envío en corto</strong>{' '}
+    busca alterar el ángulo del bloque defensor y atacar la frontal o el segundo palo.
+  </EditorialCard>
+  <EditorialCard kicker="ABP 02 · Tiros libres" title="Directos vs. laterales / indirectos">
+    Los remates directos a puerta suelen ofrecer una conversión baja salvo especialistas muy concretos
+    y distancias menores a 25 yardas. En cambio, los <strong>tiros libres laterales e indirectos</strong>{' '}
+    colgados al área generan varias veces más <code>xG</code> acumulado a lo largo de una temporada.
+  </EditorialCard>
+  <EditorialCard kicker="ABP 03 · Saques de banda" title="Retención y progresión oculta">
+    El saque de banda en campo contrario ($x \ge 70$) es la situación de reinicio más frecuente del
+    partido. Mantener la posesión tras el primer contacto y atacar el espacio inmediato por dentro
+    sostiene el <code>Field Tilt</code> y produce goles directos que rara vez se entrenan.
+  </EditorialCard>
+</EditorialDeck>
+
+En defensa de córners y faltas laterales, los equipos eligen entre tres esquemas de vigilancia:
+**marcaje zonal** (cada defensor protege una microzona clave —primer palo, área chica, punto de
+penal— y ataca el balón que entra ahí), **marcaje individual** (emparejamiento hombre a hombre) o
+**marcaje mixto** (el estándar de élite actual: 3–4 jugadores en zona protegiendo el pasillo de 6
+yardas y 4–5 marcadores fijando a los mejores rematadores rivales).
+
+## Regla de datos integrada: contaminación de datasets (juego abierto vs. ABP)
+
+Este capítulo cierra el arco metodológico del cuaderno respondiendo una regla aplicada desde el
+Capítulo 2: **juego abierto y balón parado son dos deportes estadísticos distintos y nunca deben
+mezclarse en un mismo cálculo**.
+
+<SpecLedger>
+  <SpecRow term="Por qué se excluyó ABP en Cap. 2 y 3" badge="Integridad espacial">
+    Si dejas los córners dentro de una red de pases o un mapa de calor individual, los centrales
+    aparecen arrastrados hacia $x &gt; 105$ y el lateral que ejecuta saques de banda queda pegado a la
+    cal en $(120, 0)$ o $(120, 80)$, destruyendo las coordenadas reales de su rol.
+  </SpecRow>
+  <SpecRow term="La trampa de play_pattern en StatsBomb" badge="32.7% vs. 57.1%" tone="red">
+    En StatsBomb Open Data, el campo <code>play_pattern</code> (p. ej. <code>From Throw In</code> o{' '}
+    <code>From Free Kick</code>) permanece pegado a <em>toda la posesión</em> aunque pasen 35 segundos
+    y 10 pases después de un saque en campo propio. En el corpus de 115 partidos de la ISL 2021/22,
+    confiar ciegamente en <code>play_pattern</code> infla el peso del ABP del{' '}
+    <strong>32.7%</strong> real (ventana directa ≤12 s tras córner/TL ofensivo y ≤10 s tras saque
+    ofensivo) hasta un falso <strong>57.1%</strong> de los goles sin penal (y de{' '}
+    <strong>32.0%</strong> a <strong>55.1%</strong> en <code>npxG</code>).
+  </SpecRow>
+</SpecLedger>
+
+La atribución limpia separa siempre el rendimiento de un equipo en dos carriles independientes:
+
+$$\text{Balance total de } xG = \big(xG_{\text{juego abierto}}^{\text{favor}} - xG_{\text{juego abierto}}^{\text{contra}}\big) + \big(xG_{\text{ABP}}^{\text{favor}} - xG_{\text{ABP}}^{\text{contra}}\big)$$
+
+<div class="xt-formula-key">
+  <p>
+    Separar ambos términos evita atribuir al ataque posicional un superávit que proviene en realidad de
+    córners y tiros libres, y permite diagnosticar qué carril sostiene los resultados del equipo.
+  </p>
+</div>
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Usar <code>play_pattern</code> bruto sin corte temporal ni espacial:</strong> atribuye
+      goles de ataque posicional largo a un saque de banda inocuo en campo propio.{' '}
+      <em>Mitigación:</em> exigir siempre una ventana temporal directa (≤12 s para córner/TL desde
+      $x \ge 60$ y ≤10 s para saque ofensivo desde $x \ge 70$).
+    </li>
+    <li>
+      <strong>Juzgar una pizarra de ABP con la muestra de 3 o 4 partidos:</strong> la tasa media de
+      gol por córner ronda apenas 3–4% (~3–4 goles cada 100 envíos). Evaluar un bloqueador o un
+      ejecutor por goles en 15 córners es ruido puro. <em>Mitigación:</em> evaluar por{' '}
+      <code>xG / 100 córners</code> y tasa de primer contacto / remate en muestras de temporada.
+    </li>
+    <li>
+      <strong>No auditar la transición defensiva tras córner a favor:</strong> enviar a demasiados
+      jugadores al remate sin proteger la frontal convierte tus propios córners en contraataques
+      rivales de alto <code>xG</code>. <em>Mitigación:</em> medir también el <code>xG</code> concedido
+      en los 15 s posteriores a cada ABP a favor.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: Corpus `ISL 2021/22` (`115` PJ) y `Odisha 2–2 Chennaiyin`
+
+Analizar una liga masculina completa de **115 partidos** (`Indian Super League 2021/22`, StatsBomb
+Open Data) elimina el ruido de un partido aislado y muestra exactamente cuánto pesa cada canal ABP:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Canal de finalización (115 PJ · atribución estricta)</th>
+        <th class="is-num">Remates</th>
+        <th class="is-num">Goles</th>
+        <th class="is-num">xG acumulado</th>
+        <th class="is-num">xG / remate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Juego abierto</strong></td>
+        <td class="is-num">1,971</td>
+        <td class="is-num">212</td>
+        <td class="is-num">185.07</td>
+        <td class="is-num">0.094</td>
+      </tr>
+      <tr>
+        <td><strong>Córner (≤12 s · 1,117 envíos)</strong></td>
+        <td class="is-num">454</td>
+        <td class="is-num">41</td>
+        <td class="is-num">40.16</td>
+        <td class="is-num">0.088</td>
+      </tr>
+      <tr>
+        <td><strong>Tiro libre (directo + indirecto ≤12 s)</strong></td>
+        <td class="is-num">423</td>
+        <td class="is-num">44</td>
+        <td class="is-num">30.98</td>
+        <td class="is-num">0.073</td>
+      </tr>
+      <tr>
+        <td><strong>Saque de banda ofensivo (x ≥ 70 · ≤10 s)</strong></td>
+        <td class="is-num">205</td>
+        <td class="is-num">18</td>
+        <td class="is-num">16.12</td>
+        <td class="is-num">0.079</td>
+      </tr>
+      <tr>
+        <td><strong>Penal</strong></td>
+        <td class="is-num">34</td>
+        <td class="is-num">26</td>
+        <td class="is-num">26.64</td>
+        <td class="is-num">0.784</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Incluso bajo la ventana directa estricta, el balón parado sin penales aporta exactamente el **32.7% de
+los goles** (`103` de `315`) y el **32.0% del `npxG`** (`87.26` de `272.33`). Al abrir los tiros
+libres, la brecha es categórica: los **tiros libres indirectos/laterales** produjeron casi cinco veces
+más `xG` que los directos (**25.65** frente a **5.33 `xG`**; `29` vs. `15` goles). En los **1,117
+córners**, los **cerrados (*inswingers*)** fueron los más frecuentes (`577` envíos, `26` goles, `3.82`
+`xG/100`), los **abiertos (*outswingers*)** lograron la mayor eficiencia (`318` envíos, `4.13`
+`xG/100` y `46.2%` de tasa de remate) y los **envíos en corto** (`99`) se quedaron en `1.93 xG/100` y
+`0` goles directos. Por microzonas del área, **Área chica** (`27.88 xG`, `41` goles) y **Punto de
+penal** (`24.39 xG`, `25` goles) concentran más del 73% del peligro total. En el partido destacado
+<EntityMark id="odisha" /> **2–2** <EntityMark id="chennaiyin" /> (`match_id 3817880`, 16 de febrero de
+2022), Chennaiyin abrió el marcador en el minuto `1'` mediante un tiro libre directo de **Nerijus
+Valskis** (`0.435 xG`) y cerró con **0.60 `xG` ABP** frente a **0.16 `xG`** de Odisha en `43`
+secuencias ofensivas a balón parado.
+
+<FigureFrame
+  figureNumber="Figura 4.5"
+  caption="Contrasta la cuota directa ABP vs. la trampa play_pattern sobre 115 partidos (ISL 2021/22), explora las 6 microzonas sin solapamiento del último tercio o cambia al partido Odisha 2–2 Chennaiyin para trazar cada envío."
+  source="StatsBomb Open Data · Indian Super League 2021/22 (115 PJ) · match_id 3817880"
+>
+  <SetPieceExplorer client:visible />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  En una liga pareja, un tercio de los goles sin penal nace en acciones a balón parado. Para un club
+  con presupuesto limitado, auditar el balance de <code>xG</code> ABP y diseñar dos variantes limpias
+  hacia el área chica y el segundo palo —más una rutina de retención en saques de banda ofensivos
+  (donde la media de liga ya alcanza el <strong>79.8%</strong>)— ofrece el mayor retorno en puntos por
+  hora de entrenamiento de todo el modelo de juego.
+</DressingRoomTakeaway>

@@ -1,0 +1,218 @@
+---
+chapterNumber: 4
+chapterCode: "04"
+chapterTitle: "Los 4 momentos del juego y balón parado"
+sheetOrder: "4.2"
+title: "Organización ofensiva: creación y finalización"
+summary: "Cómo separar proceso ofensivo de varianza de resultado mediante xG, npxG/tiro, xA, PSxG y simulación Monte Carlo en el xG upset Venezuela 1–0 México (Copa América 2024)."
+metrics:
+  - "xG y npxG"
+  - "Calidad media (npxG/tiro)"
+  - "xA y PSxG"
+  - "Cutbacks vs. centros"
+  - "Varianza muestral (Monte Carlo)"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Venezuela 1–0 México (match_id 3939979)"
+    detail: "CONMEBOL Copa América 2024 (2024-06-27). Todos los remates (28), coordenadas 120×80, xG StatsBomb, xA y 10,000 simulaciones Monte Carlo."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Michael Caley · StatsBomb Technical Archive (xG, Shot Location & Danger Zone)"
+    detail: "Modelado de probabilidad de gol por posición, ángulo, presión defensiva y superioridad estadística del pase atrás (cutback) sobre el centro aéreo."
+  - type: "theory"
+    label: "Sander IJtsma (11tegen11) · Danny Page (xG Match Simulator)"
+    detail: "Simulación Monte Carlo de marcadores y puntos esperados (xPts) a partir de la distribución de Bernoulli de los tiros de un partido."
+  - type: "theory"
+    label: "FBref / Opta · Post-Shot Expected Goals (PSxG)"
+    detail: "Diferenciación entre calidad de la ocasión previa al golpeo (xG) y calidad de ejecución del disparo ya dirigido al arco (PSxG)."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { ShotCreationExplorer } from '../../../components/interactive/ShotCreationExplorer';
+
+<AnalystQuestion>
+  Un equipo gana 1–0 o 2–0 y al día siguiente el debate público celebra su «solidez» y sentencia que
+  el perdedor «no supo atacar». Sin embargo, el fútbol es un deporte de marcador tan bajo que el
+  equipo que generó las mejores ocasiones pierde con mucha frecuencia. ¿Cómo determinamos si un
+  marcador refleja dominio táctico real o pura varianza de finalización?
+</AnalystQuestion>
+
+## De la llegada al área a la calidad de ocasión
+
+Progresar hasta el último tercio solo rinde frutos si el equipo convierte territorio en tiros de alta
+probabilidad. En el último paso de la organización ofensiva importan dos dimensiones independientes:
+**dónde se remata** (microzonas del área del Capítulo 1) y **cómo llega el balón al rematador**:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Vía de alta conversión" title="Pase atrás raso (Cutback)" tone="green">
+    Llegada a línea de fondo ($x \ge 112$) con descarga rasa hacia el punto de penal $(108, 40)$.
+    Obliga a los centrales a correr mirando su propio arco, abre el ángulo completo de portería y
+    eleva de forma sostenida el <code>npxG/tiro</code>.
+  </EditorialCard>
+  <EditorialCard kicker="Vía de baja eficiencia" title="Centro aéreo tradicional">
+    Envío bombeado desde banda exterior frente a zagueros perfilados y arquero en posición de salida.
+    Salvo rematadores de área chica en ventaja numérica, produce menor probabilidad media por intento
+    y alta tasa de despejes.
+  </EditorialCard>
+</EditorialDeck>
+
+<SpecLedger>
+  <SpecRow term="xG y npxG" badge="Previo al golpeo" tone="green">
+    <a href="/glosario?q=Expected+Goals">Expected Goals</a> estima la probabilidad de gol antes de
+    patear a partir de distancia, ángulo, parte del cuerpo, patrón de jugada y defensores en la línea
+    de tiro. <code>npxG</code> excluye penales (valorados ~0.78 xG cada uno en StatsBomb) para medir
+    creación genuina del plan de juego.
+  </SpecRow>
+  <SpecRow term="Volumen vs. npxG/tiro" badge="Equilibrio">
+    Un equipo puede acumular 1.20 <code>npxG</code> con 24 disparos lejanos de 0.05 o con 6 remates
+    claros de 0.20 en la Zona Dorada. Separar volumen de tiros y calidad media por remate revela si un
+    ataque realmente desarma al rival o solo prueba desde fuera del área.
+  </SpecRow>
+  <SpecRow term="xA / xAG" badge="Creación">
+    <a href="/glosario?q=Expected+Assists">Expected Assists</a> asigna al pasador el valor{' '}
+    <code>xG</code> del disparo que habilitó, aislando la calidad del último pase de la puntería del
+    rematador. <code>xAG</code> (<em>Expected Assisted Goals</em>) refleja esa misma lógica cuando se
+    filtra estrictamente sobre pases que derivaron en tiro.
+  </SpecRow>
+  <SpecRow term="PSxG (Post-Shot xG)" badge="Ejecución y arquero">
+    A diferencia del <code>xG</code> previo al golpeo, <a href="/glosario?q=PSxG">PSxG</a> incorpora
+    la trayectoria real del remate ya dirigido entre los tres palos (velocidad, altura y esquina).
+    <code>PSxG − xG</code> mide calidad de ejecución del tirador y <code>PSxG − Goles</code> evalúa el
+    rendimiento atajador del arquero. <em>Nota:</em> StatsBomb Open Data público entrega{' '}
+    <code>xG</code> previo al tiro, no <code>PSxG</code> comercial.
+  </SpecRow>
+</SpecLedger>
+
+## Regla de datos integrada: tamaño muestral y varianza de finalización
+
+La gran trampa psicológica del fútbol es confundir una muestra minúscula con talento estable. Si un
+partido contiene $N$ disparos independientes con probabilidades $p_1, p_2, \dots, p_N$, el total de
+goles esperados es la suma de sus medias, pero la **varianza** de un solo encuentro es enorme:
+
+$$xG = \sum_{i=1}^{N} p_i \qquad \text{y} \qquad \operatorname{Var}(\text{Goles}) = \sum_{i=1}^{N} p_i (1 - p_i)$$
+
+<div class="xt-formula-key">
+  <p>
+    Donde $p_i \in (0, 1)$ es la probabilidad de gol de cada remate $i$ de los $N$ intentos del
+    partido. Al ser ensayos de Bernoulli con $p_i$ bajo, la desviación típica en un solo partido suele
+    rondar $\pm 1.0\text{–}1.5$ goles.
+  </p>
+</div>
+
+En una muestra de 15 tiros (o un único partido), desvíos de $\pm 1.5$ goles respecto al `xG` ocurren
+de forma rutinaria por azar puro. Por eso un solo encuentro jamás demuestra que un delantero sea
+«clínico» ni que un arquero «haya fallado» como rasgo estructural: se necesitan decenas de partidos y
+cientos de remates para que la habilidad de finalización emerja por encima del ruido
+(<a href="/glosario?q=Varianza+de+finalizacion">varianza muestral</a>).
+
+Para traducir esa incertidumbre a lenguaje de vestuario, la **simulación Monte Carlo** repite el
+partido 10,000 veces sorteando cada disparo $i$ con su probabilidad real $p_i$ (modelo Bernoulli) y
+devuelve las probabilidades de victoria, empate y derrota junto a los **puntos esperados (`xPts`)**.
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Mezclar penales dentro del balance creativo del equipo:</strong> una sola mano accidental
+      en el área añade ~0.78 <code>xG</code> y maquilla a un ataque que apenas creó peligro en juego
+      abierto. <em>Mitigación:</em> contrastar siempre <code>xG</code> total frente a <code>npxG</code>{' '}
+      y separar juego abierto de balón parado.
+    </li>
+    <li>
+      <strong>Sumar <code>xG</code> de rebotes en la misma jugada sin advertir dependencia:</strong> si
+      un delantero remata (0.45), el arquero da rebote y el compañero vuelve a patear en el segundo
+      siguiente (0.55), la suma simple da 1.00 aunque solo puede haber un gol en esa posesión.{' '}
+      <em>Mitigación:</em> inspeccionar los tiros consecutivos en la misma secuencia antes de
+      interpretar totales inflados.
+    </li>
+    <li>
+      <strong>Evaluar la calidad de un portero con <code>xG − Goles</code> de un solo partido:</strong>{' '}
+      sin <code>PSxG</code> no se distingue si el rival pateó mal afuera o si el arquero sacó pelotas
+      de ángulo. <em>Mitigación:</em> observar el estado del tiro (a puerta vs. desviado) y acumular
+      muestra multijornada.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: `Venezuela 1–0 México` (Copa América 2024)
+
+El duelo del Grupo B de la Copa América 2024 (`match_id 3939979`, 27 de junio de 2024) ilustra un
+*xG upset* de manual en competición oficial:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Selección</th>
+        <th class="is-num">Goles</th>
+        <th class="is-num">Tiros (a puerta)</th>
+        <th class="is-num">xG total</th>
+        <th class="is-num">npxG</th>
+        <th class="is-num">npxG / tiro</th>
+        <th class="is-num">xG juego abierto / ABP</th>
+        <th class="is-num">xA total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <EntityMark id="venezuela" />
+        </td>
+        <td class="is-num"><strong>1</strong></td>
+        <td class="is-num">10 (2)</td>
+        <td class="is-num">1.14</td>
+        <td class="is-num">0.36</td>
+        <td class="is-num">0.039</td>
+        <td class="is-num">0.18 / 0.96</td>
+        <td class="is-num">0.34</td>
+      </tr>
+      <tr>
+        <td>
+          <EntityMark id="mexico" />
+        </td>
+        <td class="is-num">0</td>
+        <td class="is-num"><strong>18 (5)</strong></td>
+        <td class="is-num"><strong>2.38</strong></td>
+        <td class="is-num"><strong>1.60</strong></td>
+        <td class="is-num"><strong>0.094</strong></td>
+        <td class="is-num"><strong>0.69 / 1.70</strong></td>
+        <td class="is-num"><strong>1.09</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+México dominó cada métrica de proceso: duplicó el volumen de tiros sin penal (17 frente a 9), más que
+duplicó la calidad media por disparo (**0.094** frente a **0.039** `npxG/tiro`), superó a Venezuela en
+**+1.24 `npxG`** (**1.60** vs. **0.36**) y triplicó la generación de último pase (`1.09` vs. `0.34`
+`xA`), incluyendo una ocasión clara de **Santiago Giménez** (`18'`, `0.314 xG`), el penal atajado por
+**Rafael Romo** a **Orbelín Pineda** (`86'`, `0.784 xG`) y dos cierres en el descuento de **Guillermo
+Martínez** (`90'`, `0.199 xG`) y **Johan Vásquez** (`94'`, `0.197 xG`). Sin embargo, el penal
+convertido por **Salomón Rondón** (`56'`, `0.784 xG`) decidió el `1–0`. Al simular el mismo mapa de
+tiros **10,000 veces**, México gana el **69.2%** de las repeticiones, empata el **21.2%** y Venezuela
+se impone apenas en el **9.6%** (con el marcador exacto `1–0` ocurriendo solo el **2.4%** de las
+veces; `xPts 0.50` vs. `2.29`).
+
+<FigureFrame
+  figureNumber="Figura 4.2"
+  caption="Mapa de tiros sincronizado en paralelo con la carrera acumulada de xG y la simulación Monte Carlo (10,000 repeticiones). Filtra por juego abierto o balón parado/penales para aislar el peso de los dos penales."
+  source="StatsBomb Open Data · Copa América 2024 · match_id 3939979"
+>
+  <ShotCreationExplorer client:visible />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  En la revisión del lunes post-partido, el rol más valioso del analista es proteger al cuerpo técnico
+  de sobrerreaccionar al marcador. Desmontar un plan ofensivo que produjo <strong>2.38 xG</strong> y{' '}
+  <strong>1.60 npxG</strong> solo porque el arquero rival atajó un penal y cinco remates a puerta
+  destruye un proceso sano; a la inversa, celebrar una victoria de <strong>0.36 npxG</strong> sin
+  corregir la falta de llegada al área en juego abierto (0.18 xG) deja al equipo expuesto en las
+  jornadas siguientes.
+</DressingRoomTakeaway>

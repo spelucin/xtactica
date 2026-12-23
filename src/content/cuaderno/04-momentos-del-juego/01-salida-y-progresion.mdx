@@ -1,0 +1,237 @@
+---
+chapterNumber: 4
+chapterCode: "04"
+chapterTitle: "Los 4 momentos del juego y balón parado"
+sheetOrder: "4.1"
+title: "Organización ofensiva: salida y progresión"
+summary: "Cómo distinguir un equipo que progresa con amenaza real (Field Tilt y ΔxT) de otro que acumula posesión estéril entre centrales, contrastado en Bayer Leverkusen 3–2 RB Leipzig."
+metrics:
+  - "Estructuras de salida (3-2 / 2-3 / 4-2-4)"
+  - "Field Tilt"
+  - "Expected Threat (ΔxT)"
+  - "Pases y conducciones progresivas"
+  - "Event vs. Tracking 25 Hz"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Bayer Leverkusen 3–2 RB Leipzig (match_id 3895052)"
+    detail: "1. Bundesliga 2023/24 (2023-08-19). Pases completados en juego abierto, Field Tilt, matriz ΔxT 12×8, pases y conducciones progresivas sobre StatsBomb 120×80."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Karun Singh (2018) · Introducing Expected Threat (xT)"
+    detail: "Formulación pública de la grilla Markoviana 12×8 para valorar pases y conducciones por ΔxT = xT(fin) − xT(inicio)."
+    url: "https://karun.in/blog/expected-threat.html"
+  - type: "theory"
+    label: "Sarah Rudd (2011) · A Framework for Tactical Analysis and Individual Offensive Production Assessment"
+    detail: "Modelo fundacional de cadenas de Markov sobre estados espaciales de posesión presentado en NESSIS 2011."
+  - type: "theory"
+    label: "David Sumpter (Soccermatics) · Javier Fernández & Luke Bornn (EPV / Tracking)"
+    detail: "Límites de los event data frente al valor sin balón en datos de tracking a 25 Hz y sesgos de estilo de equipo."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { ProgressionFlowExplorer } from '../../../components/interactive/ProgressionFlowExplorer';
+
+<AnalystQuestion>
+  Dos equipos terminan un partido con porcentajes opuestos de tenencia: uno completa más de 500
+  pases con un 56% de posesión y el otro apenas roza el 44%. Si el analista se detiene en esa fila
+  del resumen estadístico, concluirá que el primero dominó territorialmente el encuentro. ¿Cómo
+  distinguimos en datos <code>120×80</code> un equipo que progresa con amenaza real de uno que solo
+  acumula posesión estéril entre centrales?
+</AnalystQuestion>
+
+## El primer momento del juego: de la salida organizada a la progresión
+
+En el ciclo táctico de los cuatro momentos, la **organización ofensiva** abarca todo lo que ocurre
+desde que el equipo estabiliza el balón en campo propio hasta que pisa zona de finalización. Su
+propósito no es conservar la pelota por sí misma, sino superar líneas de presión rivales para
+acceder al último tercio con ventaja espacial o numérica.
+
+Para lograr esa progresión en salida (*build-up*), los cuerpos técnicos articulan tres geometrías
+base que conectan directamente con las mutaciones del Capítulo 2:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Base 3+2" title="Tres centrales y doble pivote" tone="green">
+    Protege el eje central ante presiones de dos puntas y libera a los carrileros o extremos en
+    amplitud máxima. Favorece la salida limpia hacia los{' '}
+    <a href="/glosario?q=Half-Spaces">half-spaces</a> y asegura cinco piezas detrás del balón en
+    vigilancia ofensiva.
+  </EditorialCard>
+  <EditorialCard kicker="Base 2+3" title="Dos centrales y línea de tres medios">
+    Nace habitualmente cuando uno o dos laterales se invierten al carril interior. Maximiza líneas
+    de pase cortas en zona central, atrae la presión rival hacia dentro y habilita envíos diagonales
+    hacia extremos aislados en banda.
+  </EditorialCard>
+  <EditorialCard kicker="Base 4-2-4" title="Atracción en caja y pase vertical">
+    Popularizada por modelos de pausa sobre el área propia (como el Brighton de De Zerbi): dos
+    centrales, laterales bajos y doble pivote corto fijan al bloque rival muy arriba para romper su
+    primera línea con un tercer hombre hacia los cuatro atacantes fijados entre líneas.
+  </EditorialCard>
+</EditorialDeck>
+
+## Medir avance con peligro: `Field Tilt`, acciones progresivas y `ΔxT`
+
+El porcentaje de posesión total trata por igual un pase lateral entre centrales en $x = 28$ y un
+pase tenso que rompe el doble pivote hacia Zona 14 en $x = 92$. Para separar circulación horizontal
+de progresión efectiva, el cuaderno opera con cuatro métricas complementarias sobre
+`StatsBomb 120×80`:
+
+<SpecLedger>
+  <SpecRow term="Field Tilt" badge="x ≥ 80" tone="green">
+    Proporción de pases completados en el último tercio que pertenecen a un equipo respecto al total
+    de ambos en sus respectivos últimos tercios. Mide{' '}
+    <a href="/glosario?q=Field+Tilt">dominio territorial real</a> y descarta el ruido de toques en
+    campo propio.
+  </SpecRow>
+  <SpecRow term="Pase y conducción progresiva" badge="Δd ≥ 10 yd">
+    Acción en juego abierto que avanza el balón hacia el arco rival y reduce al menos 10 yardas la
+    distancia euclidiana al centro de la portería $(120, 40)$, o bien introduce el balón directamente
+    dentro del área grande ($x \ge 102, y \in [18, 62]$).
+  </SpecRow>
+  <SpecRow term="Pase rompe-líneas" badge="Penetración">
+    Subconjunto de <a href="/glosario?q=Pase+rompe-lineas">pases progresivos</a> que atraviesan un
+    escalón defensivo rival (en <em>event data</em> aproximado por avance vertical neto $\ge 15$ yd
+    más allá de $x = 45$ o entrada directa al área; en <em>tracking</em> medido con la geometría real
+    de los defensores).
+  </SpecRow>
+  <SpecRow term="Expected Threat (ΔxT)" badge="Grilla 12×8" tone="green">
+    Valor marginal que suma cada pase o conducción completada según la matriz Markoviana de Karun
+    Singh (<a href="/glosario?q=Expected+Threat">xT</a>). Cuantifica cuánto aumenta la probabilidad
+    de gol de la posesión al mover el balón de una celda a otra.
+  </SpecRow>
+</SpecLedger>
+
+La ganancia de amenaza de una acción individual y el dominio territorial del último tercio se
+formulan de forma directa:
+
+$$\Delta xT = xT(x_{\text{fin}}, y_{\text{fin}}) - xT(x_{\text{inicio}}, y_{\text{inicio}})$$
+
+$$\text{Field Tilt}_A = \frac{\text{Pases en } x \ge 80_A}{\text{Pases en } x \ge 80_A + \text{Pases en } x \ge 80_B} \times 100$$
+
+<div class="xt-formula-key">
+  <p>
+    Donde $xT(x, y)$ es el valor de la celda correspondiente en la matriz $12 \times 8$ de Karun
+    Singh y $\Delta xT &gt; 0$ cuantifica la amenaza neta añadida en juego abierto;{' '}
+    $\text{Field Tilt}_A$ mide únicamente el reparto territorial dentro del último tercio ($x \ge 80$).
+  </p>
+</div>
+
+## Regla de datos integrada: capas de datos y sesgo de estilo de equipo
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Regla de datos · Capas" title="Qué ve Event Data vs. Tracking 25 Hz">
+    Un pase de 18 yardas al interior recibe todo su $\Delta xT$ en <em>event data</em>, pero el
+    desmarque de ruptura del delantero que arrastró al central rival 8 metros hacia el primer palo y
+    abrió ese pasillo registra exactamente <strong>0.000</strong> en los eventos con balón. Solo el{' '}
+    <a href="/glosario?q=Capas+de+datos">tracking a 25 Hz</a> (modelos como <em>Pitch Control</em> o{' '}
+    <em>EPV</em>) valora la generación de espacio sin tocar la pelota.
+  </EditorialCard>
+  <EditorialCard kicker="Regla de datos · Contexto" title="Sesgo de estilo de equipo (Team-Style Bias)" tone="red">
+    Los volúmenes brutos de pases progresivos y $\Delta xT$ acumulado dependen fuertemente de la
+    posesión estructural y del plan de partido. Un pivote de un equipo con 65% de tenencia acumulará
+    siempre más acciones totales que un mediocampista de un conjunto vertical; el diagnóstico riguroso
+    combina volumen, tasas por posesión y eficiencia por carril.
+  </EditorialCard>
+</EditorialDeck>
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Equiparar posesión bruta con control territorial:</strong> un equipo puede dominar la
+      tenencia por encima del 55% mientras el rival inclina el campo por encima del 65% de{' '}
+      <code>Field Tilt</code> si toda esa circulación ocurre detrás de $x = 60$. <em>Mitigación:</em>{' '}
+      reportar siempre posesión total y <code>Field Tilt</code> juntos.
+    </li>
+    <li>
+      <strong>Ignorar la diferencia entre progresión por pase y por conducción:</strong> filtrar solo
+      por pases progresivos invisibiliza a centrales conducidores e interiores que rompen la primera
+      línea con balón dominado. <em>Mitigación:</em> desagregar siempre $\Delta xT$ de pase y
+      $\Delta xT$ de conducción.
+    </li>
+    <li>
+      <strong>Sumar acciones negativas o balón parado en la curva de progresión:</strong> incluir
+      saques de esquina y tiros libres laterales dispara el $\Delta xT$ hacia el área aunque el equipo
+      no logre salir jugando desde atrás. <em>Mitigación:</em> calcular $\Delta xT$ de progresión
+      estrictamente sobre juego abierto (<em>open play</em>).
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: `Bayer Leverkusen 3–2 RB Leipzig` (Bundesliga 2023/24)
+
+La jornada inaugural de la 1. Bundesliga 2023/24 (`match_id 3895052`, 19 de agosto de 2023) entrega
+una inversión estadística ejemplar entre tenencia bruta y amenaza territorial real:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Equipo</th>
+        <th class="is-num">Pases comp.</th>
+        <th class="is-num">Posesión</th>
+        <th class="is-num">Pases x ≥ 80</th>
+        <th class="is-num">Field Tilt</th>
+        <th class="is-num">Pases / Cond. prog.</th>
+        <th class="is-num">ΔxT total (pase + cond.)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <EntityMark id="bayer-leverkusen" />
+        </td>
+        <td class="is-num">396</td>
+        <td class="is-num">43.6%</td>
+        <td class="is-num">72</td>
+        <td class="is-num"><strong>67.9%</strong></td>
+        <td class="is-num">55 / 38 (28 rompe-líneas)</td>
+        <td class="is-num"><strong>+1.785</strong> (+1.153 / +0.632)</td>
+      </tr>
+      <tr>
+        <td>
+          <EntityMark id="rb-leipzig" />
+        </td>
+        <td class="is-num">512</td>
+        <td class="is-num"><strong>56.4%</strong></td>
+        <td class="is-num">34</td>
+        <td class="is-num">32.1%</td>
+        <td class="is-num">54 / 22 (27 rompe-líneas)</td>
+        <td class="is-num">+1.203 (+0.881 / +0.322)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Pese a completar 116 pases menos que RB Leipzig (396 frente a 512) y cerrar con apenas **43.6%** de
+posesión total, el conjunto de Xabi Alonso dobló al rival en pases dentro del último tercio (72
+frente a 34), volcó el **Field Tilt** a **67.9%** (una brecha de **+24.3 puntos porcentuales** sobre
+su propia posesión) y superó a Leipzig en amenaza generada (**+1.785** frente a **+1.203** $\Delta xT$).
+La diferencia se disparó especialmente en **conducciones progresivas** (38 frente a 22, casi el doble
+de $\Delta xT$ por conducción: `+0.632` vs. `+0.322`), lideradas por **Victor Boniface** (`+0.517`
+$\Delta xT$ total), **Jonas Hofmann** (`+0.509`), **Granit Xhaka** (`+0.151`) y las salidas de
+**Edmond Tapsoba** (`9` pases y `6` conducciones progresivas desde el perfil izquierdo). En RB
+Leipzig, la mayor producción llegó desde **Kevin Kampl** (`+0.290`) y **David Raum** (`+0.264`).
+
+<FigureFrame
+  figureNumber="Figura 4.1"
+  caption="Alterna equipo, cambia entre la grilla 12×8 de ΔxT y los vectores de pase/conducción (filtrables por ΔxT ≥ 0.02 o entradas al área), y haz clic en cualquier fila de la tabla de líderes para aislar sus acciones en cancha."
+  source="StatsBomb Open Data · 1. Bundesliga 2023/24 · match_id 3895052"
+>
+  <ProgressionFlowExplorer client:visible />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  En la preparación de un rival, jamás orientes la presión a partir de su porcentaje de posesión ni de
+  dónde acumula toques inofensivos. Cruza <strong>Field Tilt</strong> con el reparto de{' '}
+  <strong>ΔxT por carril</strong> y por <strong>tipo de acción</strong>: en este encuentro, el 59.8%
+  del ΔxT de Leverkusen entró por el carril central (+1.068) y otro 23.6% nació combinando el{' '}
+  <em>half-space</em> y la banda derecha (+0.421) con Hofmann y Frimpong. Cortar el canal más
+  rentable obliga al rival a circular donde sus pases no suman amenaza.
+</DressingRoomTakeaway>

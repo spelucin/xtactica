@@ -1,0 +1,227 @@
+---
+chapterNumber: 4
+chapterCode: "04"
+chapterTitle: "Los 4 momentos del juego y balón parado"
+sheetOrder: "4.4"
+title: "Transiciones: ataque-defensa, defensa-ataque y Game State"
+summary: "Cómo medir contrapresión, vigilancia ofensiva (rest defense), velocidad directa y vulnerabilidad en los 15 segundos posteriores a una pérdida, y por qué el Game State distorsiona todo promedio de partido en Marseille 3–3 AS Monaco."
+metrics:
+  - "Contrapresión (Gegenpressing)"
+  - "Vigilancia ofensiva (Rest Defense)"
+  - "Faltas tácticas"
+  - "Velocidad directa (yd/s)"
+  - "Sesgo de Game State"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Olympique de Marseille 3–3 AS Monaco (match_id 3900527)"
+    detail: "Ligue 1 2015/16 (2015-11-29). 6 goles, 61 transiciones en juego abierto, contrapresiones por 10 min, velocidad directa y segmentación por Game State sobre 120×80."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Jürgen Klopp · Ralf Rangnick · Spielverlagerung (Gegenpressing & Rest Defense)"
+    detail: "Teoría táctica de presión tras pérdida en la ventana de 5–8 segundos y estructuras preventivas 3+2 / 2+3 detrás del balón."
+  - type: "theory"
+    label: "StatsBomb & Opta Research · Game State Effects in Football Analytics"
+    detail: "Evidencia empírica del desplazamiento de altura de bloque, tasa de tiros e intensidad de presión al pasar de empate a ventaja o desventaja."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { TransitionExplorer } from '../../../components/interactive/TransitionExplorer';
+
+<AnalystQuestion>
+  El fútbol moderno se decide cada vez más en las ventanas de desorden: los 10 a 15 segundos que
+  siguen a un robo o a una pérdida antes de que ambos equipos vuelvan a ordenarse. Pero un mismo
+  conjunto presiona tras pérdida de forma feroz cuando va perdiendo y se repliega al ir ganando.
+  ¿Cómo cuantificamos la peligrosidad y vulnerabilidad en transiciones sin que el marcador contamine
+  nuestros promedios?
+</AnalystQuestion>
+
+## Dos caras del desorden: ataque-defensa y defensa-ataque
+
+En el instante exacto en que cambia la posesión emergen simultáneamente dos momentos opuestos: el
+equipo que pierde el balón entra en **transición ataque → defensa** (donde su estructura ofensiva está
+abierta) y el equipo que roba activa la **transición defensa → ataque** (aprovechando los espacios que
+el rival dejó descubiertos).
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Momento 3 · Ataque → Defensa" title="Contrapresión, vigilancia y falta táctica" tone="red">
+    Al perder la pelota, el equipo dispone de tres respuestas: activar{' '}
+    <a href="/glosario?q=Contrapresion">contrapresión</a> inmediata (<em>gegenpressing</em>) en los
+    primeros 5 segundos mientras el rival aún tiene la cabeza baja; apoyarse en su{' '}
+    <a href="/glosario?q=Rest+Defense">vigilancia ofensiva (rest defense)</a> —habitualmente un
+    anclaje <code>3+2</code> o <code>2+3</code> detrás del balón— para retardar el avance; o cortar
+    la salida con una falta táctica en campo contrario antes de que el rival cruce la divisoria.
+  </EditorialCard>
+  <EditorialCard kicker="Momento 4 · Defensa → Ataque" title="Velocidad directa y ventana de 15 segundos" tone="green">
+    Tras recuperar el balón en juego abierto, el primer pase decide si el ataque explota el desorden
+    rival o se calma en posesión organizada. Medimos la <a href="/glosario?q=Velocidad+directa">velocidad directa</a>{' '}
+    (yardas ganadas sobre el eje $x$ por segundo), la altura media de recuperación y el volumen de
+    remates y <code>xG</code> generados en los <strong>10–15 segundos</strong> posteriores al robo.
+  </EditorialCard>
+</EditorialDeck>
+
+<SpecLedger>
+  <SpecRow term="Contrapresión / 10 min" badge="counterpress">
+    Tasa de eventos etiquetados con el marcador booleano <code>counterpress</code> de StatsBomb
+    (presión o acción defensiva dentro de los 5 segundos posteriores a una pérdida) normalizada por
+    cada 10 minutos reales jugados en cada estado del marcador.
+  </SpecRow>
+  <SpecRow term="Velocidad directa" badge="yd / s" tone="green">
+    Cociente entre el avance longitudinal neto hacia la portería rival ($\Delta x = x_{\text{máx}} - x_{\text{rec}}$)
+    y el tiempo transcurrido en segundos hasta alcanzar ese punto (o rematar) dentro de la ventana de
+    15 segundos tras la recuperación.
+  </SpecRow>
+  <SpecRow term="xG ≤15 s (favor / contra)" badge="Balance de caos">
+    Mide directamente la rentabilidad de la transición ofensiva (<code>xG</code> generado tras robo)
+    frente al costo de exponerse mal en ataque (<code>xG</code> concedido tras pérdida).
+  </SpecRow>
+</SpecLedger>
+
+La velocidad directa de una secuencia de transición se expresa sobre el eje longitudinal $x$ de
+`StatsBomb 120×80`:
+
+$$v_{\text{dir}} = \frac{\max(0, \; x_{\text{máx}} - x_{\text{rec}})}{\Delta t} \qquad [\text{yd/s}]$$
+
+<div class="xt-formula-key">
+  <p>
+    Donde $x_{\text{rec}}$ es la coordenada longitudinal de recuperación, $x_{\text{máx}}$ el punto más
+    profundo alcanzado en los siguientes $15\text{ s}$ (o la posición del remate) y $\Delta t$ la
+    duración en segundos.
+  </p>
+</div>
+
+## Regla de datos integrada: el sesgo de estado del marcador (`Game State`)
+
+Ningún sesgo contextual distorsiona tanto las métricas de transición y presión como el{' '}
+<a href="/glosario?q=Game+State">estado del marcador (Game State)</a>. Ir ganando `1–0` o `2–0`
+cambia racionalmente los incentivos del partido: el equipo en ventaja reduce el riesgo en salida,
+hunde su línea de recuperación y espera espacios largos para correr a la contra; el equipo en
+desventaja adelanta su altura media, multiplica la contrapresión tras pérdida y asume más faltas
+tácticas al dejar menos efectivos en *rest defense*. Promediar los 90 minutos completos mezcla
+regímenes tácticos incompatibles.
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Comparar tasas de contrapresión sin segmentar por <code>Game State</code>:</strong> un
+      equipo que pasó 60 minutos en desventaja parecerá estructuralmente más agresivo que uno que
+      administró una ventaja temprana. <em>Mitigación:</em> normalizar siempre por cada 10 minutos
+      reales en empate, ventaja y desventaja.
+    </li>
+    <li>
+      <strong>Incluir reinicios a balón parado dentro del conteo de transiciones:</strong> un saque de
+      banda o un tiro libre defensivo inicia una nueva posesión en el JSON, pero no ocurre con el rival
+      desordenado. <em>Mitigación:</em> filtrar estrictamente cambios de posesión vivos en juego
+      abierto.
+    </li>
+    <li>
+      <strong>Evaluar la calidad de la <em>rest defense</em> solo por goles encajados en contra:</strong>{' '}
+      un equipo puede quedar mal parado cinco veces por partido y salvarse gracias a faltas tácticas o
+      malos controles rivales. <em>Mitigación:</em> auditar simultáneamente <code>xG</code> concedido
+      en ≤15 s, faltas tácticas tras pérdida y velocidad de avance rival permitida.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: `Olympique de Marseille 3–3 AS Monaco` (Ligue 1 2015/16)
+
+El empate `3–3` en el Stade Vélodrome (`match_id 3900527`, 29 de noviembre de 2015) encadena **seis
+goles** y **tres cambios de estado** (`1–0` Alessandrini `11'`, `1–1` Touré `17'`, `1–2` Touré `38'`,
+`2–2` Batshuayi `50'`, `2–3` Coentrão `71'`, `3–3` Nkoudou `81'`), exponiendo en un solo partido las
+61 transiciones vivas segmentadas por *Game State*:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Equipo · Estado</th>
+        <th class="is-num">Minutos</th>
+        <th class="is-num">Contrapr. (/10')</th>
+        <th class="is-num">Altura recup. (x)</th>
+        <th class="is-num">Vel. directa</th>
+        <th class="is-num">Faltas tácticas</th>
+        <th class="is-num">xG ≤15 s (F / C)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><EntityMark id="marseille" /> · Empate</td>
+        <td class="is-num">65.6'</td>
+        <td class="is-num">57 (8.7)</td>
+        <td class="is-num">32.6 yd</td>
+        <td class="is-num">5.36 yd/s</td>
+        <td class="is-num">2</td>
+        <td class="is-num">0.00 / 0.47</td>
+      </tr>
+      <tr>
+        <td><EntityMark id="marseille" /> · Ventaja</td>
+        <td class="is-num">6.4'</td>
+        <td class="is-num">5 (<strong>7.8</strong>)</td>
+        <td class="is-num"><strong>15.1 yd</strong></td>
+        <td class="is-num">—</td>
+        <td class="is-num">0</td>
+        <td class="is-num">0.00 / 0.00</td>
+      </tr>
+      <tr>
+        <td><EntityMark id="marseille" /> · Desventaja</td>
+        <td class="is-num">22.1'</td>
+        <td class="is-num">23 (<strong>10.4</strong>)</td>
+        <td class="is-num"><strong>41.2 yd</strong></td>
+        <td class="is-num">5.37 yd/s</td>
+        <td class="is-num">3</td>
+        <td class="is-num"><strong>0.30</strong> / 0.00</td>
+      </tr>
+      <tr>
+        <td><EntityMark id="as-monaco" /> · Empate</td>
+        <td class="is-num">65.6'</td>
+        <td class="is-num">32 (4.9)</td>
+        <td class="is-num">43.6 yd</td>
+        <td class="is-num">5.63 yd/s</td>
+        <td class="is-num">3</td>
+        <td class="is-num"><strong>0.47</strong> / 0.00</td>
+      </tr>
+      <tr>
+        <td><EntityMark id="as-monaco" /> · Ventaja</td>
+        <td class="is-num">22.1'</td>
+        <td class="is-num">10 (4.5)</td>
+        <td class="is-num">36.1 yd</td>
+        <td class="is-num"><strong>7.21 yd/s</strong></td>
+        <td class="is-num">1</td>
+        <td class="is-num">0.00 / 0.30</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+La señal del *Game State* es inconfundible. **Marseille** dobló la tasa global de contrapresión de
+Mónaco (`9.0` vs. `4.5` por 10 min), pero su perfil mutó por completo según el marcador: en ventaja
+(`6.4'`) retrocedió hasta recuperar en `x = 15.1` (`7.8` contrapresiones/10'); al quedar en desventaja
+(`22.1'`) subió **+26.1 yardas** su altura de recuperación (`x = 41.2`), disparó la contrapresión a
+**10.4 / 10'**, cometió `3` faltas tácticas de contención y encontró el empate `3–3` en el `81'` con
+una transición de **Georges-Kévin Nkoudou** de **75.5 yardas en 10.1 segundos** (`7.47 yd/s`, `0.30 xG`
+acumulado en la secuencia). **AS Monaco**, por su parte, castigó en empate con el gol al contragolpe
+de **Almamy Touré** (`38'`, **51.6 yardas en 9.3 s**, `0.405 xG`) y disparó su velocidad vertical en
+ventaja hasta **7.21 yd/s** aprovechando los espacios dejados por el local.
+
+<FigureFrame
+  figureNumber="Figura 4.4"
+  caption="Haz clic en cualquier gol de la cronología o en los filtros de Game State para ver el desplazamiento de alturas frente a la media de 90', e ilumina cada secuencia decisiva desde la tabla inferior."
+  source="StatsBomb Open Data · Ligue 1 2015/16 · match_id 3900527"
+>
+  <TransitionExplorer client:visible />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  Antes de liberar simultáneamente a ambos laterales en campo contrario, fija en pizarra quién cierra
+  la estructura de <strong>vigilancia ofensiva (3+2 o 2+3)</strong> sobre los dos delanteros más
+  rápidos del rival. Si tu equipo queda en inferioridad tras pérdida en campo contrario, la regla de
+  vestuario es binaria: ahogar al primer receptor en 3 segundos o cometer la{' '}
+  <strong>falta táctica</strong> antes de que la transición cruce la divisoria ($x = 60$).
+</DressingRoomTakeaway>
