@@ -1,0 +1,300 @@
+---
+chapterNumber: 3
+chapterCode: "03"
+chapterTitle: "Posiciones y roles tácticos"
+sheetOrder: "3.2"
+title: "Cómo se clasifican los roles tácticos desde los datos"
+summary: "Los cuatro sistemas de clasificación de roles, criterios medibles por línea, matices estratégicos de la zona derecha (y > 50) y lectura rigurosa de mapas KDE y radares."
+metrics:
+  - "Taxonomías de roles"
+  - "Clasificación en 3 ejes"
+  - "Zona derecha (y > 50)"
+  - "KDE 30×20 (σ = 1.35)"
+  - "Percentiles vs. p90"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Pool multicomp. (424 partidos · 987 pares ≥ 270')"
+    detail: "Métricas reales por línea (GK n=109, CB n=236, FB n=179, MF n=243, W n=128, ST n=92) usadas para validar los criterios espaciales y funcionales de clasificación en 120×80."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Michael Cox · Jonathan Wilson · Spielverlagerung"
+    detail: "Evolución histórica de los sistemas de clasificación de roles: dorsales clásicos 1–11, léxico táctico europeo (regista, mezzala, trequartista, stopper) y nomenclatura moderna."
+  - type: "theory"
+    label: "David Sumpter (Soccermatics) · StatsBomb Research"
+    detail: "Estimación de densidad por núcleo (KDE) en 120×80, separación media/mediana/dispersión y lectura rigurosa de radares de percentiles."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { RoleTaxonomyStage } from '../../../components/interactive/RoleTaxonomyStage';
+
+<AnalystQuestion>
+  Al analizar partidos o leer informes de scouting aparecen decenas de nombres de rol:{' '}
+  <em>arquero líbero</em>, <em>central organizador</em>, <em>lateral invertido</em>,{' '}
+  <em>regista</em>, <em>mezzala</em>, <em>box-to-box</em>, <em>extremo de cal</em> o{' '}
+  <em>falso 9</em>. <strong>¿Qué tipo de clasificación hay detrás de esas etiquetas</strong>, cómo
+  pasamos de la jerga táctica subjetiva a criterios medibles sobre <code>120×80</code> y cómo
+  validamos con mapas KDE y radares a qué categoría pertenece cualquier futbolista?
+</AnalystQuestion>
+
+## Cuatro sistemas de clasificación usados al nombrar roles
+
+Cuando entrenadores, analistas de vídeo y departamentos de datos hablan de «roles», suelen mezclar
+cuatro sistemas de clasificación distintos que conviven en la industria:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Sistema 01 · Vestuario" title="Clasificación tradicional por dorsal (1–11)">
+    Heredada de las numeraciones del siglo XX (el <code>5</code> pivote, el <code>8</code> interior,
+    el <code>10</code> mediapunta, el <code>9</code> delantero). Agiliza la comunicación oral, pero
+    resulta ambigua en datos porque el mismo número agrupa tareas opuestas según el país y el modelo
+    de juego.
+  </EditorialCard>
+  <EditorialCard kicker="Sistema 02 · Cultura táctica" title="Clasificación por léxico de arquetipos">
+    Nombra el perfil cualitativo usando tradición italiana (<em>regista</em>, <em>mezzala</em>,{' '}
+    <em>trequartista</em>), inglesa (<em>sweeper-keeper</em>, <em>stopper</em>, <em>poacher</em>) o
+    moderna (<em>lateral invertido</em>, <em>extremo de cal</em>, <em>falso 9</em>). Explica el{' '}
+    <em>qué hace</em>, pero carece por sí sola de umbrales cuantitativos auditables.
+  </EditorialCard>
+  <EditorialCard kicker="Sistema 03 · Enfoque xTactica" title="Clasificación analítica en 3 ejes medibles" tone="green">
+    Traduce cada etiqueta a tres ejes verificables en <em>event data</em>:{' '}
+    <strong>espacial</strong> en <code>120×80</code> (altura longitudinal <code>x</code> y pasillo{' '}
+    <code>y</code>), <strong>funcional</strong> (<code>p90</code> en pase progresivo, conducción,
+    regate, <code>xA</code> o <code>npxG</code>) y <strong>fase</strong> (mutación con balón vs.
+    sin balón).
+  </EditorialCard>
+  <EditorialCard kicker="Sistema 04 · Scouting cuantitativo" title="Clasificación emergente (clustering)">
+    En lugar de imponer etiquetas previas (ficha <code>3.4</code>), agrupa futbolistas por similitud
+    de sus vectores espaciales y funcionales (<em>k-means</em>, mezclas gaussianas, PCA) y bautiza
+    cada <em>cluster</em> después de observar las nubes reales.
+  </EditorialCard>
+</EditorialDeck>
+
+## Qué criterios separan los roles en cada línea del campo
+
+Un error común es aplicar las mismas métricas a todo el equipo. En una clasificación rigurosa, cada
+posición nominal se subdivide usando las variables espaciales y funcionales que mejor discriminan
+sus tareas reales:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Línea (pares)</th>
+        <th>Criterio espacial (<code>120×80</code>)</th>
+        <th>Criterio funcional (<code>p90</code>)</th>
+        <th>Separación observada en nuestros datos reales</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>GK</code></strong> (n = 109)</td>
+        <td>Altura media y acciones con $x \gt 18$</td>
+        <td>Pases cortos (&lt;25 yd), precisión y paradas / xG prev.</td>
+        <td class="tabular">Arquero Líbero (5.08 acc. fuera del área, med. x = 13.8) vs. Atajador de Línea (2.99, x = 9.8).</td>
+      </tr>
+      <tr>
+        <td><strong><code>CB</code></strong> (n = 236)</td>
+        <td>Altura con balón y eje central vs. <em>half-space</em></td>
+        <td>Pases prog. vs. conducciones vs. despejes y duelos aéreos</td>
+        <td class="tabular">Organizador (3.80 pases prog.) vs. Conducidor (0.91 cond. prog., x = 50.1) vs. Marcador (6.30 desp./bloq.).</td>
+      </tr>
+      <tr>
+        <td><strong><code>FB</code></strong> (n = 179)</td>
+        <td><code>% Toques interiores</code> y toques último tercio</td>
+        <td>Entradas al área / centros vs. acciones defensivas</td>
+        <td class="tabular">Carrilero (81.9% banda) vs. Invertido (29.9% interior, 25.27 3.er tercio) vs. Posicional (31.01 def., 4.83 3.er tercio).</td>
+      </tr>
+      <tr>
+        <td><strong><code>MF</code></strong> (n = 243)</td>
+        <td>Altura media y toques en Zona 14 + área</td>
+        <td>Pases prog., conducciones, <code>xA</code> y trabajo defensivo</td>
+        <td class="tabular">Regista (5.87 pases prog.) vs. Destructor (0.39 Z14, x = 42.4) vs. Mezzala (19.59 Z14) vs. Enganche (0.384 xA, 15.04 def.).</td>
+      </tr>
+      <tr>
+        <td><strong><code>W</code></strong> (n = 128)</td>
+        <td>Amplitud $|y - 40|$ y costado (izq. $y \lt 30$ vs. der. $y \gt 50$)</td>
+        <td>Regates intentados 1v1 vs. <code>npxG</code> y creación <code>xA</code></td>
+        <td class="tabular">Cal Izq. (70.6% banda, 3.40 reg.) y Cal Der. (77.7%, y = 72.6) vs. Invertido Der. (0.374 xA) y Creador HS Der. (y = 51.0, 0.518 npxG).</td>
+      </tr>
+      <tr>
+        <td><strong><code>ST</code></strong> (n = 92)</td>
+        <td><code>% Toques en área</code> vs. toques tercio medio</td>
+        <td><code>npxG</code>, <code>npxG/tiro</code>, prog.+<code>xA</code> y duelos aéreos</td>
+        <td class="tabular">Rematador (23.1% área, 0.675 npxG) vs. Referencia (9.28 aéreos) vs. Asociativo (42.28 tercio medio, 8.2% área).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## La asimetría de bandas: matices estratégicos de la zona derecha (`y > 50`)
+
+Un sesgo habitual al clasificar extremos es asumir que la banda derecha (`y > 50`) funciona como un
+simple espejo geométrico de la banda izquierda (`y < 30`). En el fútbol profesional no es así: la
+distribución biológica de piernas hábiles, el ángulo de los centros hacia el área y la sociedad con
+el lateral introducen **cuatro matices estratégicos propios del costado derecho**:
+
+<SpecLedger>
+  <SpecRow term="Escasez estructural de zurdos" badge="≈ 20% de las plantillas" tone="green">
+    Mientras abundan extremos diestros capaces de jugar a pierna cambiada por la izquierda (como{' '}
+    <strong>Ademola Lookman</strong>, <code>med_y = 24.7</code>), los extremos derechos{' '}
+    <strong>zurdos</strong> de élite son un recurso escaso. Un zurdo partiendo desde{' '}
+    <code>y &gt; 62</code> cambia por completo la geometría del último tercio: al perfilarse hacia
+    dentro habilita tanto el disparo combado al palo largo como el centro con rosca cerrada (
+    <em>inswinger</em>) desde la Zona 15 entre el arquero y los centrales.
+  </SpecRow>
+  <SpecRow term="Inswinger vs. cutback natural" badge="Ángulo de pase en y > 50">
+    En la derecha, el extremo a pierna natural (o ambidiestro pegado a la cal como{' '}
+    <strong>Ousmane Dembélé</strong>, <code>77.7%</code> en banda exterior,{' '}
+    <code>med_y = 72.6</code>) castiga por fuera para buscar línea de fondo y descarga rasa atrás (
+    <em>cutback</em>), sacrificando amenaza propia de remate (<code>0.073 npxG p90 · P22</code>).
+    El extremo derecho zurdo invertido (<strong>Lamine Yamal</strong>, <code>med_y = 69.3</code>)
+    sostiene casi la misma amplitud inicial (<code>26.7 yd · P82</code>), pero al cerrar sobre su
+    izquierda multiplica remates (<code>3.13 p90 · P95</code>), amenaza (
+    <code>0.276 npxG · P84</code>) y asistencias esperadas (<code>0.374 xA p90 · P98</code>).
+  </SpecRow>
+  <SpecRow term="Acoplamiento extremo–lateral" badge="Corredor y > 62">
+    La zona derecha exige una coreografía exacta entre <code>RW</code> y <code>RB</code>. Si el
+    extremo derecho abandona la línea de cal para organizar desde el <em>half-space</em> derecho y
+    la Zona 14 —como <strong>Lionel Messi</strong> en Barcelona (<code>med_y = 51.0</code>, apenas{' '}
+    <code>26.8%</code> en banda y <strong>18.7%</strong> en Zona 14, amplitud{' '}
+    <code>15.7 yd · P2</code>)—, el lateral derecho (<strong>Dani Alves</strong>,{' '}
+    <code>25.27</code> toques en último tercio) debe asumir toda la amplitud exterior. En cambio,
+    cuando <strong>Dembélé</strong> fija la cal derecha en <code>y = 72.6</code>, permite que su
+    lateral derecho cierre como tercer central en vigilancia (<em>rest defense</em>) mientras el
+    equipo sobrecarga el costado izquierdo.
+  </SpecRow>
+  <SpecRow term="Trampa analítica en 120×80" badge="y cruda vs. |y − 40|" tone="red">
+    En coordenadas <code>120×80</code>, promediar la coordenada <code>y</code> de un extremo que
+    cambia de banda o mezclar <code>LW</code> (<code>y &lt; 25</code>) con <code>RW</code> (
+    <code>y &gt; 50</code>) colapsa la media cerca de <code>y = 40</code>. Por eso nuestros radares
+    miden amplitud absoluta con $|y - 40|$ —separando a Dembélé (<code>29.3 yd · P98</code>) y
+    Lamine Yamal (<code>26.7 yd · P82</code>) de Messi (<code>15.7 yd · P2</code>)— mientras los
+    mapas KDE preservan el costado exacto para auditar su acoplamiento con el lateral.
+  </SpecRow>
+</SpecLedger>
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Perfil real en <code>W</code> (n = 128)</th>
+        <th>Costado y mediana <code>(x, y)</code></th>
+        <th>Amplitud <code>|y − 40|</code></th>
+        <th>Banda ext. / Z14</th>
+        <th>Firma ofensiva <code>p90</code> (percentil)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><EntityMark id="spain" showLabel={false} /> <strong>Nico Williams</strong> · Cal (Izq.)</td>
+        <td class="tabular">Izq. · <code>(91.5, 12.1)</code></td>
+        <td class="tabular">26.4 yd (<code>P78</code>)</td>
+        <td class="tabular">70.6% / 3.0%</td>
+        <td class="tabular"><strong>3.40</strong> regates (<code>P97</code>) · 0.221 xA (<code>P80</code>)</td>
+      </tr>
+      <tr>
+        <td><EntityMark id="nigeria" showLabel={false} /> <strong>Ademola Lookman</strong> · Del. Int. (Izq.)</td>
+        <td class="tabular">Izq. · <code>(83.2, 24.7)</code></td>
+        <td class="tabular">20.3 yd (<code>P14</code>)</td>
+        <td class="tabular">45.4% / 6.7%</td>
+        <td class="tabular">0.192 npxG (<code>P66</code>) · 0.230 xA (<code>P81</code>)</td>
+      </tr>
+      <tr>
+        <td><EntityMark id="france" showLabel={false} /> <strong>Ousmane Dembélé</strong> · Cal (Der.)</td>
+        <td class="tabular">Der. · <code>(81.1, 72.6)</code></td>
+        <td class="tabular"><strong>29.3 yd</strong> (<code>P98</code>)</td>
+        <td class="tabular"><strong>77.7%</strong> / 2.9%</td>
+        <td class="tabular">0.260 xA (<code>P86</code>) · 5.62 área (<code>P87</code>) · 0.073 npxG (<code>P22</code>)</td>
+      </tr>
+      <tr>
+        <td><EntityMark id="spain" showLabel={false} /> <strong>Lamine Yamal</strong> · Invertido (Der.)</td>
+        <td class="tabular">Der. · <code>(89.5, 69.3)</code></td>
+        <td class="tabular">26.7 yd (<code>P82</code>)</td>
+        <td class="tabular">69.3% / 7.1%</td>
+        <td class="tabular"><strong>0.374 xA</strong> (<code>P98</code>) · 3.13 tiros (<code>P95</code>) · 0.276 npxG (<code>P84</code>)</td>
+      </tr>
+      <tr>
+        <td><EntityMark id="argentina" showLabel={false} /> <strong>Lionel Messi</strong> · Creador HS (Der.)</td>
+        <td class="tabular">Der. · <code>(78.3, 51.0)</code></td>
+        <td class="tabular"><strong>15.7 yd</strong> (<code>P2</code>)</td>
+        <td class="tabular">26.8% / <strong>18.7%</strong></td>
+        <td class="tabular"><strong>0.518 npxG</strong> (<code>P99</code>) · <strong>0.381 xA</strong> (<code>P99</code>) · 3.79 reg. (<code>P98</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## El marco de 4 capas y cómo leer KDE y radares
+
+Para que cualquier clasificación sea auditable y no una opinión, cada rol del cuaderno se documenta
+bajo la misma **plantilla de 4 capas** —**(1) Función táctica → (2) Dilema que crea al rival → (3)
+Huella espacial KDE → (4) Firma en radar de 6 ejes**— apoyada en dos instrumentos complementarios:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Capa espacial · 30×20" title="Mapa de calor KDE en 120×80" tone="green">
+    Celdas de <code>4 × 4 yd</code> con suavizado gaussiano ($\sigma = 1.35$, normalizado a{' '}
+    $[0, 1]$) que separa estrictamente juego abierto <strong>Con balón</strong> de fase{' '}
+    <strong>Sin balón</strong>. Dibuja mediana $(\tilde{x}, \tilde{y})$ y elipse de dispersión{' '}
+    $(\pm 0.5\sigma_x, \pm 0.5\sigma_y)$ en escala térmica perceptual normalizada (frío → caliente) sin fronteras artificiales.
+  </EditorialCard>
+  <EditorialCard kicker="Capa funcional · 6 ejes" title="Radar de percentiles + magnitud p90">
+    Posiciona al futbolista contra su grupo de pares real ($\ge 270$ min) en seis ejes específicos
+    de su línea. Cada vértice muestra siempre el <strong>percentil</strong>, el{' '}
+    <strong>valor bruto p90</strong> y la <strong>mediana del grupo</strong> para evitar falsas
+    lecturas sobre distribuciones estrechas.
+  </EditorialCard>
+</EditorialDeck>
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Evaluar un rol con la plantilla métrica de otro:</strong> medir a un lateral
+      posicional por centros p90, a un pivote destructor por <code>xA</code> o a un central
+      marcador por conducciones progresivas clasifica como «déficit» lo que es simplemente otra
+      categoría de rol. <em>Mitigación:</em> inspeccionar siempre la forma completa de los 6 ejes y
+      su huella KDE antes de valorar el rendimiento.
+    </li>
+    <li>
+      <strong>Mezclar acciones con balón y sin balón en el mismo heatmap:</strong> un jugador que
+      presiona muy alto o repliega muy profundo desplaza su centroide real si mezclas fases.{' '}
+      <em>Mitigación:</em> mantener siempre capas separadas para <strong>Con balón</strong> y{' '}
+      <strong>Sin balón</strong>.
+    </li>
+    <li>
+      <strong>Tratar las etiquetas de rol como cajas estancas:</strong> en el fútbol real los roles
+      forman un espectro continuo y muchos futbolistas combinan rasgos de dos categorías. La
+      taxonomía ordena la conversación y el filtrado de datos, no sustituye el contexto de vídeo.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Verificación interactiva de la clasificación en las 6 líneas
+
+Recorre las seis líneas del campo de arco propio a arco rival (`GK` → `ST`) para comprobar cómo se
+separan matemáticamente los arquetipos: a la izquierda, el gráfico de percentiles reales muestra la
+brecha (`Δ`) entre roles sobre los 6 ejes de cada puesto frente a la mediana `P50`; a la derecha,
+las siluetas espaciales `120×80` se sincronizan al pasar el cursor y alternan entre **Con balón** y
+**Sin balón**.
+
+<FigureFrame
+  figureNumber="Figura 3.2"
+  caption="Banco comparativo de clasificación por líneas: gráfico de dispersión de percentiles (Cleveland Dot-Plot) sincronizado con las siluetas espaciales KDE 120×80 en cada uno de los seis puestos."
+  source="StatsBomb Open Data · 424 partidos · 987 pares ≥ 270'"
+>
+  <RoleTaxonomyStage client:load />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  Cuando redactes un informe de rival o una ficha de scouting, evita quedarte en etiquetas sueltas
+  sin criterio detrás: define cada rol con tres coordenadas comprobables —<strong>dónde opera en{' '}
+  <code>120×80</code></strong>, <strong>qué tarea repite con balón</strong> y <strong>cómo actúa
+  sin balón</strong>—. Ese lenguaje común evita malentendidos entre analistas, entrenadores y
+  dirección deportiva en cualquier línea del campo.
+</DressingRoomTakeaway>

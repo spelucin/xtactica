@@ -1,0 +1,192 @@
+---
+chapterNumber: 3
+chapterCode: "03"
+chapterTitle: "Posiciones y roles tácticos"
+sheetOrder: "3.4"
+title: "Detectar roles con datos: grupos de pares, roles híbridos y trampas"
+summary: "Cómo construir grupos de pares justos y clustering conductual en lugar de agrupar por etiqueta posicional, anatomía de roles híbridos y los 5 sesgos críticos en scouting de datos."
+metrics:
+  - "Peer Groups (≥ 270')"
+  - "Clustering conductual"
+  - "Roles híbridos"
+  - "Team-Style Bias"
+  - "Scatter de pares"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Nube real de grupos de pares (424 partidos)"
+    detail: "Todos los futbolistas con ≥ 270 minutos en ST (n = 92), FB (n = 179), CB (n = 236), MF (n = 243) y W (n = 128) sobre 8 competiciones reales."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "StatsBomb Research · Friends of Tracking · Soccermatics"
+    detail: "Construcción de grupos de pares (peer groups), ajuste por estilo de equipo (PAdj / posesión), PCA/k-means conductual y sesgo de muestra en scouting."
+  - type: "theory"
+    label: "American Soccer Analysis · Ted Knutson"
+    detail: "Evaluación de roles híbridos con/sin balón, límites de los percentiles sin valor bruto p90 y estabilidad muestral entre torneos cortos y ligas."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { RoleScatterMap } from '../../../components/interactive/RoleScatterMap';
+
+<AnalystQuestion>
+  Si la columna <code>position</code> agrupa juntos a jugadores que hacen trabajos opuestos,{' '}
+  <strong>¿cómo construyen los analistas grupos de pares justos (<em>peer groups</em>) para detectar
+  roles automáticamente desde los datos</strong>, cómo identificamos a los jugadores con{' '}
+  <strong>roles híbridos</strong> (atacan como uno y defienden como otro) y qué cinco trampas
+  invalidan la mayoría de los modelos de scouting por percentiles?
+</AnalystQuestion>
+
+## De la etiqueta posicional al *clustering* conductual
+
+Cuando comparas futbolistas para reclutamiento o análisis de rival, el primer paso no es calcular
+percentiles sobre toda la liga, sino definir **contra quién es justo compararlos**. Existen dos
+niveles de grupos de pares:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Nivel 01 · Línea base" title="Grupo de pares por posición nominal">
+    Reúne a todos los futbolistas con la misma etiqueta base (<code>ST</code>, <code>FB</code>,{' '}
+    <code>CB</code>, <code>MF</code>, <code>W</code>) por encima de un umbral mínimo de minutos (en
+    xTactica, $\ge 270$ minutos sobre 424 partidos reales). Sirve para{' '}
+    <strong>detectar en qué se separa un rol</strong> respecto a la mediana de su línea.
+  </EditorialCard>
+  <EditorialCard kicker="Nivel 02 · Scouting real" title="Grupo de pares por clustering conductual" tone="green">
+    Estandariza variables espaciales (zonas KDE, mediana, amplitud $|y - 40|$) y funcionales
+    mediante $z$-scores para agrupar jugadores por distancia conductual (<em>k-means</em>, mezclas
+    gaussianas o PCA). Así, un Falso 9 compite solo contra otros Falsos 9 y un extremo creador de{' '}
+    <em>half-space</em> contra perfiles equivalentes.
+  </EditorialCard>
+</EditorialDeck>
+
+## Roles híbridos: atacar como uno y defender como otro
+
+Los sistemas modernos multiplican los **roles híbridos**, futbolistas cuya huella espacial **Con
+balón** pertenece a una posición distinta de su huella **Sin balón**:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Defensa de 3 → Lateral" meta="Leverkusen · 1,387'" title="Piero Hincapié">
+    <EntityMark slot="mark" id="ecuador" showLabel={false} />
+    Defiende en línea de centrales con mediana en <code>x = 40.5</code>, pero con balón salta hasta{' '}
+    <strong><code>x = 50.1</code></strong> con <strong>49.8%</strong> de toques exteriores y{' '}
+    <code>0.91</code> conducciones progresivas p90 (<code>P90</code>).
+  </EditorialCard>
+  <EditorialCard kicker="Lateral → 3.er Central" meta="Canadá · 540'" title="Alistair Johnston">
+    <EntityMark slot="mark" id="canada" showLabel={false} />
+    Arranca como <code>Right Back</code>, pero cierra al carril interior (<strong>30.5%</strong>{' '}
+    interior, <code>P86</code>) quedándose en <code>x = 49.0</code> con solo <code>4.83</code>{' '}
+    toques en último tercio (<code>P12</code>) mientras su par opuesto ataca toda la banda.
+  </EditorialCard>
+  <EditorialCard kicker="Delantero → 1.er Pivote" meta="Liverpool · 1,656'" title="Roberto Firmino">
+    <EntityMark slot="mark" id="brazil" showLabel={false} />
+    Lidera la presión tras pérdida desde el tercio medio (<code>744</code> acciones sin balón,
+    mediana defensiva <code>x = 67.6</code>), actuando en fase defensiva como primer centrocampista
+    de contención.
+  </EditorialCard>
+</EditorialDeck>
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Sesgo de estilo de equipo (<em>Team-Style Bias</em>):</strong> un central del Bayer
+      Leverkusen (Hincapié, <code>77.57</code> pases p90) o un lateral del FC Barcelona (Dani Alves,{' '}
+      <code>25.27</code> toques en último tercio p90) inflan sus métricas ofensivas por el dominio de
+      posesión de su equipo, mientras un pivote de Marruecos 2022 (Amrabat) o un central de Nigeria
+      (Troost-Ekong) acumulan más acciones defensivas porque su bloque espera sin balón.{' '}
+      <em>Mitigación:</em> contrastar proporciones (<code>% interior</code>, <code>% área</code>) y
+      ajustar volumen defensivo por posesión rival (<em>PAdj</em>).
+    </li>
+    <li>
+      <strong>Contaminación por balón parado:</strong> incluir córners, tiros libres y saques de
+      banda distorsiona simultáneamente los mapas KDE (arrastrando ejecutores a las esquinas y
+      centrales al área rival) y el <code>xA</code> de especialistas de pelota parada.{' '}
+      <em>Mitigación:</em> aislar juego abierto en mapas espaciales y separar siempre creación a
+      balón parado.
+    </li>
+    <li>
+      <strong>Mezclar posiciones entre partidos de la misma temporada:</strong> un polivalente que
+      juega 10 partidos de lateral y 10 de extremo produce un promedio híbrido que no refleja ninguno
+      de sus dos roles reales. <em>Mitigación:</em> filtrar partido a partido por la posición
+      mayoritaria ocupada antes de agregar.
+    </li>
+    <li>
+      <strong>Leer percentiles sin valores brutos <code>p90</code>:</strong> un <code>P85</code> en
+      un grupo de pares de bajo volumen puede representar menos de <code>1</code> acción cada 90 minutos.{' '}
+      <em>Mitigación:</em> emparejar siempre cada percentil con su valor bruto <code>p90</code> y la
+      mediana del grupo de pares.
+    </li>
+    <li>
+      <strong>Tamaño muestral en torneos cortos vs. ligas completas:</strong> 250–400 minutos (4–6
+      partidos de Mundial, AFCON o Copa América) estabilizan razonablemente las zonas espaciales KDE
+      y el volumen de pases/duelos, pero dejan alta varianza en eventos raros como goles,{' '}
+      <code>npxG</code> o <code>xA</code>. <em>Mitigación:</em> exigir <code>≥ 900–1,200</code>{' '}
+      minutos antes de tomar decisiones de fichaje sobre métricas de finalización.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: sub-clusters de roles dentro de la misma etiqueta nominal
+
+El gráfico de dispersión siguiente dibuja a **todos los futbolistas reales con $\ge 270$ minutos**
+de nuestro pool de 424 partidos dentro de las cinco líneas de campo (`ST`, `FB`, `CB`, `MF` y `W`),
+destacando dónde cae cada perfil del dosier frente a la mediana del grupo:
+
+<SpecLedger>
+  <SpecRow term="ST · Delanteros" badge="n = 92 · med. 17.54 / 12.6%">
+    <strong>Roberto Firmino</strong> se dispara a la esquina asociativa (<code>42.28</code> toques
+    tercio medio, <code>8.2%</code> área), <strong>Luis Suárez</strong> domina el remate interior (
+    <code>16.08</code>, <code>23.1%</code> área) y <strong>Salomón Rondón</strong> destaca por
+    tamaño aéreo (<code>9.28</code> duelos aéreos p90).
+  </SpecRow>
+  <SpecRow term="FB · Laterales" badge="n = 179 · med. 21.0% / 10.10">
+    <strong>Dani Alves</strong> ocupa el cuadrante superior interior (<code>29.9%</code> interior,{' '}
+    <code>25.27</code> último tercio), <strong>Alistair Johnston</strong> el inferior defensivo (
+    <code>30.5%</code> interior por cierre posicional, solo <code>4.83</code> último tercio) y{' '}
+    <strong>Achraf Hakimi</strong> el corredor exterior (<code>18.1%</code> interior,{' '}
+    <code>12.39</code> último tercio).
+  </SpecRow>
+  <SpecRow term="CB · Centrales" badge="n = 236">
+    <strong>Joachim Andersen</strong> (<code>4.28</code> acciones progresivas p90) y{' '}
+    <strong>Piero Hincapié</strong> (<code>2.73</code>) se despegan por completo del marcador puro{' '}
+    <strong>William Troost-Ekong</strong> (<code>0.73</code> prog., <code>6.30</code>{' '}
+    despejes+bloqueos).
+  </SpecRow>
+  <SpecRow term="MF · Mediocampistas" badge="n = 243">
+    <strong>Florian Wirtz</strong> (<code>19.59</code> toques Z14+área),{' '}
+    <strong>Ahmed Jahouh</strong> (<code>3.28</code> Z14, <code>29.35</code> trabajo defensivo),{' '}
+    <strong>James Rodríguez</strong> (<code>6.17</code> Z14, <code>15.04</code> def.) y{' '}
+    <strong>Sofyan Amrabat</strong> (<code>0.39</code> Z14+área) forman cuatro sub-clusters
+    independientes bajo la misma línea nominal.
+  </SpecRow>
+  <SpecRow term="W · Extremos (izq. y der.)" badge="n = 128 · med. 24.05 yd / 0.15 npxG" tone="green">
+    Al graficar amplitud $|y - 40|$ frente a <code>npxG p90</code>, los tres perfiles de banda
+    derecha recorren todo el espectro horizontal: <strong>Ousmane Dembélé</strong> se sitúa en el
+    extremo derecho de máxima amplitud (<code>29.3 yd</code>, <code>0.073 npxG</code>),{' '}
+    <strong>Lamine Yamal</strong> combina amplitud alta y gol (<code>26.7 yd</code>,{' '}
+    <code>0.276 npxG</code>) junto al espejo izquierdo <strong>Nico Williams</strong> (
+    <code>26.4 yd</code>, <code>0.170 npxG</code>), mientras <strong>Lionel Messi</strong> se
+    desmarca en el vértice superior izquierdo (<code>15.7 yd</code>, <code>0.518 npxG</code>) por
+    encima de <strong>Ademola Lookman</strong> (<code>20.3 yd</code>, <code>0.192 npxG</code>).
+  </SpecRow>
+</SpecLedger>
+
+<FigureFrame
+  figureNumber="Figura 3.4"
+  caption="Nube real completa de grupos de pares (≥ 270 min en 424 partidos) demostrando cómo los roles tácticos se separan en cuadrantes opuestos dentro de ST, FB, CB, MF y W. Cada arquetipo destacado recibe un tono propio del espectro mineral; en extremos, círculo indica banda izquierda y rombo banda derecha."
+  source="StatsBomb Open Data · role_scatter_pool.json (ST 92 · FB 179 · CB 236 · MF 243 · W 128)"
+>
+  <RoleScatterMap client:load initialPos="ST" />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  En un departamento de scouting con recursos ajustados, nunca fiches al «jugador con más área verde
+  en el radar» de su posición nominal: primero <strong>dibuja el cuadrante del rol</strong> que
+  necesita tu modelo de juego en un scatter de dos variables clave, filtra únicamente a los
+  candidatos que ya habitan ese sub-cluster conductual y solo entonces compara eficiencia y contexto
+  de equipo en vídeo.
+</DressingRoomTakeaway>

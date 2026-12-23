@@ -1,0 +1,243 @@
+---
+chapterNumber: 3
+chapterCode: "03"
+chapterTitle: "Posiciones y roles tácticos"
+sheetOrder: "3.3"
+title: "Dosier global de roles tácticos (21 perfiles reales)"
+summary: "Catálogo interactivo completo con 21 futbolistas reales de 5 confederaciones y 8 competiciones sobre StatsBomb 120×80 (incluyendo extremos izquierdos y derechos): mapas KDE, radares de percentiles y fichas de 4 capas."
+metrics:
+  - "21 roles reales"
+  - "8 competiciones · 424 PJ"
+  - "KDE 30×20"
+  - "Radares 6 ejes"
+  - "Comparador A vs. B"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Pool multicomp. (424 partidos reales)"
+    detail: "Mundial 2022, AFCON 2023, Copa América 2024, UEFA Euro 2024, Indian Super League 2021/22, 1. Bundesliga 2023/24 (Leverkusen), La Liga 2015/16 (Barcelona) y Premier League 2015/16 (Liverpool)."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "data"
+    label: "Grupos de pares reales (≥ 270 min por posición nominal)"
+    detail: "GK (n = 109), CB (n = 236), FB (n = 179), MF (n = 243), W (n = 128) y ST (n = 92) procesados bajo limpieza homogénea de juego abierto en StatsBomb 120×80."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Spielverlagerung · The Coaches' Voice · StatsBomb Research"
+    detail: "Taxonomía funcional de roles por línea (arquero líbero, central organizador/conducidor, lateral invertido, regista, mezzala, enganche, extremo de cal, delantero interior y falso 9)."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { RoleDossier } from '../../../components/interactive/RoleDossier';
+
+<AnalystQuestion>
+  Una vez fijadas las tres dimensiones de clasificación y el marco de cuatro capas, ¿cómo se ven las
+  huellas espaciales KDE y los radares de percentiles a lo largo de <strong>todas las líneas del
+  campo</strong> —desde el arquero hasta el delantero centro— cuando contrastamos roles opuestos
+  dentro de un catálogo internacional diverso?
+</AnalystQuestion>
+
+## Explorador y comparador maestro (21 perfiles · 8 competiciones · 424 partidos)
+
+El dosier interactivo siguiente reúne **21 perfiles reales** extraídos íntegramente de **424
+partidos verificados** en StatsBomb Open Data (abarcando CAF, CONMEBOL, CONCACAF, liga AFC de India
+y UEFA), incluyendo tanto extremos izquierdos como tres arquetipos diferenciados en la zona derecha
+(`y > 50`). Selecciona cualquier jugador directamente en el **directorio izquierdo** y utiliza el
+selector **Comparar** en la cabecera si deseas enfrentarlo a otro perfil de su misma línea.
+
+<FigureFrame
+  figureNumber="Figura 3.3"
+  caption="Directorio Maestro–Detalle de 21 roles tácticos reales en StatsBomb 120×80: mapa de calor térmico normalizado (frío → caliente), radar de 6 ejes con explicación de métricas y popup guía para el valor n y los iconos."
+  source="StatsBomb Open Data · 8 competiciones · 424 partidos"
+>
+  <RoleDossier client:load initialRoleId="mf-mezzala" />
+</FigureFrame>
+
+<details class="xt-disclosure">
+  <summary class="xt-disclosure__summary">
+    Ver tabla resumen de los 21 perfiles por línea (huella 120×80 y firma p90)
+  </summary>
+  <div class="xt-disclosure__body">
+    <div class="xt-table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Línea (pares)</th>
+            <th>Jugador y competición</th>
+            <th>Rol táctico</th>
+            <th>Huella espacial <code>120×80</code></th>
+            <th>Firma métrica real <code>p90</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2"><strong><code>GK</code></strong><br /><span class="text-sm text-muted tabular">109 pares</span></td>
+            <td><EntityMark id="south-africa" showLabel={false} /> <strong>Ronwen Williams</strong> · AFCON 23 (726&apos;)</td>
+            <td>Arquero Líbero</td>
+            <td class="tabular">Med. <code>(13.8, 43.7)</code></td>
+            <td class="tabular"><strong>5.08</strong> fuera área (<code>P82</code>) · +0.07 xG prev. (<code>P99</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="colombia" showLabel={false} /> <strong>Camilo Vargas</strong> · Copa Amér. 24 (601&apos;)</td>
+            <td>Atajador de Línea</td>
+            <td class="tabular">Med. <code>(9.8, 39.5)</code></td>
+            <td class="tabular">2.99 fuera área (<code>P51</code>) · altura 7.7 yd (<code>P56</code>)</td>
+          </tr>
+          <tr>
+            <td rowspan="3"><strong><code>CB</code></strong><br /><span class="text-sm text-muted tabular">236 pares</span></td>
+            <td><EntityMark id="denmark" showLabel={false} /> <strong>Joachim Andersen</strong> · Euro 24 (379&apos;)</td>
+            <td>Central Organizador</td>
+            <td class="tabular">Med. <code>(49.0, 62.4)</code></td>
+            <td class="tabular"><strong>3.80</strong> pases prog. (<code>P99</code>) · 7.13 aéreos+int. (<code>P93</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="ecuador" showLabel={false} /> <strong>Piero Hincapié</strong> · Leverkusen 23/24 (1,387&apos;)</td>
+            <td>Central Conducidor</td>
+            <td class="tabular">HS izq. <code>(50.1, 18.0)</code></td>
+            <td class="tabular"><strong>77.57</strong> pases (<code>P98</code>) · <strong>0.91</strong> cond. prog. (<code>P90</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="nigeria" showLabel={false} /> <strong>William Troost-Ekong</strong> · AFCON 23 (614&apos;)</td>
+            <td>Central Marcador</td>
+            <td class="tabular">Med. <code>(35.5, 42.8)</code></td>
+            <td class="tabular"><strong>6.30</strong> desp.+bloq. (<code>P64</code>) · solo 23.46 pases (<code>P8</code>)</td>
+          </tr>
+          <tr>
+            <td rowspan="3"><strong><code>FB</code></strong><br /><span class="text-sm text-muted tabular">179 pares</span></td>
+            <td><EntityMark id="morocco" showLabel={false} /> <strong>Achraf Hakimi</strong> · Mundial 22 (661&apos;)</td>
+            <td>Carrilero Profundo</td>
+            <td class="tabular">81.9% banda · <code>(48.7, 71.2)</code></td>
+            <td class="tabular">1.09 cond. prog. (<code>P74</code>) · 23.43 def. (<code>P80</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="brazil" showLabel={false} /> <strong>Dani Alves</strong> · Barcelona 15/16 (2,205&apos;)</td>
+            <td>Lateral Invertido</td>
+            <td class="tabular">29.9% int. · <code>(64.2, 67.8)</code></td>
+            <td class="tabular"><strong>25.27</strong> 3.er tercio (<code>P92</code>) · <strong>2.86</strong> ent. área (<code>P98</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="canada" showLabel={false} /> <strong>Alistair Johnston</strong> · Copa Amér. 24 (540&apos;)</td>
+            <td>Lateral Posicional</td>
+            <td class="tabular">30.5% int. · <code>(49.0, 68.0)</code></td>
+            <td class="tabular"><strong>31.01</strong> acc. def. (<code>P97</code>) · solo 4.83 3.er tercio (<code>P12</code>)</td>
+          </tr>
+          <tr>
+            <td rowspan="5"><strong><code>MF</code></strong><br /><span class="text-sm text-muted tabular">243 pares</span></td>
+            <td><EntityMark id="morocco" showLabel={false} /> <strong>Ahmed Jahouh</strong> · Mumbai City 21/22 (1,319&apos;)</td>
+            <td>Pivote Organizador</td>
+            <td class="tabular">Med. <code>(47.0, 33.4)</code></td>
+            <td class="tabular"><strong>5.87</strong> pases prog. (<code>P99</code>) · 29.35 def. (<code>P94</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="morocco" showLabel={false} /> <strong>Sofyan Amrabat</strong> · Mundial 22 (698&apos;)</td>
+            <td>Pivote Destructor</td>
+            <td class="tabular">Med. <code>(42.4, 43.4)</code></td>
+            <td class="tabular">Solo 0.39 Z14+área (<code>P2</code>) · 22.68 def. (<code>P59</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="ivory-coast" showLabel={false} /> <strong>Franck Kessié</strong> · AFCON 23 (657&apos;)</td>
+            <td>Interior Box-to-Box</td>
+            <td class="tabular">67.5% tercio medio</td>
+            <td class="tabular">1.78 pases prog. (<code>P64</code>) · 0.68 cond. (<code>P56</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="germany" showLabel={false} /> <strong>Florian Wirtz</strong> · Leverkusen 23/24 (1,930&apos;)</td>
+            <td>Interior Half-Space</td>
+            <td class="tabular">HS izq. <code>(78.8, 30.2)</code></td>
+            <td class="tabular"><strong>19.59</strong> Z14+área (<code>P99</code>) · <strong>3.31</strong> cond. prog. (<code>P99</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="colombia" showLabel={false} /> <strong>James Rodríguez</strong> · Copa Amér. 24 (467&apos;)</td>
+            <td>Enganche Zona 14</td>
+            <td class="tabular">Med. <code>(65.0, 37.0)</code></td>
+            <td class="tabular"><strong>0.384</strong> xA (<code>P99</code>) · 3.28 pases prog. (<code>P95</code>) · 15.04 def. (<code>P7</code>)</td>
+          </tr>
+          <tr>
+            <td rowspan="5"><strong><code>W</code></strong><br /><span class="text-sm text-muted tabular">128 pares</span><br /><span class="text-sm text-muted">2 Izq. · 3 Der.</span></td>
+            <td><EntityMark id="spain" showLabel={false} /> <strong>Nico Williams</strong> · Euro 24 (504&apos;)</td>
+            <td>Extremo Cal (Izq.)</td>
+            <td class="tabular">70.6% banda · <code>(91.5, 12.1)</code></td>
+            <td class="tabular"><strong>3.40</strong> regates (<code>P97</code>) · amplitud 26.4 yd (<code>P78</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="nigeria" showLabel={false} /> <strong>Ademola Lookman</strong> · AFCON 23 (470&apos;)</td>
+            <td>Delantero Int. (Izq.)</td>
+            <td class="tabular">54.7% int. · <code>(83.2, 24.7)</code></td>
+            <td class="tabular">0.230 xA (<code>P81</code>) · 0.192 npxG (<code>P66</code>) · 20.3 yd (<code>P14</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="france" showLabel={false} /> <strong>Ousmane Dembélé</strong> · Mundial 22 (448&apos;)</td>
+            <td>Extremo Cal (Der.)</td>
+            <td class="tabular"><strong>77.7%</strong> banda · <code>(81.1, 72.6)</code></td>
+            <td class="tabular">Amplitud <strong>29.3 yd</strong> (<code>P98</code>) · 0.260 xA (<code>P86</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="spain" showLabel={false} /> <strong>Lamine Yamal</strong> · Euro 24 (517&apos;)</td>
+            <td>Invertido (Der.)</td>
+            <td class="tabular">69.3% banda · <code>(89.5, 69.3)</code></td>
+            <td class="tabular"><strong>0.374</strong> xA (<code>P98</code>) · 3.13 tiros (<code>P95</code>) · 0.276 npxG (<code>P84</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="argentina" showLabel={false} /> <strong>Lionel Messi</strong> · Barcelona 15/16 (2,614&apos;)</td>
+            <td>Creador HS (Der.)</td>
+            <td class="tabular">73.2% int. · <code>(78.3, 51.0)</code></td>
+            <td class="tabular"><strong>0.518</strong> npxG (<code>P99</code>) · <strong>0.381</strong> xA (<code>P99</code>) · 15.7 yd (<code>P2</code>)</td>
+          </tr>
+          <tr>
+            <td rowspan="3"><strong><code>ST</code></strong><br /><span class="text-sm text-muted tabular">92 pares</span></td>
+            <td><EntityMark id="venezuela" showLabel={false} /> <strong>Salomón Rondón</strong> · Copa Amér. 24 (340&apos;)</td>
+            <td>Delantero Referencia</td>
+            <td class="tabular">Med. <code>(86.5, 38.9)</code></td>
+            <td class="tabular"><strong>9.28</strong> duelos aéreos (<code>P91</code>) · 0.407 npxG (<code>P73</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="uruguay" showLabel={false} /> <strong>Luis Suárez</strong> · Barcelona 15/16 (3,151&apos;)</td>
+            <td>Cazagoles (Poacher)</td>
+            <td class="tabular">23.1% área · <code>(91.5, 42.3)</code></td>
+            <td class="tabular"><strong>0.675</strong> npxG (<code>P98</code>) · 0.180 npxG/tiro (<code>P90</code>)</td>
+          </tr>
+          <tr>
+            <td><EntityMark id="brazil" showLabel={false} /> <strong>Roberto Firmino</strong> · Liverpool 15/16 (1,656&apos;)</td>
+            <td>Falso 9 (Asociativo)</td>
+            <td class="tabular">Med. <code>(72.8, 44.9)</code></td>
+            <td class="tabular"><strong>42.28</strong> 1/3 medio (<code>P99</code>) · 1.77 prog.+xA (<code>P95</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Mezclar competiciones de distinta cadencia en un mismo pool:</strong> comparar una
+      temporada completa de liga dominante (como Luis Suárez o Dani Alves en Barcelona, o Florian
+      Wirtz en Leverkusen) frente a un torneo corto de selecciones de 4–7 partidos (como Joachim
+      Andersen o Salomón Rondón) introduce diferencias de posesión y varianza muestral.{' '}
+      <em>Mitigación:</em> mostrar siempre competición, partidos y minutos exactos en la cabecera
+      del dosier.
+    </li>
+    <li>
+      <strong>Usar <code>xG</code> previo al tiro como si fuera <code>PSxG</code> en arqueros:</strong>{' '}
+      StatsBomb Open Data no publica <em>Post-Shot xG</em> comercial; el eje de{' '}
+      <code>xG prevenido a puerta</code> mide disparos a portería menos goles encajados y es
+      sensible a la puntería del rematador.
+    </li>
+    <li>
+      <strong>Asumir que la etiqueta nominal resume toda la temporada del jugador:</strong> varios
+      perfiles (como Piero Hincapié, que alterna central izquierdo y carrilero en Leverkusen, o
+      Roberto Firmino en Liverpool) cambian de demarcación según el partido; aquí se filtraron
+      estrictamente sus partidos válidos en la posición objetivo.
+    </li>
+  </ol>
+</MetricTraps>
+
+<DressingRoomTakeaway>
+  Usa este dosier como <strong>diccionario compartido entre analistas y cuerpo técnico</strong>:
+  cuando un entrenador pida «un pivote organizador como Jahouh» o «un interior de <em>half-space</em>{' '}
+  como Wirtz», basta con fijar las 2–3 métricas de firma del radar y la zona KDE dominante en{' '}
+  <code>120×80</code> para rastrear perfiles equivalentes dentro del presupuesto real del club.
+</DressingRoomTakeaway>

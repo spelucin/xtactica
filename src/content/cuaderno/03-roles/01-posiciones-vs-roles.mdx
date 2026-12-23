@@ -1,0 +1,196 @@
+---
+chapterNumber: 3
+chapterCode: "03"
+chapterTitle: "Posiciones y roles tácticos"
+sheetOrder: "3.1"
+title: "El mapa de posiciones vs. la realidad de los roles"
+summary: "Por qué agrupar futbolistas por la columna position arruina el scouting y los radares de percentiles, demostrado enfrentando a dos laterales derechos reales: Achraf Hakimi vs. Dani Alves."
+metrics:
+  - "Posición vs. Rol vs. Perfil"
+  - "GROUP BY position"
+  - "Heatmaps KDE 120×80"
+  - "Radar 6 ejes"
+  - "Grupo de pares (FB)"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Contraste Right Back (FB, n = 179 pares)"
+    detail: "Achraf Hakimi (Marruecos, Mundial 2022 · 7 PJ · 661') vs. Dani Alves (FC Barcelona, La Liga 2015/16 · 29 PJ · 2,205') evaluados contra 179 laterales/carrileros reales (≥ 270') sobre StatsBomb 120×80."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "data"
+    label: "StatsBomb Open Data Specification (v4.0)"
+    detail: "Taxonomía oficial de 25 etiquetas nominales de posición, filtrado de juego abierto y exclusión de tanda de penales."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Ted Knutson · StatsBomb Technical Archive"
+    detail: "Diseño de radares de percentiles por posición, lectura contextual y sesgos de comparación entre roles incompatibles."
+  - type: "theory"
+    label: "René Marić (Spielverlagerung) · The Coaches' Voice · Total Football Analysis"
+    detail: "Diferenciación operativa entre posición de partida, rol táctico con/sin balón y arquetipos funcionales modernos."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { RoleDuelCompare } from '../../../components/interactive/RoleDuelCompare';
+
+<AnalystQuestion>
+  En cualquier tabla de eventos de fútbol, cada fila incluye una columna cómoda llamada{' '}
+  <code>position</code>: <code>Right Back</code>, <code>Center Forward</code> o{' '}
+  <code>Center Defensive Midfield</code>. Cuando un analista construye un radar de percentiles o un
+  filtro de reclutamiento haciendo <code>GROUP BY position</code>, asume que todos los jugadores con
+  esa etiqueta cumplen el mismo trabajo. ¿Por qué esa suposición destruye el scouting y cómo
+  separamos posición nominal, rol táctico y perfil individual sobre <code>120×80</code>?
+</AnalystQuestion>
+
+## Tres capas que los datos nominales mezclan
+
+En el Capítulo 2 vimos por qué el «número de teléfono» colectivo (`4-3-3`, `4-2-3-1`) falla al
+describir la estructura real de un equipo. Al bajar al nivel individual ocurre exactamente el mismo
+fenómeno: una sola columna de texto intenta resumir **tres conceptos independientes**:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Capa 01 · Planilla" title="Posición nominal">
+    El punto de partida geográfico en el dibujo inicial (<code>Right Back</code>,{' '}
+    <code>Center Forward</code>). Responde únicamente a <em>dónde arranca</em> el futbolista en el
+    saque inicial, no a qué hace durante los 90 minutos.
+  </EditorialCard>
+  <EditorialCard kicker="Capa 02 · Modelo de juego" title="Rol táctico" tone="green">
+    El conjunto de tareas, alturas, carriles y decisiones que el entrenador exige con y sin balón
+    (por ejemplo, <em>Carrilero Profundo</em> en banda exterior frente a <em>Lateral Invertido</em>{' '}
+    cerrando al mediocampo).
+  </EditorialCard>
+  <EditorialCard kicker="Capa 03 · Individuo" title="Perfil del jugador">
+    Las capacidades físicas, técnicas y cognitivas propias del futbolista (aceleración en 30 m,
+    lectura entre líneas, juego aéreo, golpeo). Un mismo jugador puede ejecutar roles distintos
+    según el cuerpo técnico.
+  </EditorialCard>
+</EditorialDeck>
+
+## El mapa de las 6 familias nominales y sus arquetipos reales
+
+Las 25 etiquetas detalladas de la especificación StatsBomb se agrupan operativamente en **6
+posiciones nominales base**, cada una habitada por roles tácticos que producen huellas espaciales y
+radares opuestos:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Posición nominal</th>
+        <th>Etiquetas StatsBomb agrupadas</th>
+        <th>Ejemplos de roles opuestos bajo la misma etiqueta</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>GK</code> · Arquero</strong></td>
+        <td><code>Goalkeeper</code></td>
+        <td>Arquero Líbero (<em>Sweeper-Keeper</em>) vs. Atajador de Línea (<em>Shot-Stopper</em>).</td>
+      </tr>
+      <tr>
+        <td><strong><code>CB</code> · Defensa central</strong></td>
+        <td><code>Center Back</code>, <code>Left/Right CB</code></td>
+        <td>Central Organizador vs. Central Exterior Conducidor vs. Central Marcador (<em>Stopper</em>).</td>
+      </tr>
+      <tr>
+        <td><strong><code>FB</code> · Lateral / Carrilero</strong></td>
+        <td><code>Left/Right Back</code>, <code>Left/Right Wing Back</code></td>
+        <td>Carrilero Profundo vs. Lateral Invertido vs. Lateral Posicional (<em>Stay-at-Home</em>).</td>
+      </tr>
+      <tr>
+        <td><strong><code>MF</code> · Mediocampista</strong></td>
+        <td><code>DM</code>, <code>CM</code>, <code>AM</code> (izq./centro/der.)</td>
+        <td>Pivote Organizador (<em>Regista</em>) vs. Destructor vs. <em>Box-to-Box</em> vs. <em>Mezzala</em> vs. Enganche 10.</td>
+      </tr>
+      <tr>
+        <td><strong><code>W</code> · Extremo</strong></td>
+        <td><code>Left/Right Wing</code>, <code>Left/Right Midfield</code></td>
+        <td>Extremo de Línea de Cal (izq. o der.) vs. Delantero Interior vs. Extremo Invertido / Creador de <em>Half-Space</em>.</td>
+      </tr>
+      <tr>
+        <td><strong><code>ST</code> · Delantero centro</strong></td>
+        <td><code>Center Forward</code>, <code>L/R CF</code>, <code>Secondary Striker</code></td>
+        <td>Delantero de Referencia (<em>Target Man</em>) vs. Cazagoles (<em>Poacher</em>) vs. Falso 9 (<em>False 9</em>).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Agrupar por <code>GROUP BY position</code> sin separar roles:</strong> si un club busca
+      un lateral posicional para equilibrar una defensa de tres en vigilancia y ordena la tabla de{' '}
+      <code>Right Back</code> por toques en el último tercio o centros p90, descartará exactamente al
+      perfil que necesita. <em>Mitigación:</em> definir primero el rol táctico requerido y luego
+      filtrar por las 2–3 métricas que describen esa función.
+    </li>
+    <li>
+      <strong>Confundir un radar «lleno» con un jugador «mejor»:</strong> un radar equilibrado o
+      máximo en 4 ejes ofensivos solo significa que ese futbolista desempeña un rol expansivo dentro
+      de un equipo dominante, no que rinda mejor que un especialista defensivo de la misma posición.{' '}
+      <em>Mitigación:</em> leer siempre la <em>forma geométrica</em> del polígono (qué ejes sobresalen
+      y cuáles se retraen) junto a los valores brutos <code>p90</code>.
+    </li>
+    <li>
+      <strong>Comparar bandas opuestas sin control lateral:</strong> contrastar un lateral izquierdo
+      contra un lateral derecho sin espejar el eje $y$ o sin medir métricas simétricas (como{' '}
+      <code>% Toques interiores</code>) induce lecturas visuales falsas en mapas de calor.{' '}
+      <em>Mitigación:</em> comparar perfiles del mismo costado o normalizar a distancia al centro{' '}
+      $|y - 40|$.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: dos `Right Back` opuestos en el mismo costado (`Hakimi` vs. `Dani Alves`)
+
+Para comprobar la fractura entre etiqueta nominal y rol sin necesidad de espejar bandas, el tablero
+siguiente enfrenta directamente a laterales derechos reales —todos etiquetados como `Right Back` /
+`Right Wing Back` en StatsBomb Open Data— medidos en tasas por 90 minutos (`p90`) y percentiles
+(`P0–P99`) frente al mismo grupo de pares de **`n = 179` laterales reales ($\ge 270$ min)**:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Carrilero Profundo" meta="Mundial 2022 · 661'" title="Achraf Hakimi" tone="green">
+    <EntityMark slot="mark" id="morocco" showLabel={false} />
+    Concentra <strong>81.9%</strong> de sus toques en juego abierto pegado a la banda derecha
+    (apenas <strong>18.1%</strong> interior, percentil <code>P36</code>). Arranca desde mediana{' '}
+    <code>(48.7, 71.2)</code> con gran recorrido vertical (dispersión <code>σ_x = 29.1 yd</code>),{' '}
+    <strong>1.09</strong> conducciones progresivas cada 90&apos; (<code>P74</code>) y{' '}
+    <strong>23.43</strong> acciones defensivas (<code>P80</code>).
+  </EditorialCard>
+  <EditorialCard kicker="Lateral Invertido" meta="La Liga 15/16 · 2,205'" title="Dani Alves">
+    <EntityMark slot="mark" id="brazil" showLabel={false} />
+    Comparte la misma planilla de lateral derecho en el FC Barcelona, pero adelanta su mediana{' '}
+    <strong>15.5 yd</strong> hasta <code>(64.2, 67.8)</code> y se cierra hacia dentro (
+    <strong>29.9%</strong> toques interiores, <code>P85</code>), disparando sus toques en último
+    tercio (<strong>25.27 p90 · P92</strong>) y entradas al área / centros (
+    <strong>2.86 p90 · P98</strong>).
+  </EditorialCard>
+  <EditorialCard kicker="Lateral Posicional" meta="Copa América 24 · 540'" title="Alistair Johnston">
+    <EntityMark slot="mark" id="canada" showLabel={false} />
+    Disponible en el selector para ver el extremo defensivo: lidera el volumen sin balón del trío (
+    <strong>31.01</strong> acciones defensivas p90 · <code>P97</code>) y cierra por dentro (
+    <strong>30.5%</strong> interior · <code>P86</code>) mientras reduce sus toques en último tercio
+    a solo <strong>4.83 p90 (P12)</strong>.
+  </EditorialCard>
+</EditorialDeck>
+
+<FigureFrame
+  figureNumber="Figura 3.1"
+  caption="Duelo directo entre dos laterales derechos reales (Achraf Hakimi vs. Dani Alves, o cambia a Alistair Johnston) con mapas KDE 120×80 y barras divergentes espejo frente a n = 179 pares reales."
+  source="StatsBomb Open Data · FB: n = 179 pares ≥ 270'"
+>
+  <RoleDuelCompare client:load />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  Cuando un director deportivo o un entrenador pide «necesitamos un lateral derecho», la primera
+  respuesta del analista nunca debe ser abrir un ranking de <code>Right Back</code>. La pregunta
+  correcta es: <strong>¿qué necesita nuestra estructura en esa banda?</strong> Si el extremo juega
+  por dentro, buscas un carrilero de amplitud (<code>&gt; 75%</code> toques exteriores); si el
+  extremo ya fija la cal, buscas un lateral invertido o un tercer central en vigilancia.
+</DressingRoomTakeaway>
