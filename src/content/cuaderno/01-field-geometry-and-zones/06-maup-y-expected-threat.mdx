@@ -1,0 +1,148 @@
+---
+chapterNumber: 1
+chapterCode: "01"
+chapterTitle: "Field Geometry and Zones"
+sheetOrder: "1.6"
+title: "Fronteras rígidas (MAUP) y valoración espacial Expected Threat (xT)"
+summary: "Cómo el Problema de la Unidad de Área Modificable (MAUP) distorsiona las zonas fijas y cómo las cadenas de Markov de Expected Threat (xT) asignan valor matemático objetivo a cada celda 12×8."
+metrics:
+  - "MAUP"
+  - "xT"
+  - "ΔxT"
+  - "Markov 12×8"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data"
+    detail: "Argentina vs. Francia (Final Copa Mundial FIFA 2022, match_id 3869685) — caso real de frontera MAUP (Kylian Mbappé, 115:38)."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Stan Openshaw (1984)"
+    detail: "The Modifiable Areal Unit Problem (MAUP), Concepts and Techniques in Modern Geography (CATMOG 38)."
+  - type: "theory"
+    label: "Sarah Rudd (2011) — NESSIS"
+    detail: "«A Framework for Tactical Analysis and Individual Offensive Production Assessment in Soccer Using Markov Chains», New England Symposium on Statistics in Sports."
+  - type: "theory"
+    label: "Karun Singh (2018) — Introducing Expected Threat (xT)"
+    detail: "Formulación pública de xT sobre cadenas de Markov y matriz oficial abierta open_xt_12x8_v1.json."
+    url: "https://karun.in/blog/expected-threat.html"
+  - type: "theory"
+    label: "David Sumpter — Soccermatics"
+    detail: "Aplicación práctica del problema MAUP y resolución iterativa de la matriz de Expected Threat sobre event data."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { XTGridExplorer } from '../../../components/interactive/XTGridExplorer';
+
+<AnalystQuestion>
+  Si un mediocentro nunca remata ni da el último pase, pero mueve el balón una y otra vez desde la
+  banda hasta zonas peligrosas, ¿cómo valoras su impacto sin depender de fronteras arbitrarias como
+  «entró o no en Zona 14»?
+</AnalystQuestion>
+
+## El problema de las fronteras rígidas (MAUP)
+
+En estadística espacial, agrupar coordenadas continuas dentro de cajas fijas introduce el
+**Problema de la Unidad de Área Modificable (MAUP)** *(Stan Openshaw, 1984; aplicado al fútbol en
+Soccermatics)*: los resultados de un conteo cambian bruscamente según dónde dibujes el borde o qué
+resolución elijas.
+
+Un ejemplo real de este sesgo aparece en nuestra propia tabla de `shots.json` de
+<EntityMark id="argentina" strong /> vs. <EntityMark id="france" strong /> (`match_id 3869685`): al
+minuto **`115:38`**, **Kylian Mbappé** remata desde **`(101.4, 26.6)`** (`0.031 xG`, bloqueado),
+cayendo exactamente **`0.6` yardas fuera del área grande** ($x = 102$) y **`0.1` yardas fuera de la
+Zona 14 equidistante** ($y = 26.7$). Con un filtro binario rígido, ese disparo no cuenta ni como
+«tiro en el área» ni como «tiro en Zona 14», pese a estar separado por centímetros de ambas
+fronteras.
+
+## Expected Threat (xT): valorar el espacio con cadenas de Markov
+
+Para reducir la arbitrariedad de las macrozonas y asignar un **valor matemático objetivo** a cada
+posición del balón —incluso cuando la acción no termina en disparo inmediato—, **Sarah Rudd (2011)**
+en el *NESSIS* y luego **Karun Singh (2018)** en su formulación pública más influyente introdujeron
+**Expected Threat ($xT$)**.
+
+El modelo divide el campo $120 \times 80$ en una grilla más fina (estándar público de **$12 \times 8$**
+celdas de $10 \times 10$ yardas) y modela cada posesión como una **cadena de Markov**. Desde una
+celda $(x, y)$, el jugador con balón solo puede hacer dos cosas: **rematar** (con probabilidad
+$s_{x,y}$ y tasa histórica de conversión $g_{x,y}$) o **mover el balón** mediante pase o conducción
+(con probabilidad $m_{x,y} = 1 - s_{x,y}$) hacia otra celda $(z, w)$ según la matriz de transición
+$T_{(x,y)\rightarrow(z,w)}$:
+
+$$
+xT(x, y) = \big(s_{x,y} \cdot g_{x,y}\big) + \left(m_{x,y} \cdot \sum_{z=1}^{12} \sum_{w=1}^{8} T_{(x,y)\rightarrow(z,w)} \, xT(z,w)\right)
+$$
+
+Al iterar esta ecuación hasta converger (típicamente 4–5 pasos, equivalente a las siguientes acciones
+de la posesión), cada celda recibe una probabilidad de gol $xT(x, y) \in [0, 1]$: desde
+`0.0064` en las esquinas defensivas hasta `0.2575` en las dos celdas centrales frente a portería
+*(Karun Singh, `open_xt_12x8_v1.json`)*.
+
+El valor de cualquier pase o conducción completada deja entonces de ser un conteo binario de zonas y
+se expresa por el cambio exacto de amenaza esperada:
+
+$$
+\Delta xT = xT(x_{\text{fin}}, y_{\text{fin}}) - xT(x_{\text{inicio}}, y_{\text{inicio}})
+$$
+
+<FigureFrame
+  figureNumber="Figura 1.6"
+  caption="Matriz oficial 12×8 de Expected Threat (Karun Singh, open_xt_12x8_v1.json) proyectada sobre StatsBomb 120×80. Selecciona ejemplos tácticos, fija las celdas A y B o inviértelas con ⇄ para calcular ΔxT en vivo."
+  source="Karun Singh (2018) · open_xt_12x8_v1.json"
+>
+  <XTGridExplorer client:load />
+</FigureFrame>
+
+<MetricTraps>
+  <ul>
+    <li>
+      <strong>xT solo ve la posición del balón, no a los 22 jugadores:</strong> Un pase hacia
+      $(95, 40)$ recibe el mismo $\Delta xT$ si el receptor está completamente solo que si recibe de
+      espaldas rodeado por tres rivales. Para incorporar contexto defensivo se requieren modelos con
+      <em>tracking</em> o <em>freeze-frames</em> (como VAEP/OBV contextual o Pitch Control).
+    </li>
+    <li>
+      <strong>No penaliza pérdidas en transición:</strong> La formulación clásica de xT asigna valor
+      únicamente a acciones completadas y no resta la probabilidad de gol rival que nace tras perder
+      el balón en una zona expuesta.
+    </li>
+    <li>
+      <strong>Sensibilidad residual al MAUP en celdas de $10 \times 10$:</strong> Aunque $12 \times 8$
+      es mucho más suave que los tercios, el salto entre la penúltima columna ($x \in [100, 110]$,
+      <code>0.108</code>) y la última columna central ($x \in [110, 120]$, <code>0.257</code>) sigue
+      siendo pronunciado; por eso conviene complementar $xT$ con superficies continuas cuando el
+      dataset lo permite.
+    </li>
+  </ul>
+</MetricTraps>
+
+## Lectura práctica sobre la matriz 12×8
+
+Observa en el explorador tres lecciones que explican por qué los analistas prefieren $\Delta xT$ al
+volumen crudo de pases:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="ΔxT = 0.0000" title="Circulación entre centrales">
+    Mover el balón 30 yardas horizontales en salida (<code>x: 20–30</code>, de{' '}
+    <code>y: 20–30</code> a <code>y: 50–60</code>) suma pases completados pero aporta amenaza nula.
+  </EditorialCard>
+  <EditorialCard kicker="ΔxT = +0.0138" title="Diagonal hacia el half-space">
+    Un pase diagonal desde banda al <em>half-space</em> rival (<code>(65, 5) → (95, 25)</code>) ya
+    genera ganancia positiva real aunque el balón siga fuera del área.
+  </EditorialCard>
+  <EditorialCard kicker="ΔxT = +0.2110" title="Cutback al corredor central" tone="green">
+    Una descarga rasa corta de 20 yd desde línea de fondo hacia el corredor central (
+    <code>(115, 15) → (115, 35)</code>) produce un salto masivo de amenaza en una sola acción.
+  </EditorialCard>
+</EditorialDeck>
+
+<DressingRoomTakeaway>
+  Usa xT para detectar a los jugadores que acercan el balón a zonas de remate antes del último pase:
+  un pase lateral de 30 metros en campo propio suma cero, mientras que una descarga corta hacia el
+  corredor central frente al arco transforma la probabilidad real de gol.
+</DressingRoomTakeaway>

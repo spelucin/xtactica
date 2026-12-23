@@ -1,0 +1,172 @@
+---
+chapterNumber: 1
+chapterCode: "01"
+chapterTitle: "Field Geometry and Zones"
+sheetOrder: "1.5"
+title: "Microzonas del área y probabilidad de gol (finalización)"
+summary: "Cómo se distribuye la probabilidad de gol (xG) dentro y alrededor del área penal en cinco microzonas críticas —Área chica, Zona Dorada, Cutbacks, Ángulos muertos y Medialuna— comprobado sobre datos reales."
+metrics:
+  - "Área chica"
+  - "Zona Dorada"
+  - "Cutback"
+  - "xG"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data"
+    detail: "Argentina vs. Francia (Final Copa Mundial FIFA 2022, match_id 3869685) — 27 remates sin penal en tiempo regular y prórroga."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "StatsBomb Research — Shot Location, Danger Zone & Cutbacks"
+    detail: "Análisis empírico de ubicación de tiro, conversión de centros aéreos (≈ 1–2% en jugada abierta) frente a pases rasos atrás (cutbacks)."
+    url: "https://statsbomb.com/"
+  - type: "theory"
+    label: "Michael Caley — Expected Goals & Shot Geometry"
+    detail: "Modelado espacial de distancia, ángulo efectivo hacia los postes y concentración de goles sin penal en la Zona Dorada."
+  - type: "theory"
+    label: "David Sumpter — Soccermatics"
+    detail: "Geometría angular de los disparos hacia los postes (120, 36) y (120, 44) y caída rápida de probabilidad en los flancos del área."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { ZoneExplorer } from '../../../components/interactive/ZoneExplorer';
+
+<AnalystQuestion>
+  «Entramos 20 veces al área» suele sonar como sinónimo de peligro, pero un disparo desde el vértice
+  del área vale cinco veces menos que uno desde el punto penal. ¿Qué cinco microzonas separan los
+  remates decisivos del ruido?
+</AnalystQuestion>
+
+## Las cinco microzonas dentro y alrededor del área
+
+No todos los metros cuadrados dentro del área penal ($x \ge 102,\; y \in [18, 62]$) ofrecen la misma
+probabilidad de gol ($xG$). Al combinar distancia al arco con el ángulo visible entre los postes
+$(120, 36)$ y $(120, 44)$, los modelos espaciales de tiro separan **cinco microzonas** con
+comportamientos estadísticos muy distintos *(StatsBomb; Michael Caley; David Sumpter)*:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Microzona</th>
+        <th>Coordenadas ($120 \times 80$)</th>
+        <th>Comportamiento estadístico y táctico</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Área chica</strong> (<em>6-Yard Box</em>)</td>
+        <td>$x \in [114, 120],\; y \in [30, 50]$</td>
+        <td>Remates al primer toque, rebotes y territorio aéreo del arquero (<em>Cross Claiming %</em>). Máximo xG por tiro ($> 0.35\text{–}0.60$).</td>
+      </tr>
+      <tr>
+        <td><strong>Zona Dorada</strong> (<em>Golden / Danger Zone</em>)</td>
+        <td>$x \in [102, 114],\; y \in [30, 50]$</td>
+        <td>Corredor central entre el ancho del área chica y la frontal. Concentra la mayor proporción de goles sin penal por combinar cercanía y ángulo abierto.</td>
+      </tr>
+      <tr>
+        <td><strong>Zonas de <em>Cutback</em></strong> (pase atrás)</td>
+        <td>$x \in [112, 120],\; y \in [18, 30] \cup [50, 62]$</td>
+        <td>Llegadas a línea de fondo dentro del área para descargar raso hacia $(108, 40)$. Supera ampliamente en xG y conversión a los centros aéreos (≈ 1–2% global en jugada abierta) porque obliga a los centrales a defender corriendo de cara a su propio arco.</td>
+      </tr>
+      <tr>
+        <td><strong>Ángulos muertos / Flancos del área</strong></td>
+        <td>$x \in [102, 112],\; y \in [18, 30] \cup [50, 62]$</td>
+        <td>Trampa clásica para tiradores impacientes: el ángulo útil hacia los postes se cierra rápido ($xG < 0.06\text{–}0.10$) y casi siempre conviene un pase extra hacia la Zona Dorada.</td>
+      </tr>
+      <tr>
+        <td><strong>Medialuna / Rechace</strong> (<em>Edge of the Box</em>)</td>
+        <td>$x \in [94, 102],\; y \in [30, 50]$</td>
+        <td>Segundas jugadas tras despejes de córner o centros y disparos de media distancia ($xG$ típico de $0.03\text{–}0.06$ con oposición).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<FigureFrame
+  figureNumber="Figura 1.5"
+  caption="Explora las 5 microzonas sobre el último tercio rival junto a los 27 remates reales sin penal de Argentina vs. Francia (2022). Selecciona cualquier microzona para ver cuántos remates, goles y xG concentró en la final."
+  source="StatsBomb Open Data · match_id 3869685"
+>
+  <ZoneExplorer
+    client:load
+    initialOrientation="vertical"
+    initialScope="final-third"
+    initialView="microzones"
+    availableViews={['microzones', 'grid18-eq']}
+    initialZoneId="micro-golden"
+    showMatchShots={true}
+  />
+</FigureFrame>
+
+## Caso real: distribución de remates por microzona (<EntityMark id="argentina" size="md" /> vs. <EntityMark id="france" size="md" />, 2022)
+
+Al proyectar los **27 remates sin penal** del partido (`19` de Argentina con `1.97 npxG` —goles
+esperados excluyendo penales—; `8` de Francia con `0.71 npxG`, excluyendo los 3 penales en tiempo
+reglamentario/prórroga y la tanda) sobre estas cinco microzonas, la jerarquía de peligro queda
+expuesta en cifras exactas:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Microzona ($120 \times 80$)</th>
+        <th><EntityMark id="argentina" label="Argentina (tiros · xG)" /></th>
+        <th><EntityMark id="france" label="Francia (tiros · xG)" /></th>
+        <th>xG/tiro combinado y referencia real</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Área chica</strong> ($114\text{–}120,\; 30\text{–}50$)</td>
+        <td>1 · 0.49 xG (1 gol)</td>
+        <td>0 · 0.00 xG</td>
+        <td><strong>0.488</strong> — Gol de Messi al 107:58 en (116.6, 43.0)</td>
+      </tr>
+      <tr>
+        <td><strong>Zona Dorada</strong> ($102\text{–}114,\; 30\text{–}50$)</td>
+        <td>6 · 1.01 xG (1 gol)</td>
+        <td>3 · 0.48 xG (1 gol)</td>
+        <td><strong>0.165</strong> — Gol de Di María (35:22, 0.303 xG), gol de Mbappé (80:59) y Kolo Muani (122:44, 0.278 xG)</td>
+      </tr>
+      <tr>
+        <td><strong>Flancos / ángulos muertos</strong> ($102\text{–}120$ lateral)</td>
+        <td>4 · 0.23 xG</td>
+        <td>2 · 0.14 xG</td>
+        <td><strong>0.062</strong> — Menos de la mitad de calidad por tiro que la Zona Dorada</td>
+      </tr>
+      <tr>
+        <td><strong>Zona 14 / Medialuna</strong> ($80\text{–}100$ central)</td>
+        <td>6 · 0.22 xG</td>
+        <td>2 · 0.06 xG</td>
+        <td><strong>0.035</strong> — 8 tiros combinados que sumaron apenas 0.28 xG</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<MetricTraps>
+  <ul>
+    <li>
+      <strong>Agrupar todos los «tiros dentro del área» en una sola métrica:</strong> En esta final,
+      los 6 tiros desde los flancos del área promediaron <code>0.062 xG</code>, casi tres veces menos
+      que los 9 tiros desde la Zona Dorada (<code>0.165 xG</code>). Contar entradas al área sin
+      distinguir eje central y flancos esconde calidad real.
+    </li>
+    <li>
+      <strong>Usar la zona del remate sin considerar altura del balón y presión:</strong> Un cabezazo
+      contestado a 8 yardas vale mucho menos que un remate con el pie tras <em>cutback</em> desde el
+      mismo punto; los modelos modernos (como StatsBomb xG) incorporan altura de impacto, parte del
+      cuerpo y ubicación de defensores y arquero.
+    </li>
+  </ul>
+</MetricTraps>
+
+<DressingRoomTakeaway>
+  Cuando tu extremo pise los flancos del área (x: 102–112 lateral), evita el remate sin ángulo:
+  premia la llegada a zona de cutback (x: 112–120) para descargar atrás hacia la Zona Dorada, donde
+  cada disparo multiplica por tres o más la probabilidad de gol.
+</DressingRoomTakeaway>

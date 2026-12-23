@@ -1,0 +1,146 @@
+---
+chapterNumber: 1
+chapterCode: "01"
+chapterTitle: "Field Geometry and Zones"
+sheetOrder: "1.4"
+title: "El modelo de 18 zonas, Zona 14 y el desplazamiento a Z13 y Z15"
+summary: "Cómo se construye la matriz 6×3 en variantes equidistante y táctica, qué demostró la evidencia empírica original sobre Zona 14 y por qué la creación moderna se desplazó hacia Z13 y Z15."
+metrics:
+  - "18 zonas"
+  - "Zona 14"
+  - "Zonas 13 y 15"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data"
+    detail: "Argentina vs. Francia (Final Copa Mundial FIFA 2022, match_id 3869685) — pases y remates en Zona 14 y pasillos interiores."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Horn, Williams & Ensum (2002)"
+    detail: "«Attacking in central areas: A preliminary analysis of attacking play in the 2001/2002 FA Premier League season», Insight: The FA Coaches Association Journal."
+  - type: "theory"
+    label: "Rees et al. (2010) & Taylor, Mellalieu & James (2004)"
+    detail: "Estudios posteriores de rendimiento espacial en fútbol profesional (perfilado posicional y zonas centrales de creación)."
+  - type: "theory"
+    label: "The Analyst (Opta) & Tifo Football"
+    detail: "Desplazamiento moderno hacia zonas 13 y 15 y caracterización de la «Zona De Bruyne» en el Manchester City."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { ZoneExplorer } from '../../../components/interactive/ZoneExplorer';
+
+<AnalystQuestion>
+  ¿Por qué el rectángulo justo delante del área rival —la Zona 14— es la casilla más estudiada en la
+  historia del análisis táctico, y por qué hoy muchos equipos de élite crean más desde las casillas
+  13 y 15?
+</AnalystQuestion>
+
+## La matriz de 18 zonas: dos variantes de referencia
+
+El modelo clásico de **18 zonas** particiona la cancha en una matriz de **$6$ columnas** longitudinales
+(cada $20$ yardas en $120 \times 80$) por **$3$ franjas** laterales, numeradas del $1$ al $18$ desde
+la portería propia hacia la rival. En la literatura conviven dos formas de trazar las líneas del eje $y$:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Corte equidistante" meta="y: 0–26.7 · 26.7–53.3 · 53.3–80" title="Variante académica (tercios exactos)">
+    Divide las $80$ yardas en tres franjas iguales de $26.7\text{ yd}$. Mantiene a Zona 14
+    estrictamente concentrada delante de la frontal central del área.
+  </EditorialCard>
+  <EditorialCard kicker="Corte al área grande" meta="y: 0–18 · 18–62 · 62–80" title="Variante táctica alineada al área">
+    Ajusta los cortes a los bordes reales del área penal; amplía la franja central hasta{' '}
+    <code>44 yd</code> absorbiendo parte de ambos <em>half-spaces</em>.
+  </EditorialCard>
+</EditorialDeck>
+
+En ambas versiones, la **Zona 14** ($x \in [80, 100]$, carril central) ocupa el espacio exacto entre
+la línea de mediocampistas y la línea defensiva rival frente al área penal.
+
+## Evidencia empírica original sobre Zona 14
+
+En un estudio fundacional sobre la Premier League 2001/02 publicado en *Insight: The FA Coaches
+Association Journal*, **Richard Horn, A. Mark Williams y J. Ensum (2002)** documentaron dos patrones
+claves que luego fueron ampliados por trabajos posteriores sobre ataque central *(Rees et al., 2010)*
+y perfilado espacial por posición *(Taylor, Mellalieu & James, 2004)*:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Eficiencia · 4×" title="Filtración central frente a centros laterales" tone="green">
+    Los pases ejecutados directamente desde Zona 14 hacia el interior del área produjeron hasta{' '}
+    <strong>cuatro veces más goles</strong> que los pases laterales originados desde las bandas.
+  </EditorialCard>
+  <EditorialCard kicker="Tempo · ~2.7 s" title="Velocidad de decisión en la frontal">
+    Las posesiones que culminaron en gol mantuvieron el balón en Zona 14 un promedio breve (
+    <strong>alrededor de 2.7 segundos</strong>); retenerlo en exceso permitía que el bloque rival
+    cerrara el embudo.
+  </EditorialCard>
+</EditorialDeck>
+
+## Evolución táctica: el salto a las zonas 13 y 15 (*Zona De Bruyne*)
+
+Precisamente porque todos los entrenadores conocen el peligro de Zona 14, los sistemas defensivos
+modernos protegen ese rectángulo con bloques compactos y doble pivote. En respuesta, la creación de
+élite se desplazó hacia las casillas adyacentes **13** (izquierda) y **15** (derecha), justo en su
+intersección con los *half-spaces*.
+
+El caso paradigmático es la denominada **«Zona De Bruyne»** ($x \in [88, 104],\; y \in [50, 64]$ en
+el <EntityMark id="manchester-city" strong />): desde esa bisagra lateral-interior, Kevin De Bruyne
+golpea centros tensos con rosca hacia la espalda de los centrales sin necesidad de llegar hasta la
+línea de fondo *(The Analyst / Opta)*.
+
+<FigureFrame
+  figureNumber="Figura 1.4"
+  caption="Alterna entre la matriz equidistante (26.7 / 53.3), la táctica alineada al área (18 / 62) y los 5 carriles para observar cómo se cruzan Z13, Z14 y Z15 con los half-spaces."
+  source="Horn, Williams & Ensum (2002)"
+>
+  <ZoneExplorer
+    client:load
+    initialView="grid18-eq"
+    availableViews={['grid18-eq', 'grid18-tac', 'lanes']}
+    initialZoneId="z18-equidistant-14"
+  />
+</FigureFrame>
+
+<MetricTraps>
+  <ul>
+    <li>
+      <strong>Confundir Zona 14 con una zona de tiro eficiente:</strong> Zona 14 es una plataforma
+      de <em>último pase</em>, no de finalización. Disparar repetidamente desde $x \in [80, 100]$
+      infla el volumen de tiros con un xG por intento muy bajo.
+    </li>
+    <li>
+      <strong>No declarar qué variante de 18 zonas se está usando:</strong> En la variante táctica
+      ($y \in [18, 62]$), Zona 14 mide 44 yardas de ancho —casi el doble que en la variante
+      equidistante ($26.6$ yardas)— y absorbe parte de ambos <em>half-spaces</em>. Mezclar ambas sin
+      avisarlo invalida cualquier comparación histórica.
+    </li>
+  </ul>
+</MetricTraps>
+
+## Caso real: Zona 14 en <EntityMark id="argentina" size="md" /> vs. <EntityMark id="france" size="md" /> (Final Mundial 2022)
+
+En `match_id 3869685` (variante equidistante $x \in [80, 100],\; y \in [26.7, 53.3]$):
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Pases a Zona 14 · 25 vs. 7" title="Creación frente a desconexión" tone="green">
+    Argentina completó <strong>25 pases</strong> terminando en Zona 14 frente a solo{' '}
+    <strong>7</strong> de Francia. Lionel Messi (<code>71.6, 51.1</code> en <code>0–63&apos;</code>)
+    operó en la bisagra entre Zona 14 y el <em>half-space</em> derecho (Zona 15) para atraer marcas
+    y liberar a Di María en el costado opuesto.
+  </EditorialCard>
+  <EditorialCard kicker="Remates desde Z14 · 0.037 xG/tiro" title="Trampa de finalización confirmada" tone="red">
+    Los <strong>6 remates</strong> sin penal de Argentina desde Zona 14 (como Mac Allister en{' '}
+    <code>92.4, 30.0</code> con <code>0.025 xG</code> o Enzo Fernández en <code>92.2, 35.9</code>{' '}
+    con <code>0.030 xG</code>) sumaron apenas <strong><code>0.22 xG</code></strong>; los 2 tiros de
+    Francia produjeron solo <strong><code>0.06 xG</code></strong> (<code>0.028 xG/tiro</code>).
+  </EditorialCard>
+</EditorialDeck>
+
+<DressingRoomTakeaway>
+  Exige entradas rápidas a Zona 14 y a las zonas 13 y 15 para filtrar hacia el área en pocos
+  segundos, no para acumular remates lejanos. Cuando el rival te obliga a disparar desde Zona 14,
+  su plan defensivo está funcionando.
+</DressingRoomTakeaway>

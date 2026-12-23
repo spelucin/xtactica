@@ -1,0 +1,480 @@
+{
+  "source": {
+    "provider": "StatsBomb Open Data",
+    "dataset_url": "https://github.com/statsbomb/open-data",
+    "competition": "FIFA World Cup 2022",
+    "match_id": 3869685,
+    "pitch_standard": "StatsBomb 120x80"
+  },
+  "teams": {
+    "Argentina": {
+      "formation_sheet": "4-3-3",
+      "window_minutes": "0-63",
+      "nodes": [
+        {
+          "player_id": 6909,
+          "name": "Damián Emiliano Martínez",
+          "position": "Goalkeeper",
+          "avg_x": 12.6,
+          "avg_y": 44.0,
+          "passes_completed": 12,
+          "progressive_passes": 0
+        },
+        {
+          "player_id": 20572,
+          "name": "Cristian Gabriel Romero",
+          "position": "Right Center Back",
+          "avg_x": 33.9,
+          "avg_y": 53.3,
+          "passes_completed": 39,
+          "progressive_passes": 4
+        },
+        {
+          "player_id": 3090,
+          "name": "Nicolás Hernán Otamendi",
+          "position": "Left Center Back",
+          "avg_x": 38.3,
+          "avg_y": 23.4,
+          "passes_completed": 44,
+          "progressive_passes": 0
+        },
+        {
+          "player_id": 38718,
+          "name": "Enzo Fernandez",
+          "position": "Center Defensive Midfield",
+          "avg_x": 56.1,
+          "avg_y": 36.5,
+          "passes_completed": 40,
+          "progressive_passes": 1
+        },
+        {
+          "player_id": 5507,
+          "name": "Nicolás Alejandro Tagliafico",
+          "position": "Left Back",
+          "avg_x": 58.6,
+          "avg_y": 7.3,
+          "passes_completed": 28,
+          "progressive_passes": 1
+        },
+        {
+          "player_id": 7797,
+          "name": "Rodrigo Javier De Paul",
+          "position": "Right Center Midfield",
+          "avg_x": 59.2,
+          "avg_y": 59.2,
+          "passes_completed": 37,
+          "progressive_passes": 0
+        },
+        {
+          "player_id": 29201,
+          "name": "Nahuel Molina Lucero",
+          "position": "Right Back",
+          "avg_x": 59.4,
+          "avg_y": 72.1,
+          "passes_completed": 28,
+          "progressive_passes": 5
+        },
+        {
+          "player_id": 27886,
+          "name": "Alexis Mac Allister",
+          "position": "Left Center Midfield",
+          "avg_x": 68.7,
+          "avg_y": 23.8,
+          "passes_completed": 24,
+          "progressive_passes": 2
+        },
+        {
+          "player_id": 5503,
+          "name": "Lionel Andrés Messi Cuccittini",
+          "position": "Right Wing",
+          "avg_x": 71.6,
+          "avg_y": 51.1,
+          "passes_completed": 27,
+          "progressive_passes": 7
+        },
+        {
+          "player_id": 29560,
+          "name": "Julián Álvarez",
+          "position": "Center Forward",
+          "avg_x": 76.3,
+          "avg_y": 37.5,
+          "passes_completed": 13,
+          "progressive_passes": 1
+        },
+        {
+          "player_id": 2995,
+          "name": "Ángel Fabián Di María Hernández",
+          "position": "Left Wing",
+          "avg_x": 79.9,
+          "avg_y": 11.4,
+          "passes_completed": 25,
+          "progressive_passes": 3
+        }
+      ],
+      "edges": [
+        {
+          "from": 3090,
+          "to": 20572,
+          "count": 21
+        },
+        {
+          "from": 7797,
+          "to": 29201,
+          "count": 18
+        },
+        {
+          "from": 3090,
+          "to": 5507,
+          "count": 18
+        },
+        {
+          "from": 3090,
+          "to": 38718,
+          "count": 17
+        },
+        {
+          "from": 5503,
+          "to": 7797,
+          "count": 16
+        },
+        {
+          "from": 7797,
+          "to": 20572,
+          "count": 15
+        },
+        {
+          "from": 20572,
+          "to": 38718,
+          "count": 13
+        },
+        {
+          "from": 5507,
+          "to": 27886,
+          "count": 12
+        },
+        {
+          "from": 2995,
+          "to": 5507,
+          "count": 12
+        },
+        {
+          "from": 2995,
+          "to": 27886,
+          "count": 11
+        },
+        {
+          "from": 7797,
+          "to": 38718,
+          "count": 11
+        },
+        {
+          "from": 3090,
+          "to": 6909,
+          "count": 9
+        },
+        {
+          "from": 2995,
+          "to": 5503,
+          "count": 9
+        },
+        {
+          "from": 3090,
+          "to": 7797,
+          "count": 9
+        },
+        {
+          "from": 27886,
+          "to": 38718,
+          "count": 9
+        },
+        {
+          "from": 5503,
+          "to": 29201,
+          "count": 9
+        },
+        {
+          "from": 5507,
+          "to": 38718,
+          "count": 8
+        },
+        {
+          "from": 5503,
+          "to": 27886,
+          "count": 7
+        },
+        {
+          "from": 5503,
+          "to": 38718,
+          "count": 7
+        },
+        {
+          "from": 6909,
+          "to": 20572,
+          "count": 7
+        },
+        {
+          "from": 29201,
+          "to": 38718,
+          "count": 7
+        },
+        {
+          "from": 2995,
+          "to": 3090,
+          "count": 7
+        },
+        {
+          "from": 20572,
+          "to": 29201,
+          "count": 6
+        },
+        {
+          "from": 5503,
+          "to": 29560,
+          "count": 6
+        },
+        {
+          "from": 27886,
+          "to": 29560,
+          "count": 5
+        },
+        {
+          "from": 29560,
+          "to": 38718,
+          "count": 5
+        },
+        {
+          "from": 2995,
+          "to": 29560,
+          "count": 4
+        },
+        {
+          "from": 6909,
+          "to": 29201,
+          "count": 4
+        },
+        {
+          "from": 2995,
+          "to": 38718,
+          "count": 4
+        },
+        {
+          "from": 5503,
+          "to": 20572,
+          "count": 3
+        },
+        {
+          "from": 2995,
+          "to": 20572,
+          "count": 3
+        },
+        {
+          "from": 2995,
+          "to": 7797,
+          "count": 3
+        },
+        {
+          "from": 7797,
+          "to": 29560,
+          "count": 3
+        },
+        {
+          "from": 29201,
+          "to": 29560,
+          "count": 3
+        }
+      ]
+    },
+    "France": {
+      "formation_sheet": "4-2-3-1",
+      "window_minutes": "0-40",
+      "nodes": [
+        {
+          "player_id": 3099,
+          "name": "Hugo Lloris",
+          "position": "Goalkeeper",
+          "avg_x": 12.5,
+          "avg_y": 35.5,
+          "passes_completed": 6,
+          "progressive_passes": 4
+        },
+        {
+          "player_id": 8519,
+          "name": "Dayotchanculle Upamecano",
+          "position": "Left Center Back",
+          "avg_x": 39.3,
+          "avg_y": 28.0,
+          "passes_completed": 14,
+          "progressive_passes": 0
+        },
+        {
+          "player_id": 5485,
+          "name": "Raphaël Varane",
+          "position": "Right Center Back",
+          "avg_x": 42.6,
+          "avg_y": 51.9,
+          "passes_completed": 18,
+          "progressive_passes": 0
+        },
+        {
+          "player_id": 4445,
+          "name": "Jules Koundé",
+          "position": "Right Back",
+          "avg_x": 50.1,
+          "avg_y": 69.0,
+          "passes_completed": 15,
+          "progressive_passes": 2
+        },
+        {
+          "player_id": 10481,
+          "name": "Aurélien Djani Tchouaméni",
+          "position": "Right Defensive Midfield",
+          "avg_x": 51.4,
+          "avg_y": 37.5,
+          "passes_completed": 10,
+          "progressive_passes": 0
+        },
+        {
+          "player_id": 3026,
+          "name": "Adrien Rabiot",
+          "position": "Left Defensive Midfield",
+          "avg_x": 56.1,
+          "avg_y": 28.3,
+          "passes_completed": 12,
+          "progressive_passes": 0
+        },
+        {
+          "player_id": 6704,
+          "name": "Theo Bernard François Hernández",
+          "position": "Left Back",
+          "avg_x": 61.2,
+          "avg_y": 10.2,
+          "passes_completed": 13,
+          "progressive_passes": 1
+        },
+        {
+          "player_id": 5487,
+          "name": "Antoine Griezmann",
+          "position": "Center Attacking Midfield",
+          "avg_x": 66.4,
+          "avg_y": 54.2,
+          "passes_completed": 6,
+          "progressive_passes": 0
+        },
+        {
+          "player_id": 5477,
+          "name": "Ousmane Dembélé",
+          "position": "Right Wing",
+          "avg_x": 66.6,
+          "avg_y": 72.0,
+          "passes_completed": 9,
+          "progressive_passes": 1
+        },
+        {
+          "player_id": 3604,
+          "name": "Olivier Giroud",
+          "position": "Center Forward",
+          "avg_x": 69.2,
+          "avg_y": 56.0,
+          "passes_completed": 5,
+          "progressive_passes": 0
+        },
+        {
+          "player_id": 3009,
+          "name": "Kylian Mbappé Lottin",
+          "position": "Left Wing",
+          "avg_x": 78.4,
+          "avg_y": 14.0,
+          "passes_completed": 8,
+          "progressive_passes": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": 5485,
+          "to": 8519,
+          "count": 12
+        },
+        {
+          "from": 4445,
+          "to": 5477,
+          "count": 10
+        },
+        {
+          "from": 4445,
+          "to": 5485,
+          "count": 9
+        },
+        {
+          "from": 3009,
+          "to": 6704,
+          "count": 8
+        },
+        {
+          "from": 6704,
+          "to": 8519,
+          "count": 6
+        },
+        {
+          "from": 3026,
+          "to": 10481,
+          "count": 6
+        },
+        {
+          "from": 3026,
+          "to": 6704,
+          "count": 5
+        },
+        {
+          "from": 3009,
+          "to": 3026,
+          "count": 5
+        },
+        {
+          "from": 4445,
+          "to": 5487,
+          "count": 4
+        },
+        {
+          "from": 5485,
+          "to": 6704,
+          "count": 3
+        },
+        {
+          "from": 3099,
+          "to": 3604,
+          "count": 3
+        },
+        {
+          "from": 3604,
+          "to": 5487,
+          "count": 3
+        },
+        {
+          "from": 3026,
+          "to": 8519,
+          "count": 3
+        },
+        {
+          "from": 8519,
+          "to": 10481,
+          "count": 3
+        },
+        {
+          "from": 3099,
+          "to": 5485,
+          "count": 3
+        },
+        {
+          "from": 5485,
+          "to": 10481,
+          "count": 3
+        },
+        {
+          "from": 3604,
+          "to": 5477,
+          "count": 3
+        }
+      ]
+    }
+  }
+}

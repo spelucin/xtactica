@@ -1,0 +1,197 @@
+---
+chapterNumber: 1
+chapterCode: "01"
+chapterTitle: "Field Geometry and Zones"
+sheetOrder: "1.3"
+title: "Los 5 carriles verticales, Half-Spaces y la cuadrícula de 20 zonas"
+summary: "Cómo proyectar los límites del área en cinco carriles verticales, por qué los half-spaces dominan la táctica moderna y qué reglas estructurales rigen la cuadrícula de 20 zonas."
+metrics:
+  - "5 carriles"
+  - "Half-Spaces"
+  - "20 zonas"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data"
+    detail: "Argentina vs. Francia (Final Copa Mundial FIFA 2022, match_id 3869685) — posiciones medias (0–63') y pases en último tercio."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "René Marić (2014) — Spielverlagerung"
+    detail: "«Half-Spaces» (Halbräume): fundamento geométrico del campo visual diagonal y dilemas defensivos en carriles interiores."
+    url: "https://spielverlagerung.com/"
+  - type: "theory"
+    label: "Martí Perarnau (2014) — Herr Pep"
+    detail: "Documentación de la cuadrícula de 20 zonas y las reglas de ocupación posicional de Pep Guardiola en el Bayern Múnich."
+  - type: "theory"
+    label: "Jonathan Wilson — Inverting the Pyramid"
+    detail: "Evolución histórica de las estructuras espaciales y el Juego de Posición desde Louis van Gaal hasta el fútbol contemporáneo."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { ZoneExplorer } from '../../../components/interactive/ZoneExplorer';
+
+<AnalystQuestion>
+  Dos recepciones a la misma altura del campo ($x = 75$) —una pegada a la línea de cal y otra diez
+  metros hacia dentro— producen consecuencias opuestas. ¿Qué división del eje $y$ explica esa ventaja
+  geométrica?
+</AnalystQuestion>
+
+## Los 5 carriles verticales sobre 120×80
+
+Si proyectamos las líneas laterales del **área grande** ($y = 18$ y $y = 62$) y las del **área
+chica** ($y = 30$ y $y = 50$) desde una línea de meta hasta la otra, el campo queda dividido de forma
+natural en **5 carriles verticales** *(René Marić, Spielverlagerung, 2014)*:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Carril vertical</th>
+        <th>Rango $y$ ($120 \times 80$)</th>
+        <th>Ancho</th>
+        <th>Función táctica principal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Banda izquierda</strong></td>
+        <td>$[0, 18]$</td>
+        <td>18 yd</td>
+        <td>Dar amplitud, fijar al lateral rival y habilitar duelos 1v1</td>
+      </tr>
+      <tr>
+        <td><strong>Half-Space izquierdo</strong></td>
+        <td>$[18, 30]$</td>
+        <td>12 yd</td>
+        <td>Progresión diagonal, recepción entre líneas y remate a pie cambiado</td>
+      </tr>
+      <tr>
+        <td><strong>Carril central</strong></td>
+        <td>$[30, 50]$</td>
+        <td>20 yd</td>
+        <td>Eje de circulación, fijación de centrales y acceso más corto al arco</td>
+      </tr>
+      <tr>
+        <td><strong>Half-Space derecho</strong></td>
+        <td>$[50, 62]$</td>
+        <td>12 yd</td>
+        <td>Progresión diagonal, conducción hacia dentro y centros tensos al segundo palo</td>
+      </tr>
+      <tr>
+        <td><strong>Banda derecha</strong></td>
+        <td>$[62, 80]$</td>
+        <td>18 yd</td>
+        <td>Amplitud, estiramiento horizontal y aislamiento en el lado débil</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### Por qué los *Half-Spaces* son el eje de la táctica moderna
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Ventaja 01 · Visión" title="Campo visual diagonal" tone="green">
+    En banda ($y \lt 18$ o $y \gt 62$), la línea de cal recorta las opciones a $180^\circ$ y
+    facilita trampas de presión. En el <em>half-space</em>, el receptor recibe perfilado en diagonal
+    viendo a la vez banda, centro y portería.
+  </EditorialCard>
+  <EditorialCard kicker="Ventaja 02 · Indecisión" title="Dilema defensivo permanente">
+    Obliga al rival a elegir quién salta: si sale el central se abre el corredor central; si cierra
+    el lateral queda libre el extremo; si bascula el mediocentro aparece la espalda del bloque.
+  </EditorialCard>
+  <EditorialCard kicker="Ventaja 03 · Progresión" title="Pases diagonales eficientes">
+    Un pase diagonal fuerza a girar a los defensores mientras permite al receptor controlar
+    orientado hacia el arco en un solo toque.
+  </EditorialCard>
+</EditorialDeck>
+
+## La cuadrícula de 20 zonas y las reglas de ocupación
+
+En la tradición de Louis van Gaal y Juanma Lillo, **Pep Guardiola** pintó en los entrenamientos del
+<EntityMark id="bayern-munich" strong /> la intersección de los **5 carriles verticales** con las
+**4 franjas longitudinales**, formando una **cuadrícula de 20 zonas** *(Martí Perarnau, Herr Pep,
+2014)*. Su utilidad táctica descansa en dos reglas simples de espaciado:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Regla horizontal" title="Máximo 2 jugadores por línea horizontal">
+    Evita pases planos paralelos fáciles de interceptar y garantiza alturas escalonadas para recibir
+    entre líneas.
+  </EditorialCard>
+  <EditorialCard kicker="Regla vertical" title="Máximo 3 jugadores por carril vertical" tone="green">
+    Impide congestionar un único pasillo y asegura líneas de pase diagonales constantes entre
+    carriles adyacentes.
+  </EditorialCard>
+</EditorialDeck>
+
+<FigureFrame
+  figureNumber="Figura 1.3"
+  caption="Explora los 5 carriles verticales o cambia a la cuadrícula de 20 zonas (5×4) para inspeccionar los límites exactos de ambos half-spaces sobre 120×80."
+  source="Spielverlagerung / Herr Pep"
+>
+  <ZoneExplorer
+    client:load
+    initialView="lanes"
+    availableViews={['lanes', 'grid20']}
+    initialZoneId="lane-right-half"
+  />
+</FigureFrame>
+
+<MetricTraps>
+  <ul>
+    <li>
+      <strong>Tratar los 5 carriles como zonas fijas de igual ancho:</strong> En $120 \times 80$,
+      cada <em>half-space</em> mide 12 yardas (<code>18–30</code> y <code>50–62</code>), mientras el
+      centro mide 20 y cada banda 18. Dividir 80 entre 5 partes iguales (16 yardas cada una)
+      desalinea los carriles respecto a los bordes reales del área grande y el área chica.
+    </li>
+    <li>
+      <strong>Despreciar las bandas exteriores por su menor peligro directo:</strong> Aunque el gol
+      nazca con mayor frecuencia desde carriles interiores, sin jugadores fijando amplitud en
+      <code>y &lt; 18</code> o <code>y &gt; 62</code> el rival puede cerrar por dentro y anular los
+      <em>half-spaces</em>.
+    </li>
+  </ul>
+</MetricTraps>
+
+## Caso real: ocupación de carriles de <EntityMark id="argentina" size="md" /> (0–63', Final Mundial 2022)
+
+Las posiciones medias reales de Argentina antes del primer cambio (`match_id 3869685`, minutos
+`0–63`) muestran un reparto casi de manual sobre los 5 carriles en `120×80`:
+
+<SpecLedger>
+  <SpecRow term="Banda izquierda" badge="y: 0–18">
+    <strong>Ángel Di María</strong> (<code>79.9, 11.4</code>) y{' '}
+    <strong>Nicolás Tagliafico</strong> (<code>58.6, 7.3</code>) fijaron la amplitud izquierda para
+    aislar a Jules Koundé.
+  </SpecRow>
+  <SpecRow term="Half-space izquierdo" badge="y: 18–30">
+    <strong>Alexis Mac Allister</strong> (<code>68.7, 23.8</code>) ocupó el pasillo interior
+    izquierdo para enlazar con Di María y atacar el intervalo.
+  </SpecRow>
+  <SpecRow term="Carril central" badge="y: 30–50">
+    <strong>Enzo Fernández</strong> (<code>56.1, 36.5</code>) y{' '}
+    <strong>Julián Álvarez</strong> (<code>76.3, 37.5</code>) sostuvieron el eje central.
+  </SpecRow>
+  <SpecRow term="Half-space derecho" badge="y: 50–62" tone="green">
+    <strong>Lionel Messi</strong> (<code>71.6, 51.1</code>) y{' '}
+    <strong>Rodrigo De Paul</strong> (<code>59.2, 59.2</code>) lideraron la creación interior:
+    Argentina completó <strong>48 pases</strong> en los <em>half-spaces</em> del último tercio
+    frente a solo <strong>26</strong> de <EntityMark id="france" />.
+  </SpecRow>
+  <SpecRow term="Banda derecha" badge="y: 62–80">
+    <strong>Nahuel Molina</strong> (<code>59.4, 72.1</code>) garantizó la amplitud opuesta.
+  </SpecRow>
+</SpecLedger>
+
+<DressingRoomTakeaway>
+  Mide cuántos receptores ocupan simultáneamente los cinco carriles en ataque posicional: la amplitud
+  en banda no busca centrar siempre, sino abrir el espacio interior para que tus mejores pasadores
+  reciban perfilados en los half-spaces.
+</DressingRoomTakeaway>

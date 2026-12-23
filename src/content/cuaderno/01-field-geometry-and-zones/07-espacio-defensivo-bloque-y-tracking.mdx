@@ -1,0 +1,167 @@
+---
+chapterNumber: 1
+chapterCode: "01"
+chapterTitle: "Field Geometry and Zones"
+sheetOrder: "1.7"
+title: "Espacio defensivo (PPDA), bloque relativo y tracking 25 Hz"
+summary: "Del recorte funcional del 60% en PPDA a la geometría relativa al bloque (intervalos, Convex Hulls y Packing) y las superficies dinámicas de tracking 25 Hz: Voronoi, Pitch Control y EPV."
+metrics:
+  - "PPDA"
+  - "Convex Hull"
+  - "Packing"
+  - "Voronoi"
+  - "Pitch Control"
+  - "EPV"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data"
+    detail: "Argentina vs. Francia (Final Copa Mundial FIFA 2022, match_id 3869685) — acciones defensivas (PPDA) y posiciones medias de pases."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Colin Trainor (2014) — StatsBomb"
+    detail: "«Defensive Metrics: Measuring the Intensity of a High Press» (julio 2014): definición de PPDA y recorte del 60% del campo."
+    url: "https://statsbomb.com/"
+  - type: "theory"
+    label: "Stefan Reinartz & Jens Hegeler (Impect, 2016)"
+    detail: "Packing: valoración de pases y conducciones según el número de rivales y defensores superados."
+  - type: "theory"
+    label: "Tsuyoshi Taki & Jun-ichiro Hasegawa (2000)"
+    detail: "«Visualization of dominant region in team games and its application to teamwork analysis», Computer Graphics International."
+  - type: "theory"
+    label: "William Spearman (2018) — MIT Sloan Sports Analytics Conference"
+    detail: "«Beyond Expected Goals»: modelo físico-probabilístico de Pitch Control sobre tracking 25 Hz."
+  - type: "theory"
+    label: "Javier Fernández & Luke Bornn (2018); Fernández, Bornn & Cervone (2019)"
+    detail: "«Wide Open Spaces» (MIT Sloan 2018) y «Decomposing the Immeasurable Sport» (MIT Sloan 2019): creación de espacio sin balón y EPV."
+  - type: "theory"
+    label: "Friends of Tracking & David Sumpter (Soccermatics)"
+    detail: "Métodos abiertos de compacidad, envolventes convexas, diagramas de Voronoi y modelado espacial con tracking."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { DefensiveMap } from '../../../components/interactive/DefensiveMap';
+import { SpatialBlockExplorer } from '../../../components/interactive/SpatialBlockExplorer';
+
+<AnalystQuestion>
+  La coordenada <code>(75, 40)</code> significa algo opuesto si la defensa rival está parada en{' '}
+  <code>x = 85</code> o en <code>x = 65</code>. ¿Cómo se redefine el espacio cuando analizamos la
+  presión defensiva, la forma del bloque y el movimiento simultáneo de los 22 jugadores?
+</AnalystQuestion>
+
+## 1. Zonas funcionales defensivas: el umbral PPDA (60%)
+
+Las particiones espaciales también definen el dominio matemático de las métricas sin balón. En julio
+de 2014, **Colin Trainor** presentó en *StatsBomb* **PPDA** (*Passes Allowed Per Defensive Action*)
+para cuantificar la intensidad de la presión alta aislando exactamente el **60% más adelantado del
+campo** *(Trainor, 2014)*:
+
+$$
+\text{PPDA} = \frac{P_{\text{rival}}(x_{\text{rival}} \le 72)}{A_{\text{def}}(x \ge 48)}
+$$
+
+<div class="xt-formula-key">
+  Donde $P_{\text{rival}}(x_{\text{rival}} \le 72)$ son los pases rivales permitidos en su propio $60\%$ del campo y $A_{\text{def}}(x \ge 48)$ son las acciones defensivas propias en el $60\%$ adelantado.
+</div>
+
+Recortar el campo en **$x = 48$** sobre StatsBomb $120 \times 80$ (equivalente a `Opta x > 40`) evita
+que las entradas y despejes en bloque bajo distorsionen la lectura de presión alta. Un PPDA más bajo
+indica mayor agresividad presional; complementariamente, la **altura media defensiva** mide el
+promedio de $x$ de todas las acciones defensivas del equipo.
+
+<FigureFrame
+  figureNumber="Figura 1.7"
+  caption="Mapa interactivo de acciones defensivas reales de Argentina (PPDA 2.72, altura x = 52.0) y Francia (PPDA 2.67, altura x = 55.3). La línea discontinua en x = 48 marca el umbral exacto del 60% de PPDA."
+  source="StatsBomb Open Data · match_id 3869685"
+>
+  <DefensiveMap client:load />
+</FigureFrame>
+
+## 2. Espacio relativo al bloque rival: intervalos, *Convex Hulls* y *Packing*
+
+En análisis avanzado, una coordenada fija pierde sentido sin saber dónde se ubica el bloque rival.
+Para describir esa geometría relativa conviven tres herramientas estándar:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Bloque 01 · Entre líneas" title="Zwischenlinienraum y compacidad" tone="green">
+    El espacio más valioso es la franja móvil entre defensa y mediocampo rival. Se diagnostica
+    midiendo la <strong>compacidad vertical ($\Delta x$)</strong> y la{' '}
+    <strong>compacidad horizontal ($\Delta y$)</strong> del bloque (<em>Spielverlagerung</em>;{' '}
+    <em>Friends of Tracking</em>).
+  </EditorialCard>
+  <EditorialCard kicker="Bloque 02 · Superficie" title="Envolventes convexas (Convex Hulls)">
+    Polígono convexo mínimo que encierra a los 10 jugadores de campo (sin arquero), usado para
+    cuantificar cuánta superficie real ocupa o comprime un equipo (<em>Sumpter</em>;{' '}
+    <code>mplsoccer</code>).
+  </EditorialCard>
+  <EditorialCard kicker="Bloque 03 · Superación" title="Packing (Impect, 2016)">
+    Creado por <strong>Reinartz y Hegeler</strong>, cuantifica cuántos rivales —y específicamente
+    cuántos defensores— quedan eliminados detrás de la línea del balón tras un pase o conducción.
+  </EditorialCard>
+</EditorialDeck>
+
+## 3. La frontera del estado del arte: superficies dinámicas con *Tracking* (25 Hz)
+
+Cuando dispones de **tracking óptico a 25 Hz** (coordenadas de los 22 futbolistas y el balón cada
+$40\text{ ms}$, como en las muestras abiertas de *Metrica Sports* o *SkillCorner*), las zonas rígidas
+son reemplazadas por superficies continuas instantáneas:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Tracking 01 · Teselación" title="Voronoi y regiones dominantes">
+    Particionan la cancha asignando cada punto $(x, y)$ al jugador más cercano en distancia o en
+    tiempo mínimo de llegada con velocidad y aceleración (<strong>Taki y Hasegawa, 2000</strong>).
+  </EditorialCard>
+  <EditorialCard kicker="Tracking 02 · Probabilidad" title="Pitch Control (Spearman, 2018)" tone="green">
+    Modelo físico-probabilístico (<em>MIT Sloan</em>) que estima en cada $(x, y)$ la probabilidad de
+    controlar un pase integrando velocidad del jugador, reacción, vuelo del balón y tiempo de
+    control.
+  </EditorialCard>
+  <EditorialCard kicker="Tracking 03 · Sin balón" title="Wide Open Spaces y EPV (2018–19)">
+    <strong>Fernández, Bornn y Cervone</strong> junto al <EntityMark id="fc-barcelona" strong />{' '}
+    combinaron control espacial y aprendizaje profundo para valorar desmarques sin balón que abren
+    espacio en Zona Dorada.
+  </EditorialCard>
+</EditorialDeck>
+
+<FigureFrame
+  figureNumber="Figura 1.8"
+  caption="Compara la Envolvente Convexa real y la compacidad vertical/horizontal de Argentina (0–63': 1,967 yd², Δx = 46.0 yd) y Francia (0–40': 1,629 yd², Δx = 39.1 yd), o cambia al diagrama ilustrativo de Voronoi."
+  source="StatsBomb Open Data (match_id 3869685) · 10 jugadores de campo"
+>
+  <SpatialBlockExplorer client:load />
+</FigureFrame>
+
+<MetricTraps>
+  <ul>
+    <li>
+      <strong>No confundir Voronoi sobre posiciones medias con Pitch Control real:</strong> Las
+      posiciones medias de <em>event data</em> comprimen los extremos hacia el centro y no incluyen
+      velocidad ni a los 11 rivales en el mismo instante. Son útiles para ilustrar la idea geométrica
+      y el <em>Convex Hull</em> estructural, pero el <em>Pitch Control</em> operativo exige
+      <em>tracking</em> sincronizado a 25 Hz.
+    </li>
+    <li>
+      <strong>Interpretar PPDA como sinónimo de «buena defensa»:</strong> En la final 2022, Argentina
+      (<code>PPDA 2.72</code>, <code>123/235</code> acciones en $x \ge 48$) y Francia
+      (<code>PPDA 2.67</code>, <code>150/259</code> en $x \ge 48$) registraron intensidades globales
+      casi idénticas tras 120 minutos, pero sus momentos de dominio y eficacia presional fueron
+      completamente distintos entre los primeros 70 minutos y el tramo final.
+    </li>
+    <li>
+      <strong>Incluir al arquero dentro del Convex Hull:</strong> Meter al arquero estira
+      artificialmente el polígono hasta $x \approx 12$ y distorsiona tanto el área cubierta como la
+      compacidad vertical del bloque de campo.
+    </li>
+  </ul>
+</MetricTraps>
+
+<DressingRoomTakeaway>
+  Cuando analices presión o estructura sin balón, no te quedes en dónde ocurrió un evento aislado:
+  comprueba la altura del umbral defensivo, la compacidad vertical del bloque y qué espacios libres se
+  abren a la espalda o entre líneas cuando un defensor salta de zona.
+</DressingRoomTakeaway>

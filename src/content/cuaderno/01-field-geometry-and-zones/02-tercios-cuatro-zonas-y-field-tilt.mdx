@@ -1,0 +1,178 @@
+---
+chapterNumber: 1
+chapterCode: "01"
+chapterTitle: "Field Geometry and Zones"
+sheetOrder: "1.2"
+title: "División longitudinal: tercios, 4 zonas y Field Tilt"
+summary: "Cómo dividir la longitud de la cancha 120×80 en tres tercios, medir dominio territorial real con Field Tilt y conectar el análisis con las 4 zonas operativas de entrenamiento."
+metrics:
+  - "Tercios"
+  - "Field Tilt"
+  - "4 zonas UEFA"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data"
+    detail: "Argentina vs. Francia (3-3, 4-2 pen.), Final Copa Mundial FIFA 2022 (18 dic 2022), match_id 3869685, estándar 120×80."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "The Analyst (Opta) & Soccerment Research"
+    detail: "Definición estándar de Field Tilt como proporción de pases o toques en el último tercio frente a posesión cruda."
+  - type: "theory"
+    label: "FBref Stats Glossary"
+    detail: "Convención de tercios defensivo, medio y ofensivo en agregados de pases y toques por equipo."
+  - type: "theory"
+    label: "Metodología UEFA / Juego de Posición (MBP School of Coaches)"
+    detail: "Subdivisión operativa en 4 zonas longitudinales: iniciación, creación/construcción, progresión y finalización."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { ZoneExplorer } from '../../../components/interactive/ZoneExplorer';
+
+<AnalystQuestion>
+  Dos equipos terminan el primer tiempo con 50% de posesión cada uno, pero uno pasó 20 minutos
+  encerrado en su propia área. ¿Qué partición longitudinal separa la posesión estéril del dominio
+  territorial real?
+</AnalystQuestion>
+
+## Tercios horizontales y altura de bloque
+
+La primera abstracción táctica sobre el eje $x$ divide las $120$ yardas de longitud en **tres tercios
+iguales de $40$ unidades** cada uno:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="x ∈ [0, 40]" title="Tercio defensivo">
+    Fase de salida de balón (<em>build-up</em>) en posesión y bloque bajo al defender. Las pérdidas
+    en este tramo tienen coste inmediato en ocasiones concedidas.
+  </EditorialCard>
+  <EditorialCard kicker="x ∈ [40, 80]" title="Tercio medio">
+    Zona de progresión, disputa de segundas jugadas, transiciones y establecimiento del bloque
+    medio.
+  </EditorialCard>
+  <EditorialCard kicker="x ∈ [80, 120]" title="Tercio final" tone="green">
+    Territorio de creación de ocasiones, presión alta y finalización; base matemática directa del{' '}
+    <em>Field Tilt</em>.
+  </EditorialCard>
+</EditorialDeck>
+
+## Field Tilt: medir quién inclina la cancha
+
+A partir del tercio final nace **Field Tilt** (inclinación del campo), popularizada por *Opta / The
+Analyst* y *Soccerment* para aislar el dominio territorial ofensivo:
+
+$$
+\text{Field Tilt (\%)} = \frac{P_{\text{equipo}}(x \ge 80)}{P_{\text{equipo}}(x \ge 80) + P_{\text{rival}}(x \ge 80)} \times 100
+$$
+
+<div class="xt-formula-key">
+  Donde $P_{\text{equipo}}(x \ge 80)$ y $P_{\text{rival}}(x \ge 80)$ representan los pases (o toques) completados por cada equipo en su propio tercio final.
+</div>
+
+A diferencia de la posesión global —que puede inflarse circulando sin riesgo entre centrales en
+$x \in [15, 35]$—, *Field Tilt* recorta todo lo que ocurre lejos de las áreas y muestra qué equipo
+logró empujar al rival contra su propia portería.
+
+## Las 4 zonas longitudinales de entrenamiento
+
+Mientras las plataformas de datos trabajan por defecto con **3 tercios**, en metodología de
+entrenadores (escuela UEFA y *Juego de Posición*) es habitual subdividir la longitud en **4 zonas de
+$30$ yardas** para empatar directamente con las fases del juego:
+
+<EditorialDeck columns={4}>
+  <EditorialCard kicker="0–30 yd" title="Iniciación">
+    Salida desde arquero y centrales ante la primera línea de presión.
+  </EditorialCard>
+  <EditorialCard kicker="30–60 yd" title="Construcción">
+    Superación de la primera línea y fijación antes de cruzar la mitad de campo.
+  </EditorialCard>
+  <EditorialCard kicker="60–90 yd" title="Progresión">
+    Recepciones entre líneas en tres cuartos y aceleración en campo rival.
+  </EditorialCard>
+  <EditorialCard kicker="90–120 yd" title="Finalización" tone="green">
+    Último pase, entradas al área penal y resolución de remate.
+  </EditorialCard>
+</EditorialDeck>
+
+<FigureFrame
+  figureNumber="Figura 1.2"
+  caption="Alterna entre los tres tercios analíticos y las cuatro zonas de entrenamiento sobre el estándar 120×80. Pasa el cursor sobre cada franja para revisar sus límites."
+  source="Convención FBref / UEFA"
+>
+  <ZoneExplorer
+    client:load
+    initialView="thirds"
+    availableViews={['thirds', 'fourZones']}
+    initialZoneId="third-att"
+  />
+</FigureFrame>
+
+<MetricTraps>
+  <ul>
+    <li>
+      <strong>Leer Field Tilt sin contexto de marcador (Game State):</strong> Un equipo que se
+      adelanta 2–0 suele ceder territorio de forma deliberada para proteger la espalda de sus
+      centrales y contraatacar. Un Field Tilt bajo con ventaja en el marcador no significa pérdida de
+      control.
+    </li>
+    <li>
+      <strong>Asumir que entrar al último tercio equivale a generar peligro:</strong> Circular por
+      fuera del bloque en $x \approx 82$ eleva el Field Tilt, pero sin penetración hacia carriles
+      interiores ni área puede producir muy poco xG.
+    </li>
+    <li>
+      <strong>Confundir Field Tilt de pases con Field Tilt de toques:</strong> Algunas fuentes usan
+      pases completados en el último tercio y otras usan toques totales; nunca compares cifras entre
+      informes sin confirmar el numerador.
+    </li>
+  </ul>
+</MetricTraps>
+
+## Caso real: <EntityMark id="argentina" size="md" /> vs. <EntityMark id="france" size="md" /> (Final Mundial 2022)
+
+En la final de Qatar 2022 (`match_id 3869685`, tiempo regular + prórroga), el marcador `3-3` sugiere
+un partido parejo, pero el corte longitudinal en $x \ge 80$ expone quién inclinó el campo durante la
+mayor parte del encuentro:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Indicador territorial ($120 \times 80$)</th>
+        <th><EntityMark id="argentina" /></th>
+        <th><EntityMark id="france" /></th>
+        <th>Lectura táctica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pases completados al último tercio ($x \ge 80$)</td>
+        <td>145</td>
+        <td>85</td>
+        <td>Argentina sostuvo ataques largos en campo rival</td>
+      </tr>
+      <tr>
+        <td><strong>Field Tilt (cuota en $x \ge 80$)</strong></td>
+        <td><strong>63.0%</strong></td>
+        <td><strong>37.0%</strong></td>
+        <td>Asimetría territorial clara oculta tras el 3-3 final</td>
+      </tr>
+      <tr>
+        <td>Remates totales sin penal (<code>npxG</code>)</td>
+        <td>19 (1.97 npxG)</td>
+        <td>8 (0.71 npxG)</td>
+        <td>El volumen territorial se tradujo en más del doble de disparos</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<DressingRoomTakeaway>
+  Usa Field Tilt para saber si tu equipo instaló el partido en campo rival, pero combínalo siempre
+  con el marcador parcial y con la calidad de los remates: dominar el último tercio es el medio, no
+  el fin.
+</DressingRoomTakeaway>

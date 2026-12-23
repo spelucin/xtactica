@@ -1,0 +1,4471 @@
+{
+  "source": {
+    "provider": "StatsBomb Open Data",
+    "dataset_url": "https://github.com/statsbomb/open-data",
+    "competition": "FIFA World Cup 2022",
+    "match_id": 3869685,
+    "pitch_standard": "StatsBomb 120x80"
+  },
+  "teams": {
+    "Argentina": {
+      "ppda": 2.72,
+      "avg_defensive_height_x": 52.0,
+      "total_actions": 235,
+      "actions": [
+        {
+          "minute": 1,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 48.2,
+          "y": 70.7,
+          "counterpress": true
+        },
+        {
+          "minute": 1,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 44.9,
+          "y": 72.3,
+          "counterpress": true
+        },
+        {
+          "minute": 1,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Foul Committed",
+          "x": 58.2,
+          "y": 74.4,
+          "counterpress": false
+        },
+        {
+          "minute": 4,
+          "period": 1,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 82.2,
+          "y": 31.2,
+          "counterpress": true
+        },
+        {
+          "minute": 4,
+          "period": 1,
+          "player": "Alexis Mac Allister",
+          "type": "Pressure",
+          "x": 92.5,
+          "y": 14.9,
+          "counterpress": false
+        },
+        {
+          "minute": 5,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Interception",
+          "x": 53.3,
+          "y": 20.0,
+          "counterpress": false
+        },
+        {
+          "minute": 5,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 44.8,
+          "y": 74.2,
+          "counterpress": false
+        },
+        {
+          "minute": 5,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 61.9,
+          "y": 67.7,
+          "counterpress": false
+        },
+        {
+          "minute": 5,
+          "period": 1,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 68.9,
+          "y": 49.6,
+          "counterpress": false
+        },
+        {
+          "minute": 5,
+          "period": 1,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Foul Committed",
+          "x": 68.3,
+          "y": 46.1,
+          "counterpress": false
+        },
+        {
+          "minute": 6,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 65.7,
+          "y": 13.0,
+          "counterpress": false
+        },
+        {
+          "minute": 6,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 68.7,
+          "y": 26.2,
+          "counterpress": false
+        },
+        {
+          "minute": 6,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 57.4,
+          "y": 63.9,
+          "counterpress": false
+        },
+        {
+          "minute": 6,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Foul Committed",
+          "x": 62.1,
+          "y": 73.7,
+          "counterpress": false
+        },
+        {
+          "minute": 6,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 64.9,
+          "y": 53.2,
+          "counterpress": false
+        },
+        {
+          "minute": 7,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 86.3,
+          "y": 25.8,
+          "counterpress": true
+        },
+        {
+          "minute": 7,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Duel",
+          "x": 89.0,
+          "y": 24.1,
+          "counterpress": true
+        },
+        {
+          "minute": 8,
+          "period": 1,
+          "player": "Cristian Gabriel Romero",
+          "type": "Foul Committed",
+          "x": 112.9,
+          "y": 42.7,
+          "counterpress": false
+        },
+        {
+          "minute": 11,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 105.1,
+          "y": 54.5,
+          "counterpress": false
+        },
+        {
+          "minute": 11,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 115.1,
+          "y": 55.1,
+          "counterpress": true
+        },
+        {
+          "minute": 12,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Foul Committed",
+          "x": 102.1,
+          "y": 51.5,
+          "counterpress": false
+        },
+        {
+          "minute": 12,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 44.8,
+          "y": 16.6,
+          "counterpress": false
+        },
+        {
+          "minute": 12,
+          "period": 1,
+          "player": "Alexis Mac Allister",
+          "type": "Pressure",
+          "x": 46.7,
+          "y": 15.1,
+          "counterpress": false
+        },
+        {
+          "minute": 12,
+          "period": 1,
+          "player": "Alexis Mac Allister",
+          "type": "Duel",
+          "x": 46.7,
+          "y": 13.0,
+          "counterpress": false
+        },
+        {
+          "minute": 13,
+          "period": 1,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 16.5,
+          "y": 50.2,
+          "counterpress": false
+        },
+        {
+          "minute": 14,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 29.6,
+          "y": 6.6,
+          "counterpress": false
+        },
+        {
+          "minute": 14,
+          "period": 1,
+          "player": "Nicolás Hernán Otamendi",
+          "type": "Pressure",
+          "x": 34.5,
+          "y": 4.9,
+          "counterpress": false
+        },
+        {
+          "minute": 14,
+          "period": 1,
+          "player": "Alexis Mac Allister",
+          "type": "Pressure",
+          "x": 37.3,
+          "y": 15.5,
+          "counterpress": false
+        },
+        {
+          "minute": 14,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 35.6,
+          "y": 19.4,
+          "counterpress": false
+        },
+        {
+          "minute": 14,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Duel",
+          "x": 40.3,
+          "y": 21.1,
+          "counterpress": true
+        },
+        {
+          "minute": 16,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Interception",
+          "x": 74.7,
+          "y": 72.0,
+          "counterpress": false
+        },
+        {
+          "minute": 17,
+          "period": 1,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 32.8,
+          "y": 75.4,
+          "counterpress": false
+        },
+        {
+          "minute": 18,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 15.5,
+          "y": 68.8,
+          "counterpress": false
+        },
+        {
+          "minute": 18,
+          "period": 1,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 9.9,
+          "y": 65.6,
+          "counterpress": false
+        },
+        {
+          "minute": 18,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Foul Committed",
+          "x": 7.8,
+          "y": 66.7,
+          "counterpress": false
+        },
+        {
+          "minute": 24,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Interception",
+          "x": 47.1,
+          "y": 3.4,
+          "counterpress": true
+        },
+        {
+          "minute": 25,
+          "period": 1,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 29.6,
+          "y": 26.5,
+          "counterpress": true
+        },
+        {
+          "minute": 25,
+          "period": 1,
+          "player": "Cristian Gabriel Romero",
+          "type": "Foul Committed",
+          "x": 29.8,
+          "y": 25.0,
+          "counterpress": true
+        },
+        {
+          "minute": 30,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Interception",
+          "x": 68.7,
+          "y": 64.1,
+          "counterpress": true
+        },
+        {
+          "minute": 33,
+          "period": 1,
+          "player": "Ángel Fabián Di María Hernández",
+          "type": "Pressure",
+          "x": 70.4,
+          "y": 4.0,
+          "counterpress": false
+        },
+        {
+          "minute": 33,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 64.0,
+          "y": 7.8,
+          "counterpress": true
+        },
+        {
+          "minute": 33,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Duel",
+          "x": 64.0,
+          "y": 10.2,
+          "counterpress": true
+        },
+        {
+          "minute": 33,
+          "period": 1,
+          "player": "Nicolás Hernán Otamendi",
+          "type": "Interception",
+          "x": 59.1,
+          "y": 16.8,
+          "counterpress": false
+        },
+        {
+          "minute": 37,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 51.0,
+          "y": 68.8,
+          "counterpress": false
+        },
+        {
+          "minute": 37,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 64.0,
+          "y": 20.9,
+          "counterpress": false
+        },
+        {
+          "minute": 37,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Foul Committed",
+          "x": 66.4,
+          "y": 16.0,
+          "counterpress": false
+        },
+        {
+          "minute": 37,
+          "period": 1,
+          "player": "Ángel Fabián Di María Hernández",
+          "type": "Pressure",
+          "x": 50.8,
+          "y": 5.9,
+          "counterpress": false
+        },
+        {
+          "minute": 37,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 44.3,
+          "y": 8.1,
+          "counterpress": false
+        },
+        {
+          "minute": 37,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Duel",
+          "x": 44.3,
+          "y": 10.6,
+          "counterpress": true
+        },
+        {
+          "minute": 38,
+          "period": 1,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 23.6,
+          "y": 58.1,
+          "counterpress": true
+        },
+        {
+          "minute": 38,
+          "period": 1,
+          "player": "Cristian Gabriel Romero",
+          "type": "Duel",
+          "x": 25.3,
+          "y": 58.5,
+          "counterpress": true
+        },
+        {
+          "minute": 42,
+          "period": 1,
+          "player": "Ángel Fabián Di María Hernández",
+          "type": "Pressure",
+          "x": 113.4,
+          "y": 7.2,
+          "counterpress": true
+        },
+        {
+          "minute": 42,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 106.6,
+          "y": 7.6,
+          "counterpress": true
+        },
+        {
+          "minute": 42,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Duel",
+          "x": 107.9,
+          "y": 8.9,
+          "counterpress": true
+        },
+        {
+          "minute": 42,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 115.4,
+          "y": 18.1,
+          "counterpress": true
+        },
+        {
+          "minute": 43,
+          "period": 1,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 32.6,
+          "y": 72.2,
+          "counterpress": false
+        },
+        {
+          "minute": 43,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 43.5,
+          "y": 61.3,
+          "counterpress": false
+        },
+        {
+          "minute": 43,
+          "period": 1,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 33.4,
+          "y": 74.6,
+          "counterpress": false
+        },
+        {
+          "minute": 43,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 39.0,
+          "y": 71.4,
+          "counterpress": false
+        },
+        {
+          "minute": 43,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Duel",
+          "x": 39.8,
+          "y": 73.3,
+          "counterpress": false
+        },
+        {
+          "minute": 44,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 71.7,
+          "y": 49.3,
+          "counterpress": false
+        },
+        {
+          "minute": 44,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 70.0,
+          "y": 71.6,
+          "counterpress": false
+        },
+        {
+          "minute": 44,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Foul Committed",
+          "x": 64.4,
+          "y": 71.8,
+          "counterpress": false
+        },
+        {
+          "minute": 44,
+          "period": 1,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 31.3,
+          "y": 2.7,
+          "counterpress": false
+        },
+        {
+          "minute": 44,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 33.6,
+          "y": 19.8,
+          "counterpress": false
+        },
+        {
+          "minute": 44,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 37.7,
+          "y": 25.2,
+          "counterpress": false
+        },
+        {
+          "minute": 44,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 33.0,
+          "y": 32.0,
+          "counterpress": false
+        },
+        {
+          "minute": 44,
+          "period": 1,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 32.8,
+          "y": 34.2,
+          "counterpress": false
+        },
+        {
+          "minute": 44,
+          "period": 1,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Duel",
+          "x": 29.5,
+          "y": 44.9,
+          "counterpress": false
+        },
+        {
+          "minute": 45,
+          "period": 1,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 49.0,
+          "y": 72.4,
+          "counterpress": false
+        },
+        {
+          "minute": 46,
+          "period": 1,
+          "player": "Alexis Mac Allister",
+          "type": "Pressure",
+          "x": 42.2,
+          "y": 4.4,
+          "counterpress": false
+        },
+        {
+          "minute": 46,
+          "period": 1,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 46.3,
+          "y": 61.8,
+          "counterpress": false
+        },
+        {
+          "minute": 46,
+          "period": 1,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 58.5,
+          "y": 55.3,
+          "counterpress": false
+        },
+        {
+          "minute": 46,
+          "period": 1,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 14.6,
+          "y": 72.0,
+          "counterpress": false
+        },
+        {
+          "minute": 47,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 97.8,
+          "y": 55.8,
+          "counterpress": false
+        },
+        {
+          "minute": 49,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 64.9,
+          "y": 34.8,
+          "counterpress": false
+        },
+        {
+          "minute": 49,
+          "period": 1,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 41.1,
+          "y": 70.5,
+          "counterpress": false
+        },
+        {
+          "minute": 49,
+          "period": 1,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 33.4,
+          "y": 71.8,
+          "counterpress": false
+        },
+        {
+          "minute": 49,
+          "period": 1,
+          "player": "Nahuel Molina Lucero",
+          "type": "Duel",
+          "x": 31.9,
+          "y": 73.3,
+          "counterpress": false
+        },
+        {
+          "minute": 50,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 86.9,
+          "y": 8.7,
+          "counterpress": true
+        },
+        {
+          "minute": 51,
+          "period": 1,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 81.1,
+          "y": 9.1,
+          "counterpress": false
+        },
+        {
+          "minute": 51,
+          "period": 1,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 79.0,
+          "y": 7.0,
+          "counterpress": false
+        },
+        {
+          "minute": 51,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 56.7,
+          "y": 4.6,
+          "counterpress": false
+        },
+        {
+          "minute": 51,
+          "period": 1,
+          "player": "Enzo Fernandez",
+          "type": "Foul Committed",
+          "x": 48.8,
+          "y": 4.9,
+          "counterpress": false
+        },
+        {
+          "minute": 46,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 76.8,
+          "y": 8.3,
+          "counterpress": false
+        },
+        {
+          "minute": 46,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 66.4,
+          "y": 39.7,
+          "counterpress": false
+        },
+        {
+          "minute": 47,
+          "period": 2,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 67.0,
+          "y": 77.8,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Alexis Mac Allister",
+          "type": "Pressure",
+          "x": 98.6,
+          "y": 48.0,
+          "counterpress": true
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Interception",
+          "x": 76.2,
+          "y": 28.6,
+          "counterpress": true
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 81.3,
+          "y": 9.4,
+          "counterpress": true
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Ángel Fabián Di María Hernández",
+          "type": "Interception",
+          "x": 83.2,
+          "y": 13.4,
+          "counterpress": true
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Alexis Mac Allister",
+          "type": "Pressure",
+          "x": 81.1,
+          "y": 12.6,
+          "counterpress": true
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Alexis Mac Allister",
+          "type": "Duel",
+          "x": 80.5,
+          "y": 8.5,
+          "counterpress": true
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Cristian Gabriel Romero",
+          "type": "Interception",
+          "x": 63.4,
+          "y": 32.3,
+          "counterpress": true
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 81.1,
+          "y": 74.0,
+          "counterpress": false
+        },
+        {
+          "minute": 49,
+          "period": 2,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 62.9,
+          "y": 73.3,
+          "counterpress": true
+        },
+        {
+          "minute": 49,
+          "period": 2,
+          "player": "Alexis Mac Allister",
+          "type": "Pressure",
+          "x": 40.9,
+          "y": 65.8,
+          "counterpress": false
+        },
+        {
+          "minute": 49,
+          "period": 2,
+          "player": "Ángel Fabián Di María Hernández",
+          "type": "Interception",
+          "x": 42.6,
+          "y": 44.7,
+          "counterpress": true
+        },
+        {
+          "minute": 49,
+          "period": 2,
+          "player": "Nahuel Molina Lucero",
+          "type": "Interception",
+          "x": 54.8,
+          "y": 73.1,
+          "counterpress": false
+        },
+        {
+          "minute": 50,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 15.2,
+          "y": 19.4,
+          "counterpress": true
+        },
+        {
+          "minute": 50,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Duel",
+          "x": 2.4,
+          "y": 18.1,
+          "counterpress": true
+        },
+        {
+          "minute": 53,
+          "period": 2,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 112.8,
+          "y": 70.8,
+          "counterpress": true
+        },
+        {
+          "minute": 54,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 30.0,
+          "y": 70.3,
+          "counterpress": false
+        },
+        {
+          "minute": 54,
+          "period": 2,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Interception",
+          "x": 20.1,
+          "y": 64.8,
+          "counterpress": true
+        },
+        {
+          "minute": 56,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 55.0,
+          "y": 22.6,
+          "counterpress": true
+        },
+        {
+          "minute": 56,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Foul Committed",
+          "x": 58.9,
+          "y": 22.0,
+          "counterpress": true
+        },
+        {
+          "minute": 56,
+          "period": 2,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 53.3,
+          "y": 66.0,
+          "counterpress": false
+        },
+        {
+          "minute": 56,
+          "period": 2,
+          "player": "Ángel Fabián Di María Hernández",
+          "type": "Pressure",
+          "x": 19.5,
+          "y": 10.2,
+          "counterpress": false
+        },
+        {
+          "minute": 56,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 7.5,
+          "y": 22.2,
+          "counterpress": false
+        },
+        {
+          "minute": 56,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Duel",
+          "x": 5.6,
+          "y": 18.6,
+          "counterpress": false
+        },
+        {
+          "minute": 57,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 6.9,
+          "y": 18.6,
+          "counterpress": false
+        },
+        {
+          "minute": 57,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 37.7,
+          "y": 13.2,
+          "counterpress": false
+        },
+        {
+          "minute": 57,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Duel",
+          "x": 58.0,
+          "y": 69.7,
+          "counterpress": true
+        },
+        {
+          "minute": 59,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 71.5,
+          "y": 16.6,
+          "counterpress": true
+        },
+        {
+          "minute": 60,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Foul Committed",
+          "x": 69.3,
+          "y": 19.8,
+          "counterpress": false
+        },
+        {
+          "minute": 61,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 81.1,
+          "y": 45.5,
+          "counterpress": false
+        },
+        {
+          "minute": 62,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 85.4,
+          "y": 55.1,
+          "counterpress": true
+        },
+        {
+          "minute": 62,
+          "period": 2,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 61.6,
+          "y": 57.1,
+          "counterpress": false
+        },
+        {
+          "minute": 62,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 66.6,
+          "y": 51.1,
+          "counterpress": false
+        },
+        {
+          "minute": 62,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Foul Committed",
+          "x": 67.6,
+          "y": 53.6,
+          "counterpress": false
+        },
+        {
+          "minute": 63,
+          "period": 2,
+          "player": "Ángel Fabián Di María Hernández",
+          "type": "Pressure",
+          "x": 8.6,
+          "y": 16.9,
+          "counterpress": false
+        },
+        {
+          "minute": 64,
+          "period": 2,
+          "player": "Marcos Javier Acuña",
+          "type": "Pressure",
+          "x": 105.3,
+          "y": 10.2,
+          "counterpress": false
+        },
+        {
+          "minute": 65,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 57.6,
+          "y": 37.6,
+          "counterpress": false
+        },
+        {
+          "minute": 66,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 31.5,
+          "y": 12.4,
+          "counterpress": true
+        },
+        {
+          "minute": 66,
+          "period": 2,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 55.0,
+          "y": 57.3,
+          "counterpress": false
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 64.9,
+          "y": 46.6,
+          "counterpress": false
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Marcos Javier Acuña",
+          "type": "Pressure",
+          "x": 65.3,
+          "y": 5.3,
+          "counterpress": true
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Marcos Javier Acuña",
+          "type": "Pressure",
+          "x": 51.4,
+          "y": 16.0,
+          "counterpress": true
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 41.1,
+          "y": 24.1,
+          "counterpress": false
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Duel",
+          "x": 42.2,
+          "y": 22.4,
+          "counterpress": false
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Foul Committed",
+          "x": 42.2,
+          "y": 22.4,
+          "counterpress": false
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Interception",
+          "x": 50.3,
+          "y": 66.5,
+          "counterpress": false
+        },
+        {
+          "minute": 69,
+          "period": 2,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 53.3,
+          "y": 56.4,
+          "counterpress": false
+        },
+        {
+          "minute": 69,
+          "period": 2,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 8.2,
+          "y": 70.1,
+          "counterpress": false
+        },
+        {
+          "minute": 70,
+          "period": 2,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 14.6,
+          "y": 58.3,
+          "counterpress": false
+        },
+        {
+          "minute": 71,
+          "period": 2,
+          "player": "Marcos Javier Acuña",
+          "type": "Pressure",
+          "x": 71.1,
+          "y": 5.7,
+          "counterpress": true
+        },
+        {
+          "minute": 71,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 66.4,
+          "y": 4.9,
+          "counterpress": true
+        },
+        {
+          "minute": 71,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Duel",
+          "x": 70.4,
+          "y": 4.7,
+          "counterpress": true
+        },
+        {
+          "minute": 71,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 65.5,
+          "y": 63.1,
+          "counterpress": false
+        },
+        {
+          "minute": 71,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 57.4,
+          "y": 69.7,
+          "counterpress": true
+        },
+        {
+          "minute": 72,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 53.7,
+          "y": 45.7,
+          "counterpress": true
+        },
+        {
+          "minute": 72,
+          "period": 2,
+          "player": "Rodrigo Javier De Paul",
+          "type": "Pressure",
+          "x": 26.1,
+          "y": 68.4,
+          "counterpress": false
+        },
+        {
+          "minute": 72,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 25.7,
+          "y": 11.1,
+          "counterpress": false
+        },
+        {
+          "minute": 72,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Duel",
+          "x": 26.6,
+          "y": 7.0,
+          "counterpress": false
+        },
+        {
+          "minute": 73,
+          "period": 2,
+          "player": "Cristian Gabriel Romero",
+          "type": "Interception",
+          "x": 22.7,
+          "y": 59.0,
+          "counterpress": false
+        },
+        {
+          "minute": 74,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 55.2,
+          "y": 74.2,
+          "counterpress": true
+        },
+        {
+          "minute": 74,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 86.5,
+          "y": 62.2,
+          "counterpress": true
+        },
+        {
+          "minute": 74,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Foul Committed",
+          "x": 72.1,
+          "y": 54.3,
+          "counterpress": true
+        },
+        {
+          "minute": 78,
+          "period": 2,
+          "player": "Nicolás Hernán Otamendi",
+          "type": "Pressure",
+          "x": 30.2,
+          "y": 57.1,
+          "counterpress": true
+        },
+        {
+          "minute": 78,
+          "period": 2,
+          "player": "Nicolás Hernán Otamendi",
+          "type": "Foul Committed",
+          "x": 12.7,
+          "y": 56.9,
+          "counterpress": false
+        },
+        {
+          "minute": 80,
+          "period": 2,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 48.6,
+          "y": 77.8,
+          "counterpress": false
+        },
+        {
+          "minute": 83,
+          "period": 2,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 71.3,
+          "y": 75.7,
+          "counterpress": false
+        },
+        {
+          "minute": 83,
+          "period": 2,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 29.6,
+          "y": 63.5,
+          "counterpress": true
+        },
+        {
+          "minute": 83,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 29.1,
+          "y": 61.1,
+          "counterpress": true
+        },
+        {
+          "minute": 84,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Foul Committed",
+          "x": 73.8,
+          "y": 25.8,
+          "counterpress": false
+        },
+        {
+          "minute": 84,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 74.7,
+          "y": 19.8,
+          "counterpress": false
+        },
+        {
+          "minute": 85,
+          "period": 2,
+          "player": "Nicolás Hernán Otamendi",
+          "type": "Pressure",
+          "x": 40.5,
+          "y": 12.8,
+          "counterpress": false
+        },
+        {
+          "minute": 85,
+          "period": 2,
+          "player": "Nicolás Hernán Otamendi",
+          "type": "Foul Committed",
+          "x": 43.0,
+          "y": 12.6,
+          "counterpress": false
+        },
+        {
+          "minute": 86,
+          "period": 2,
+          "player": "Nahuel Molina Lucero",
+          "type": "Pressure",
+          "x": 16.7,
+          "y": 55.8,
+          "counterpress": false
+        },
+        {
+          "minute": 86,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 13.7,
+          "y": 51.7,
+          "counterpress": false
+        },
+        {
+          "minute": 86,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 13.5,
+          "y": 52.4,
+          "counterpress": false
+        },
+        {
+          "minute": 87,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Foul Committed",
+          "x": 85.2,
+          "y": 69.9,
+          "counterpress": false
+        },
+        {
+          "minute": 89,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 8.2,
+          "y": 15.8,
+          "counterpress": false
+        },
+        {
+          "minute": 90,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 47.5,
+          "y": 23.5,
+          "counterpress": false
+        },
+        {
+          "minute": 91,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 38.8,
+          "y": 53.6,
+          "counterpress": false
+        },
+        {
+          "minute": 91,
+          "period": 2,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 31.5,
+          "y": 55.8,
+          "counterpress": false
+        },
+        {
+          "minute": 91,
+          "period": 2,
+          "player": "Cristian Gabriel Romero",
+          "type": "Foul Committed",
+          "x": 33.4,
+          "y": 62.2,
+          "counterpress": false
+        },
+        {
+          "minute": 92,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 27.8,
+          "y": 60.1,
+          "counterpress": false
+        },
+        {
+          "minute": 93,
+          "period": 2,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 20.8,
+          "y": 77.4,
+          "counterpress": false
+        },
+        {
+          "minute": 93,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 4.3,
+          "y": 64.6,
+          "counterpress": false
+        },
+        {
+          "minute": 93,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Foul Committed",
+          "x": 4.1,
+          "y": 64.6,
+          "counterpress": false
+        },
+        {
+          "minute": 93,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 1.8,
+          "y": 59.0,
+          "counterpress": false
+        },
+        {
+          "minute": 95,
+          "period": 2,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 75.3,
+          "y": 72.7,
+          "counterpress": true
+        },
+        {
+          "minute": 95,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 23.8,
+          "y": 56.4,
+          "counterpress": false
+        },
+        {
+          "minute": 95,
+          "period": 2,
+          "player": "Enzo Fernandez",
+          "type": "Duel",
+          "x": 12.7,
+          "y": 56.9,
+          "counterpress": false
+        },
+        {
+          "minute": 95,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 94.8,
+          "y": 25.6,
+          "counterpress": true
+        },
+        {
+          "minute": 95,
+          "period": 2,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Foul Committed",
+          "x": 93.3,
+          "y": 27.1,
+          "counterpress": false
+        },
+        {
+          "minute": 97,
+          "period": 2,
+          "player": "Marcos Javier Acuña",
+          "type": "Pressure",
+          "x": 95.2,
+          "y": 24.8,
+          "counterpress": true
+        },
+        {
+          "minute": 97,
+          "period": 2,
+          "player": "Marcos Javier Acuña",
+          "type": "Foul Committed",
+          "x": 93.7,
+          "y": 29.7,
+          "counterpress": true
+        },
+        {
+          "minute": 98,
+          "period": 2,
+          "player": "Marcos Javier Acuña",
+          "type": "Pressure",
+          "x": 31.9,
+          "y": 9.6,
+          "counterpress": false
+        },
+        {
+          "minute": 92,
+          "period": 3,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 101.0,
+          "y": 59.2,
+          "counterpress": true
+        },
+        {
+          "minute": 92,
+          "period": 3,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Foul Committed",
+          "x": 99.1,
+          "y": 62.6,
+          "counterpress": true
+        },
+        {
+          "minute": 94,
+          "period": 3,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 62.3,
+          "y": 23.5,
+          "counterpress": false
+        },
+        {
+          "minute": 94,
+          "period": 3,
+          "player": "Nicolás Hernán Otamendi",
+          "type": "Pressure",
+          "x": 31.3,
+          "y": 27.7,
+          "counterpress": false
+        },
+        {
+          "minute": 94,
+          "period": 3,
+          "player": "Enzo Fernandez",
+          "type": "Duel",
+          "x": 38.3,
+          "y": 51.3,
+          "counterpress": true
+        },
+        {
+          "minute": 94,
+          "period": 3,
+          "player": "Marcos Javier Acuña",
+          "type": "Foul Committed",
+          "x": 76.4,
+          "y": 5.9,
+          "counterpress": false
+        },
+        {
+          "minute": 95,
+          "period": 3,
+          "player": "Gonzalo Ariel Montiel",
+          "type": "Pressure",
+          "x": 40.5,
+          "y": 73.1,
+          "counterpress": false
+        },
+        {
+          "minute": 95,
+          "period": 3,
+          "player": "Enzo Fernandez",
+          "type": "Foul Committed",
+          "x": 46.9,
+          "y": 64.5,
+          "counterpress": false
+        },
+        {
+          "minute": 95,
+          "period": 3,
+          "player": "Julián Álvarez",
+          "type": "Pressure",
+          "x": 52.5,
+          "y": 38.2,
+          "counterpress": false
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Gonzalo Ariel Montiel",
+          "type": "Pressure",
+          "x": 27.0,
+          "y": 71.2,
+          "counterpress": false
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 21.0,
+          "y": 55.1,
+          "counterpress": true
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 19.7,
+          "y": 50.4,
+          "counterpress": true
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Enzo Fernandez",
+          "type": "Duel",
+          "x": 19.7,
+          "y": 48.7,
+          "counterpress": false
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 28.9,
+          "y": 54.3,
+          "counterpress": false
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 9.0,
+          "y": 67.3,
+          "counterpress": false
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Gonzalo Ariel Montiel",
+          "type": "Duel",
+          "x": 4.8,
+          "y": 57.3,
+          "counterpress": false
+        },
+        {
+          "minute": 99,
+          "period": 3,
+          "player": "Gonzalo Ariel Montiel",
+          "type": "Foul Committed",
+          "x": 8.6,
+          "y": 74.2,
+          "counterpress": false
+        },
+        {
+          "minute": 101,
+          "period": 3,
+          "player": "Gonzalo Ariel Montiel",
+          "type": "Pressure",
+          "x": 32.8,
+          "y": 65.2,
+          "counterpress": true
+        },
+        {
+          "minute": 101,
+          "period": 3,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 32.1,
+          "y": 66.7,
+          "counterpress": true
+        },
+        {
+          "minute": 102,
+          "period": 3,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 61.4,
+          "y": 66.5,
+          "counterpress": true
+        },
+        {
+          "minute": 102,
+          "period": 3,
+          "player": "Lautaro Javier Martínez",
+          "type": "Pressure",
+          "x": 66.4,
+          "y": 57.0,
+          "counterpress": true
+        },
+        {
+          "minute": 105,
+          "period": 3,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 83.3,
+          "y": 44.4,
+          "counterpress": false
+        },
+        {
+          "minute": 105,
+          "period": 3,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 63.2,
+          "y": 4.0,
+          "counterpress": false
+        },
+        {
+          "minute": 105,
+          "period": 3,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Duel",
+          "x": 65.3,
+          "y": 3.6,
+          "counterpress": true
+        },
+        {
+          "minute": 105,
+          "period": 4,
+          "player": "Marcos Javier Acuña",
+          "type": "Pressure",
+          "x": 111.7,
+          "y": 6.8,
+          "counterpress": false
+        },
+        {
+          "minute": 110,
+          "period": 4,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 70.6,
+          "y": 27.5,
+          "counterpress": false
+        },
+        {
+          "minute": 110,
+          "period": 4,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 77.7,
+          "y": 61.6,
+          "counterpress": true
+        },
+        {
+          "minute": 111,
+          "period": 4,
+          "player": "Gonzalo Ariel Montiel",
+          "type": "Pressure",
+          "x": 31.1,
+          "y": 68.2,
+          "counterpress": false
+        },
+        {
+          "minute": 111,
+          "period": 4,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 31.1,
+          "y": 68.2,
+          "counterpress": false
+        },
+        {
+          "minute": 111,
+          "period": 4,
+          "player": "Leandro Daniel Paredes",
+          "type": "Pressure",
+          "x": 27.2,
+          "y": 62.0,
+          "counterpress": false
+        },
+        {
+          "minute": 111,
+          "period": 4,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 86.9,
+          "y": 49.4,
+          "counterpress": false
+        },
+        {
+          "minute": 111,
+          "period": 4,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 63.4,
+          "y": 47.7,
+          "counterpress": false
+        },
+        {
+          "minute": 111,
+          "period": 4,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Duel",
+          "x": 55.9,
+          "y": 45.1,
+          "counterpress": true
+        },
+        {
+          "minute": 111,
+          "period": 4,
+          "player": "Lautaro Javier Martínez",
+          "type": "Pressure",
+          "x": 88.0,
+          "y": 18.3,
+          "counterpress": false
+        },
+        {
+          "minute": 113,
+          "period": 4,
+          "player": "Marcos Javier Acuña",
+          "type": "Pressure",
+          "x": 114.9,
+          "y": 7.0,
+          "counterpress": true
+        },
+        {
+          "minute": 113,
+          "period": 4,
+          "player": "Marcos Javier Acuña",
+          "type": "Duel",
+          "x": 116.4,
+          "y": 6.6,
+          "counterpress": true
+        },
+        {
+          "minute": 113,
+          "period": 4,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 66.4,
+          "y": 64.8,
+          "counterpress": false
+        },
+        {
+          "minute": 113,
+          "period": 4,
+          "player": "Leandro Daniel Paredes",
+          "type": "Pressure",
+          "x": 45.8,
+          "y": 66.0,
+          "counterpress": false
+        },
+        {
+          "minute": 113,
+          "period": 4,
+          "player": "Leandro Daniel Paredes",
+          "type": "Foul Committed",
+          "x": 45.8,
+          "y": 66.0,
+          "counterpress": false
+        },
+        {
+          "minute": 114,
+          "period": 4,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 37.7,
+          "y": 23.1,
+          "counterpress": false
+        },
+        {
+          "minute": 114,
+          "period": 4,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 45.4,
+          "y": 24.8,
+          "counterpress": false
+        },
+        {
+          "minute": 114,
+          "period": 4,
+          "player": "Nicolás Alejandro Tagliafico",
+          "type": "Pressure",
+          "x": 10.5,
+          "y": 15.4,
+          "counterpress": false
+        },
+        {
+          "minute": 114,
+          "period": 4,
+          "player": "Leandro Daniel Paredes",
+          "type": "Pressure",
+          "x": 8.2,
+          "y": 9.4,
+          "counterpress": false
+        },
+        {
+          "minute": 115,
+          "period": 4,
+          "player": "Gonzalo Ariel Montiel",
+          "type": "Foul Committed",
+          "x": 14.8,
+          "y": 52.1,
+          "counterpress": false
+        },
+        {
+          "minute": 118,
+          "period": 4,
+          "player": "Lionel Andrés Messi Cuccittini",
+          "type": "Pressure",
+          "x": 97.2,
+          "y": 56.6,
+          "counterpress": false
+        },
+        {
+          "minute": 118,
+          "period": 4,
+          "player": "Leandro Daniel Paredes",
+          "type": "Duel",
+          "x": 79.6,
+          "y": 74.2,
+          "counterpress": true
+        },
+        {
+          "minute": 118,
+          "period": 4,
+          "player": "Marcos Javier Acuña",
+          "type": "Pressure",
+          "x": 96.7,
+          "y": 31.2,
+          "counterpress": false
+        },
+        {
+          "minute": 119,
+          "period": 4,
+          "player": "Gonzalo Ariel Montiel",
+          "type": "Pressure",
+          "x": 100.4,
+          "y": 74.8,
+          "counterpress": true
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Marcos Javier Acuña",
+          "type": "Pressure",
+          "x": 60.8,
+          "y": 6.4,
+          "counterpress": false
+        },
+        {
+          "minute": 123,
+          "period": 4,
+          "player": "Leandro Daniel Paredes",
+          "type": "Pressure",
+          "x": 52.9,
+          "y": 28.0,
+          "counterpress": false
+        },
+        {
+          "minute": 123,
+          "period": 4,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 3.3,
+          "y": 69.3,
+          "counterpress": false
+        },
+        {
+          "minute": 123,
+          "period": 4,
+          "player": "Cristian Gabriel Romero",
+          "type": "Pressure",
+          "x": 8.2,
+          "y": 66.3,
+          "counterpress": false
+        },
+        {
+          "minute": 123,
+          "period": 4,
+          "player": "Leandro Daniel Paredes",
+          "type": "Pressure",
+          "x": 5.0,
+          "y": 59.4,
+          "counterpress": false
+        },
+        {
+          "minute": 123,
+          "period": 4,
+          "player": "Enzo Fernandez",
+          "type": "Pressure",
+          "x": 7.7,
+          "y": 54.9,
+          "counterpress": false
+        },
+        {
+          "minute": 123,
+          "period": 4,
+          "player": "Enzo Fernandez",
+          "type": "Duel",
+          "x": 9.0,
+          "y": 54.9,
+          "counterpress": false
+        }
+      ]
+    },
+    "France": {
+      "ppda": 2.67,
+      "avg_defensive_height_x": 55.3,
+      "total_actions": 259,
+      "actions": [
+        {
+          "minute": 0,
+          "period": 1,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 84.5,
+          "y": 8.5,
+          "counterpress": false
+        },
+        {
+          "minute": 0,
+          "period": 1,
+          "player": "Adrien Rabiot",
+          "type": "Foul Committed",
+          "x": 84.7,
+          "y": 4.7,
+          "counterpress": false
+        },
+        {
+          "minute": 0,
+          "period": 1,
+          "player": "Ousmane Dembélé",
+          "type": "Pressure",
+          "x": 87.3,
+          "y": 73.5,
+          "counterpress": false
+        },
+        {
+          "minute": 0,
+          "period": 1,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 73.6,
+          "y": 73.5,
+          "counterpress": false
+        },
+        {
+          "minute": 0,
+          "period": 1,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Foul Committed",
+          "x": 75.1,
+          "y": 76.3,
+          "counterpress": false
+        },
+        {
+          "minute": 1,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 109.3,
+          "y": 37.0,
+          "counterpress": false
+        },
+        {
+          "minute": 2,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 50.1,
+          "y": 68.4,
+          "counterpress": false
+        },
+        {
+          "minute": 2,
+          "period": 1,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 39.4,
+          "y": 43.6,
+          "counterpress": false
+        },
+        {
+          "minute": 3,
+          "period": 1,
+          "player": "Olivier Giroud",
+          "type": "Pressure",
+          "x": 77.6,
+          "y": 61.0,
+          "counterpress": true
+        },
+        {
+          "minute": 3,
+          "period": 1,
+          "player": "Olivier Giroud",
+          "type": "Pressure",
+          "x": 89.9,
+          "y": 53.0,
+          "counterpress": true
+        },
+        {
+          "minute": 3,
+          "period": 1,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Foul Committed",
+          "x": 55.9,
+          "y": 36.5,
+          "counterpress": false
+        },
+        {
+          "minute": 3,
+          "period": 1,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Interception",
+          "x": 41.1,
+          "y": 20.3,
+          "counterpress": false
+        },
+        {
+          "minute": 3,
+          "period": 1,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 48.6,
+          "y": 17.9,
+          "counterpress": false
+        },
+        {
+          "minute": 4,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 28.3,
+          "y": 72.5,
+          "counterpress": false
+        },
+        {
+          "minute": 4,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Duel",
+          "x": 11.2,
+          "y": 75.2,
+          "counterpress": false
+        },
+        {
+          "minute": 4,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 28.7,
+          "y": 72.3,
+          "counterpress": false
+        },
+        {
+          "minute": 4,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 54.2,
+          "y": 42.7,
+          "counterpress": false
+        },
+        {
+          "minute": 4,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Duel",
+          "x": 57.4,
+          "y": 44.9,
+          "counterpress": true
+        },
+        {
+          "minute": 7,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Interception",
+          "x": 26.4,
+          "y": 59.8,
+          "counterpress": false
+        },
+        {
+          "minute": 8,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Duel",
+          "x": 9.5,
+          "y": 7.2,
+          "counterpress": false
+        },
+        {
+          "minute": 11,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Interception",
+          "x": 80.7,
+          "y": 49.6,
+          "counterpress": true
+        },
+        {
+          "minute": 11,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 71.1,
+          "y": 77.2,
+          "counterpress": true
+        },
+        {
+          "minute": 11,
+          "period": 1,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Interception",
+          "x": 13.7,
+          "y": 41.0,
+          "counterpress": false
+        },
+        {
+          "minute": 12,
+          "period": 1,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 19.5,
+          "y": 54.1,
+          "counterpress": false
+        },
+        {
+          "minute": 13,
+          "period": 1,
+          "player": "Olivier Giroud",
+          "type": "Pressure",
+          "x": 100.4,
+          "y": 29.0,
+          "counterpress": false
+        },
+        {
+          "minute": 13,
+          "period": 1,
+          "player": "Adrien Rabiot",
+          "type": "Interception",
+          "x": 64.0,
+          "y": 24.6,
+          "counterpress": false
+        },
+        {
+          "minute": 14,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 41.3,
+          "y": 72.5,
+          "counterpress": false
+        },
+        {
+          "minute": 15,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 38.8,
+          "y": 76.1,
+          "counterpress": false
+        },
+        {
+          "minute": 19,
+          "period": 1,
+          "player": "Olivier Giroud",
+          "type": "Foul Committed",
+          "x": 114.1,
+          "y": 43.4,
+          "counterpress": false
+        },
+        {
+          "minute": 20,
+          "period": 1,
+          "player": "Theo Bernard François Hernández",
+          "type": "Pressure",
+          "x": 19.5,
+          "y": 7.9,
+          "counterpress": false
+        },
+        {
+          "minute": 20,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 48.8,
+          "y": 58.1,
+          "counterpress": false
+        },
+        {
+          "minute": 20,
+          "period": 1,
+          "player": "Olivier Giroud",
+          "type": "Pressure",
+          "x": 47.1,
+          "y": 26.0,
+          "counterpress": false
+        },
+        {
+          "minute": 20,
+          "period": 1,
+          "player": "Olivier Giroud",
+          "type": "Duel",
+          "x": 43.2,
+          "y": 27.3,
+          "counterpress": false
+        },
+        {
+          "minute": 20,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 27.2,
+          "y": 47.0,
+          "counterpress": false
+        },
+        {
+          "minute": 20,
+          "period": 1,
+          "player": "Ousmane Dembélé",
+          "type": "Pressure",
+          "x": 4.3,
+          "y": 65.2,
+          "counterpress": false
+        },
+        {
+          "minute": 20,
+          "period": 1,
+          "player": "Ousmane Dembélé",
+          "type": "Pressure",
+          "x": 6.7,
+          "y": 62.8,
+          "counterpress": false
+        },
+        {
+          "minute": 20,
+          "period": 1,
+          "player": "Ousmane Dembélé",
+          "type": "Foul Committed",
+          "x": 7.5,
+          "y": 59.2,
+          "counterpress": false
+        },
+        {
+          "minute": 24,
+          "period": 1,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 86.7,
+          "y": 28.8,
+          "counterpress": true
+        },
+        {
+          "minute": 24,
+          "period": 1,
+          "player": "Ousmane Dembélé",
+          "type": "Pressure",
+          "x": 83.2,
+          "y": 48.1,
+          "counterpress": false
+        },
+        {
+          "minute": 24,
+          "period": 1,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Interception",
+          "x": 69.8,
+          "y": 77.2,
+          "counterpress": false
+        },
+        {
+          "minute": 25,
+          "period": 1,
+          "player": "Ousmane Dembélé",
+          "type": "Pressure",
+          "x": 61.4,
+          "y": 74.8,
+          "counterpress": false
+        },
+        {
+          "minute": 25,
+          "period": 1,
+          "player": "Adrien Rabiot",
+          "type": "Interception",
+          "x": 74.7,
+          "y": 69.3,
+          "counterpress": false
+        },
+        {
+          "minute": 26,
+          "period": 1,
+          "player": "Theo Bernard François Hernández",
+          "type": "Foul Committed",
+          "x": 93.5,
+          "y": 38.9,
+          "counterpress": false
+        },
+        {
+          "minute": 28,
+          "period": 1,
+          "player": "Theo Bernard François Hernández",
+          "type": "Pressure",
+          "x": 12.9,
+          "y": 11.9,
+          "counterpress": false
+        },
+        {
+          "minute": 28,
+          "period": 1,
+          "player": "Theo Bernard François Hernández",
+          "type": "Duel",
+          "x": 8.2,
+          "y": 14.3,
+          "counterpress": false
+        },
+        {
+          "minute": 29,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 82.4,
+          "y": 61.3,
+          "counterpress": true
+        },
+        {
+          "minute": 30,
+          "period": 1,
+          "player": "Ousmane Dembélé",
+          "type": "Pressure",
+          "x": 46.7,
+          "y": 74.8,
+          "counterpress": false
+        },
+        {
+          "minute": 30,
+          "period": 1,
+          "player": "Olivier Giroud",
+          "type": "Pressure",
+          "x": 108.1,
+          "y": 45.1,
+          "counterpress": false
+        },
+        {
+          "minute": 31,
+          "period": 1,
+          "player": "Theo Bernard François Hernández",
+          "type": "Duel",
+          "x": 52.9,
+          "y": 8.3,
+          "counterpress": false
+        },
+        {
+          "minute": 31,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 30.0,
+          "y": 32.9,
+          "counterpress": false
+        },
+        {
+          "minute": 32,
+          "period": 1,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 19.7,
+          "y": 15.1,
+          "counterpress": true
+        },
+        {
+          "minute": 32,
+          "period": 1,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Duel",
+          "x": 23.4,
+          "y": 45.9,
+          "counterpress": false
+        },
+        {
+          "minute": 32,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 30.6,
+          "y": 45.7,
+          "counterpress": false
+        },
+        {
+          "minute": 32,
+          "period": 1,
+          "player": "Kylian Mbappé Lottin",
+          "type": "Pressure",
+          "x": 34.9,
+          "y": 33.1,
+          "counterpress": false
+        },
+        {
+          "minute": 32,
+          "period": 1,
+          "player": "Kylian Mbappé Lottin",
+          "type": "Pressure",
+          "x": 30.8,
+          "y": 31.8,
+          "counterpress": false
+        },
+        {
+          "minute": 32,
+          "period": 1,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 48.6,
+          "y": 24.1,
+          "counterpress": false
+        },
+        {
+          "minute": 32,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 39.6,
+          "y": 77.2,
+          "counterpress": false
+        },
+        {
+          "minute": 33,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 46.5,
+          "y": 69.7,
+          "counterpress": true
+        },
+        {
+          "minute": 33,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 43.2,
+          "y": 77.4,
+          "counterpress": true
+        },
+        {
+          "minute": 34,
+          "period": 1,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 62.5,
+          "y": 62.6,
+          "counterpress": false
+        },
+        {
+          "minute": 34,
+          "period": 1,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 24.2,
+          "y": 46.6,
+          "counterpress": false
+        },
+        {
+          "minute": 34,
+          "period": 1,
+          "player": "Olivier Giroud",
+          "type": "Pressure",
+          "x": 62.3,
+          "y": 38.9,
+          "counterpress": false
+        },
+        {
+          "minute": 35,
+          "period": 1,
+          "player": "Kylian Mbappé Lottin",
+          "type": "Pressure",
+          "x": 112.1,
+          "y": 22.0,
+          "counterpress": false
+        },
+        {
+          "minute": 37,
+          "period": 1,
+          "player": "Ousmane Dembélé",
+          "type": "Pressure",
+          "x": 74.5,
+          "y": 74.2,
+          "counterpress": true
+        },
+        {
+          "minute": 37,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 64.2,
+          "y": 72.7,
+          "counterpress": false
+        },
+        {
+          "minute": 37,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Foul Committed",
+          "x": 68.5,
+          "y": 73.7,
+          "counterpress": false
+        },
+        {
+          "minute": 38,
+          "period": 1,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 64.2,
+          "y": 7.4,
+          "counterpress": true
+        },
+        {
+          "minute": 38,
+          "period": 1,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Duel",
+          "x": 51.6,
+          "y": 5.9,
+          "counterpress": true
+        },
+        {
+          "minute": 39,
+          "period": 1,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 64.9,
+          "y": 59.8,
+          "counterpress": true
+        },
+        {
+          "minute": 39,
+          "period": 1,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 69.8,
+          "y": 7.2,
+          "counterpress": false
+        },
+        {
+          "minute": 39,
+          "period": 1,
+          "player": "Olivier Giroud",
+          "type": "Pressure",
+          "x": 89.2,
+          "y": 7.0,
+          "counterpress": false
+        },
+        {
+          "minute": 40,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Foul Committed",
+          "x": 68.9,
+          "y": 77.0,
+          "counterpress": false
+        },
+        {
+          "minute": 41,
+          "period": 1,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 68.1,
+          "y": 74.8,
+          "counterpress": false
+        },
+        {
+          "minute": 41,
+          "period": 1,
+          "player": "Randal Kolo Muani",
+          "type": "Foul Committed",
+          "x": 52.0,
+          "y": 76.5,
+          "counterpress": false
+        },
+        {
+          "minute": 41,
+          "period": 1,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 68.5,
+          "y": 73.5,
+          "counterpress": false
+        },
+        {
+          "minute": 41,
+          "period": 1,
+          "player": "Randal Kolo Muani",
+          "type": "Foul Committed",
+          "x": 68.9,
+          "y": 74.4,
+          "counterpress": false
+        },
+        {
+          "minute": 42,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Duel",
+          "x": 10.7,
+          "y": 63.9,
+          "counterpress": false
+        },
+        {
+          "minute": 43,
+          "period": 1,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 89.9,
+          "y": 9.4,
+          "counterpress": true
+        },
+        {
+          "minute": 43,
+          "period": 1,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 84.1,
+          "y": 8.9,
+          "counterpress": false
+        },
+        {
+          "minute": 43,
+          "period": 1,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 67.6,
+          "y": 16.9,
+          "counterpress": true
+        },
+        {
+          "minute": 44,
+          "period": 1,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 78.8,
+          "y": 28.6,
+          "counterpress": true
+        },
+        {
+          "minute": 45,
+          "period": 1,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 70.8,
+          "y": 8.9,
+          "counterpress": false
+        },
+        {
+          "minute": 46,
+          "period": 1,
+          "player": "Theo Bernard François Hernández",
+          "type": "Pressure",
+          "x": 108.9,
+          "y": 10.6,
+          "counterpress": false
+        },
+        {
+          "minute": 46,
+          "period": 1,
+          "player": "Theo Bernard François Hernández",
+          "type": "Foul Committed",
+          "x": 109.1,
+          "y": 8.7,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 1,
+          "player": "Theo Bernard François Hernández",
+          "type": "Pressure",
+          "x": 15.7,
+          "y": 14.3,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 1,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 67.6,
+          "y": 75.0,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 1,
+          "player": "Randal Kolo Muani",
+          "type": "Duel",
+          "x": 65.7,
+          "y": 76.3,
+          "counterpress": true
+        },
+        {
+          "minute": 49,
+          "period": 1,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 93.9,
+          "y": 54.5,
+          "counterpress": true
+        },
+        {
+          "minute": 49,
+          "period": 1,
+          "player": "Randal Kolo Muani",
+          "type": "Duel",
+          "x": 88.6,
+          "y": 56.4,
+          "counterpress": true
+        },
+        {
+          "minute": 50,
+          "period": 1,
+          "player": "Raphaël Varane",
+          "type": "Interception",
+          "x": 38.1,
+          "y": 75.7,
+          "counterpress": false
+        },
+        {
+          "minute": 50,
+          "period": 1,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 24.0,
+          "y": 74.8,
+          "counterpress": false
+        },
+        {
+          "minute": 51,
+          "period": 1,
+          "player": "Kylian Mbappé Lottin",
+          "type": "Pressure",
+          "x": 63.6,
+          "y": 42.1,
+          "counterpress": false
+        },
+        {
+          "minute": 45,
+          "period": 2,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 55.2,
+          "y": 77.2,
+          "counterpress": false
+        },
+        {
+          "minute": 45,
+          "period": 2,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 57.2,
+          "y": 53.6,
+          "counterpress": false
+        },
+        {
+          "minute": 45,
+          "period": 2,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 24.7,
+          "y": 54.1,
+          "counterpress": false
+        },
+        {
+          "minute": 46,
+          "period": 2,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Interception",
+          "x": 29.2,
+          "y": 11.3,
+          "counterpress": false
+        },
+        {
+          "minute": 47,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 113.4,
+          "y": 18.3,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 39.6,
+          "y": 52.8,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 37.1,
+          "y": 67.1,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 39.0,
+          "y": 72.4,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Duel",
+          "x": 39.0,
+          "y": 72.4,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 44.8,
+          "y": 65.4,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Antoine Griezmann",
+          "type": "Duel",
+          "x": 44.6,
+          "y": 68.8,
+          "counterpress": false
+        },
+        {
+          "minute": 48,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 39.7,
+          "y": 32.4,
+          "counterpress": false
+        },
+        {
+          "minute": 49,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 114.3,
+          "y": 26.0,
+          "counterpress": true
+        },
+        {
+          "minute": 50,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 40.5,
+          "y": 5.7,
+          "counterpress": false
+        },
+        {
+          "minute": 50,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 54.6,
+          "y": 2.3,
+          "counterpress": false
+        },
+        {
+          "minute": 50,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 74.9,
+          "y": 69.7,
+          "counterpress": false
+        },
+        {
+          "minute": 50,
+          "period": 2,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 57.4,
+          "y": 64.3,
+          "counterpress": false
+        },
+        {
+          "minute": 50,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 64.9,
+          "y": 71.4,
+          "counterpress": false
+        },
+        {
+          "minute": 51,
+          "period": 2,
+          "player": "Theo Bernard François Hernández",
+          "type": "Pressure",
+          "x": 12.5,
+          "y": 14.9,
+          "counterpress": false
+        },
+        {
+          "minute": 51,
+          "period": 2,
+          "player": "Theo Bernard François Hernández",
+          "type": "Duel",
+          "x": 9.9,
+          "y": 12.8,
+          "counterpress": false
+        },
+        {
+          "minute": 51,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 12.5,
+          "y": 10.0,
+          "counterpress": false
+        },
+        {
+          "minute": 51,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 10.8,
+          "y": 6.4,
+          "counterpress": false
+        },
+        {
+          "minute": 53,
+          "period": 2,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 7.3,
+          "y": 16.8,
+          "counterpress": false
+        },
+        {
+          "minute": 53,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 46.5,
+          "y": 6.4,
+          "counterpress": false
+        },
+        {
+          "minute": 54,
+          "period": 2,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 92.3,
+          "y": 4.6,
+          "counterpress": true
+        },
+        {
+          "minute": 54,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 77.9,
+          "y": 8.3,
+          "counterpress": false
+        },
+        {
+          "minute": 54,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Foul Committed",
+          "x": 74.5,
+          "y": 3.6,
+          "counterpress": false
+        },
+        {
+          "minute": 55,
+          "period": 2,
+          "player": "Kylian Mbappé Lottin",
+          "type": "Pressure",
+          "x": 84.8,
+          "y": 13.2,
+          "counterpress": false
+        },
+        {
+          "minute": 55,
+          "period": 2,
+          "player": "Raphaël Varane",
+          "type": "Pressure",
+          "x": 54.0,
+          "y": 40.8,
+          "counterpress": false
+        },
+        {
+          "minute": 57,
+          "period": 2,
+          "player": "Kylian Mbappé Lottin",
+          "type": "Pressure",
+          "x": 56.5,
+          "y": 10.6,
+          "counterpress": true
+        },
+        {
+          "minute": 57,
+          "period": 2,
+          "player": "Kylian Mbappé Lottin",
+          "type": "Foul Committed",
+          "x": 53.1,
+          "y": 6.6,
+          "counterpress": true
+        },
+        {
+          "minute": 58,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 54.2,
+          "y": 6.1,
+          "counterpress": false
+        },
+        {
+          "minute": 59,
+          "period": 2,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 14.4,
+          "y": 56.6,
+          "counterpress": false
+        },
+        {
+          "minute": 59,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 11.6,
+          "y": 32.7,
+          "counterpress": false
+        },
+        {
+          "minute": 64,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 62.9,
+          "y": 55.8,
+          "counterpress": false
+        },
+        {
+          "minute": 64,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 79.4,
+          "y": 50.0,
+          "counterpress": false
+        },
+        {
+          "minute": 64,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 74.3,
+          "y": 73.1,
+          "counterpress": false
+        },
+        {
+          "minute": 64,
+          "period": 2,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 38.1,
+          "y": 62.4,
+          "counterpress": false
+        },
+        {
+          "minute": 64,
+          "period": 2,
+          "player": "Antoine Griezmann",
+          "type": "Duel",
+          "x": 34.9,
+          "y": 60.3,
+          "counterpress": false
+        },
+        {
+          "minute": 66,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 104.7,
+          "y": 74.4,
+          "counterpress": true
+        },
+        {
+          "minute": 66,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Duel",
+          "x": 104.7,
+          "y": 74.4,
+          "counterpress": true
+        },
+        {
+          "minute": 66,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 104.2,
+          "y": 74.4,
+          "counterpress": true
+        },
+        {
+          "minute": 66,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Duel",
+          "x": 106.4,
+          "y": 75.0,
+          "counterpress": true
+        },
+        {
+          "minute": 66,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 114.5,
+          "y": 64.5,
+          "counterpress": false
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Antoine Griezmann",
+          "type": "Pressure",
+          "x": 73.0,
+          "y": 8.1,
+          "counterpress": false
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 67.4,
+          "y": 26.0,
+          "counterpress": false
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 68.9,
+          "y": 60.9,
+          "counterpress": false
+        },
+        {
+          "minute": 68,
+          "period": 2,
+          "player": "Jules Koundé",
+          "type": "Interception",
+          "x": 53.3,
+          "y": 75.0,
+          "counterpress": true
+        },
+        {
+          "minute": 69,
+          "period": 2,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 105.1,
+          "y": 5.7,
+          "counterpress": false
+        },
+        {
+          "minute": 69,
+          "period": 2,
+          "player": "Theo Bernard François Hernández",
+          "type": "Pressure",
+          "x": 105.1,
+          "y": 5.7,
+          "counterpress": true
+        },
+        {
+          "minute": 69,
+          "period": 2,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 89.9,
+          "y": 8.1,
+          "counterpress": true
+        },
+        {
+          "minute": 71,
+          "period": 2,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 48.6,
+          "y": 68.2,
+          "counterpress": false
+        },
+        {
+          "minute": 71,
+          "period": 2,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 9.9,
+          "y": 63.0,
+          "counterpress": false
+        },
+        {
+          "minute": 71,
+          "period": 2,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 12.5,
+          "y": 68.8,
+          "counterpress": false
+        },
+        {
+          "minute": 73,
+          "period": 2,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Foul Committed",
+          "x": 83.1,
+          "y": 16.0,
+          "counterpress": true
+        },
+        {
+          "minute": 74,
+          "period": 2,
+          "player": "Kylian Mbappé Lottin",
+          "type": "Pressure",
+          "x": 82.2,
+          "y": 5.7,
+          "counterpress": false
+        },
+        {
+          "minute": 74,
+          "period": 2,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 33.6,
+          "y": 14.5,
+          "counterpress": false
+        },
+        {
+          "minute": 74,
+          "period": 2,
+          "player": "Eduardo Camavinga",
+          "type": "Pressure",
+          "x": 18.0,
+          "y": 5.3,
+          "counterpress": false
+        },
+        {
+          "minute": 75,
+          "period": 2,
+          "player": "Raphaël Varane",
+          "type": "Interception",
+          "x": 48.2,
+          "y": 73.9,
+          "counterpress": false
+        },
+        {
+          "minute": 75,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 66.6,
+          "y": 57.7,
+          "counterpress": false
+        },
+        {
+          "minute": 76,
+          "period": 2,
+          "player": "Eduardo Camavinga",
+          "type": "Pressure",
+          "x": 41.1,
+          "y": 7.4,
+          "counterpress": false
+        },
+        {
+          "minute": 76,
+          "period": 2,
+          "player": "Eduardo Camavinga",
+          "type": "Foul Committed",
+          "x": 40.7,
+          "y": 3.6,
+          "counterpress": false
+        },
+        {
+          "minute": 76,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 22.3,
+          "y": 5.3,
+          "counterpress": false
+        },
+        {
+          "minute": 77,
+          "period": 2,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 11.4,
+          "y": 21.3,
+          "counterpress": false
+        },
+        {
+          "minute": 77,
+          "period": 2,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 66.6,
+          "y": 62.0,
+          "counterpress": false
+        },
+        {
+          "minute": 77,
+          "period": 2,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 61.9,
+          "y": 68.4,
+          "counterpress": false
+        },
+        {
+          "minute": 77,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 66.6,
+          "y": 44.6,
+          "counterpress": false
+        },
+        {
+          "minute": 77,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 61.0,
+          "y": 10.6,
+          "counterpress": false
+        },
+        {
+          "minute": 77,
+          "period": 2,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 47.1,
+          "y": 4.4,
+          "counterpress": false
+        },
+        {
+          "minute": 77,
+          "period": 2,
+          "player": "Eduardo Camavinga",
+          "type": "Duel",
+          "x": 49.7,
+          "y": 4.4,
+          "counterpress": false
+        },
+        {
+          "minute": 78,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 46.9,
+          "y": 14.3,
+          "counterpress": false
+        },
+        {
+          "minute": 78,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 50.1,
+          "y": 4.9,
+          "counterpress": false
+        },
+        {
+          "minute": 79,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 74.1,
+          "y": 11.7,
+          "counterpress": false
+        },
+        {
+          "minute": 79,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 94.4,
+          "y": 50.0,
+          "counterpress": false
+        },
+        {
+          "minute": 80,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 73.6,
+          "y": 29.7,
+          "counterpress": false
+        },
+        {
+          "minute": 80,
+          "period": 2,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 66.4,
+          "y": 46.8,
+          "counterpress": false
+        },
+        {
+          "minute": 80,
+          "period": 2,
+          "player": "Kingsley Coman",
+          "type": "Duel",
+          "x": 69.2,
+          "y": 68.0,
+          "counterpress": false
+        },
+        {
+          "minute": 82,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 79.6,
+          "y": 36.7,
+          "counterpress": false
+        },
+        {
+          "minute": 82,
+          "period": 2,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Interception",
+          "x": 24.9,
+          "y": 70.9,
+          "counterpress": false
+        },
+        {
+          "minute": 82,
+          "period": 2,
+          "player": "Raphaël Varane",
+          "type": "Pressure",
+          "x": 7.8,
+          "y": 68.4,
+          "counterpress": false
+        },
+        {
+          "minute": 83,
+          "period": 2,
+          "player": "Raphaël Varane",
+          "type": "Pressure",
+          "x": 22.1,
+          "y": 67.1,
+          "counterpress": false
+        },
+        {
+          "minute": 83,
+          "period": 2,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 6.0,
+          "y": 68.6,
+          "counterpress": false
+        },
+        {
+          "minute": 83,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 45.8,
+          "y": 32.2,
+          "counterpress": false
+        },
+        {
+          "minute": 83,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 40.3,
+          "y": 25.6,
+          "counterpress": false
+        },
+        {
+          "minute": 83,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Duel",
+          "x": 40.3,
+          "y": 25.6,
+          "counterpress": true
+        },
+        {
+          "minute": 83,
+          "period": 2,
+          "player": "Eduardo Camavinga",
+          "type": "Pressure",
+          "x": 46.3,
+          "y": 16.2,
+          "counterpress": false
+        },
+        {
+          "minute": 86,
+          "period": 2,
+          "player": "Marcus Thuram",
+          "type": "Foul Committed",
+          "x": 106.6,
+          "y": 27.3,
+          "counterpress": false
+        },
+        {
+          "minute": 90,
+          "period": 2,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 58.9,
+          "y": 53.2,
+          "counterpress": true
+        },
+        {
+          "minute": 90,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 60.2,
+          "y": 35.9,
+          "counterpress": false
+        },
+        {
+          "minute": 92,
+          "period": 2,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 96.5,
+          "y": 50.6,
+          "counterpress": true
+        },
+        {
+          "minute": 92,
+          "period": 2,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 97.8,
+          "y": 65.4,
+          "counterpress": true
+        },
+        {
+          "minute": 92,
+          "period": 2,
+          "player": "Kylian Mbappé Lottin",
+          "type": "Pressure",
+          "x": 92.7,
+          "y": 21.5,
+          "counterpress": false
+        },
+        {
+          "minute": 92,
+          "period": 2,
+          "player": "Eduardo Camavinga",
+          "type": "Pressure",
+          "x": 55.5,
+          "y": 5.7,
+          "counterpress": false
+        },
+        {
+          "minute": 92,
+          "period": 2,
+          "player": "Eduardo Camavinga",
+          "type": "Duel",
+          "x": 66.2,
+          "y": 3.6,
+          "counterpress": true
+        },
+        {
+          "minute": 93,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 116.0,
+          "y": 36.1,
+          "counterpress": true
+        },
+        {
+          "minute": 94,
+          "period": 2,
+          "player": "Eduardo Camavinga",
+          "type": "Pressure",
+          "x": 68.1,
+          "y": 16.0,
+          "counterpress": false
+        },
+        {
+          "minute": 94,
+          "period": 2,
+          "player": "Eduardo Camavinga",
+          "type": "Pressure",
+          "x": 51.8,
+          "y": 4.9,
+          "counterpress": false
+        },
+        {
+          "minute": 94,
+          "period": 2,
+          "player": "Eduardo Camavinga",
+          "type": "Duel",
+          "x": 46.9,
+          "y": 2.7,
+          "counterpress": false
+        },
+        {
+          "minute": 94,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 21.0,
+          "y": 14.5,
+          "counterpress": false
+        },
+        {
+          "minute": 95,
+          "period": 2,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 112.4,
+          "y": 21.3,
+          "counterpress": false
+        },
+        {
+          "minute": 95,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 46.0,
+          "y": 15.8,
+          "counterpress": false
+        },
+        {
+          "minute": 95,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Interception",
+          "x": 11.8,
+          "y": 49.8,
+          "counterpress": true
+        },
+        {
+          "minute": 98,
+          "period": 2,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 95.2,
+          "y": 50.4,
+          "counterpress": true
+        },
+        {
+          "minute": 98,
+          "period": 2,
+          "player": "Raphaël Varane",
+          "type": "Pressure",
+          "x": 85.6,
+          "y": 49.8,
+          "counterpress": true
+        },
+        {
+          "minute": 90,
+          "period": 3,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 82.2,
+          "y": 62.6,
+          "counterpress": true
+        },
+        {
+          "minute": 90,
+          "period": 3,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 73.2,
+          "y": 64.1,
+          "counterpress": false
+        },
+        {
+          "minute": 90,
+          "period": 3,
+          "player": "Adrien Rabiot",
+          "type": "Pressure",
+          "x": 69.6,
+          "y": 37.2,
+          "counterpress": false
+        },
+        {
+          "minute": 90,
+          "period": 3,
+          "player": "Adrien Rabiot",
+          "type": "Foul Committed",
+          "x": 70.2,
+          "y": 35.5,
+          "counterpress": false
+        },
+        {
+          "minute": 91,
+          "period": 3,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 46.0,
+          "y": 8.1,
+          "counterpress": false
+        },
+        {
+          "minute": 91,
+          "period": 3,
+          "player": "Marcus Thuram",
+          "type": "Foul Committed",
+          "x": 39.8,
+          "y": 8.5,
+          "counterpress": false
+        },
+        {
+          "minute": 91,
+          "period": 3,
+          "player": "Eduardo Camavinga",
+          "type": "Pressure",
+          "x": 28.7,
+          "y": 7.4,
+          "counterpress": false
+        },
+        {
+          "minute": 92,
+          "period": 3,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 69.1,
+          "y": 72.5,
+          "counterpress": true
+        },
+        {
+          "minute": 92,
+          "period": 3,
+          "player": "Eduardo Camavinga",
+          "type": "Pressure",
+          "x": 22.7,
+          "y": 25.0,
+          "counterpress": false
+        },
+        {
+          "minute": 92,
+          "period": 3,
+          "player": "Eduardo Camavinga",
+          "type": "Duel",
+          "x": 21.0,
+          "y": 19.6,
+          "counterpress": true
+        },
+        {
+          "minute": 94,
+          "period": 3,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 82.4,
+          "y": 32.9,
+          "counterpress": true
+        },
+        {
+          "minute": 94,
+          "period": 3,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 68.9,
+          "y": 63.7,
+          "counterpress": false
+        },
+        {
+          "minute": 94,
+          "period": 3,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 83.7,
+          "y": 55.4,
+          "counterpress": false
+        },
+        {
+          "minute": 94,
+          "period": 3,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 82.6,
+          "y": 58.1,
+          "counterpress": false
+        },
+        {
+          "minute": 94,
+          "period": 3,
+          "player": "Kylian Mbappé Lottin",
+          "type": "Pressure",
+          "x": 105.5,
+          "y": 41.9,
+          "counterpress": false
+        },
+        {
+          "minute": 97,
+          "period": 3,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 72.1,
+          "y": 68.2,
+          "counterpress": true
+        },
+        {
+          "minute": 97,
+          "period": 3,
+          "player": "Jules Koundé",
+          "type": "Duel",
+          "x": 73.8,
+          "y": 74.2,
+          "counterpress": true
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 83.2,
+          "y": 11.3,
+          "counterpress": false
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Marcus Thuram",
+          "type": "Duel",
+          "x": 78.1,
+          "y": 4.9,
+          "counterpress": false
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 97.2,
+          "y": 28.0,
+          "counterpress": false
+        },
+        {
+          "minute": 98,
+          "period": 3,
+          "player": "Youssouf Fofana",
+          "type": "Pressure",
+          "x": 82.0,
+          "y": 8.7,
+          "counterpress": false
+        },
+        {
+          "minute": 99,
+          "period": 3,
+          "player": "Youssouf Fofana",
+          "type": "Pressure",
+          "x": 94.6,
+          "y": 5.9,
+          "counterpress": false
+        },
+        {
+          "minute": 99,
+          "period": 3,
+          "player": "Youssouf Fofana",
+          "type": "Duel",
+          "x": 101.2,
+          "y": 5.9,
+          "counterpress": false
+        },
+        {
+          "minute": 99,
+          "period": 3,
+          "player": "Youssouf Fofana",
+          "type": "Pressure",
+          "x": 111.5,
+          "y": 9.6,
+          "counterpress": false
+        },
+        {
+          "minute": 101,
+          "period": 3,
+          "player": "Eduardo Camavinga",
+          "type": "Pressure",
+          "x": 53.1,
+          "y": 8.9,
+          "counterpress": false
+        },
+        {
+          "minute": 101,
+          "period": 3,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 81.3,
+          "y": 15.8,
+          "counterpress": false
+        },
+        {
+          "minute": 101,
+          "period": 3,
+          "player": "Randal Kolo Muani",
+          "type": "Foul Committed",
+          "x": 77.7,
+          "y": 17.5,
+          "counterpress": false
+        },
+        {
+          "minute": 103,
+          "period": 3,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 38.8,
+          "y": 62.6,
+          "counterpress": false
+        },
+        {
+          "minute": 103,
+          "period": 3,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 23.4,
+          "y": 54.9,
+          "counterpress": false
+        },
+        {
+          "minute": 104,
+          "period": 3,
+          "player": "Youssouf Fofana",
+          "type": "Pressure",
+          "x": 52.0,
+          "y": 28.4,
+          "counterpress": true
+        },
+        {
+          "minute": 104,
+          "period": 3,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 35.8,
+          "y": 31.2,
+          "counterpress": false
+        },
+        {
+          "minute": 104,
+          "period": 3,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 17.6,
+          "y": 45.7,
+          "counterpress": false
+        },
+        {
+          "minute": 105,
+          "period": 3,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 15.9,
+          "y": 12.6,
+          "counterpress": false
+        },
+        {
+          "minute": 105,
+          "period": 3,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 18.2,
+          "y": 44.9,
+          "counterpress": true
+        },
+        {
+          "minute": 105,
+          "period": 4,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 42.4,
+          "y": 72.2,
+          "counterpress": false
+        },
+        {
+          "minute": 105,
+          "period": 4,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 29.6,
+          "y": 72.7,
+          "counterpress": false
+        },
+        {
+          "minute": 105,
+          "period": 4,
+          "player": "Jules Koundé",
+          "type": "Duel",
+          "x": 9.9,
+          "y": 72.2,
+          "counterpress": false
+        },
+        {
+          "minute": 106,
+          "period": 4,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 2.0,
+          "y": 24.3,
+          "counterpress": false
+        },
+        {
+          "minute": 111,
+          "period": 4,
+          "player": "Marcus Thuram",
+          "type": "Pressure",
+          "x": 68.3,
+          "y": 16.6,
+          "counterpress": false
+        },
+        {
+          "minute": 111,
+          "period": 4,
+          "player": "Raphaël Varane",
+          "type": "Pressure",
+          "x": 34.9,
+          "y": 59.4,
+          "counterpress": false
+        },
+        {
+          "minute": 112,
+          "period": 4,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 4.3,
+          "y": 70.5,
+          "counterpress": false
+        },
+        {
+          "minute": 112,
+          "period": 4,
+          "player": "Jules Koundé",
+          "type": "Pressure",
+          "x": 4.1,
+          "y": 66.7,
+          "counterpress": false
+        },
+        {
+          "minute": 112,
+          "period": 4,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 9.3,
+          "y": 70.9,
+          "counterpress": false
+        },
+        {
+          "minute": 112,
+          "period": 4,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 4.1,
+          "y": 72.7,
+          "counterpress": false
+        },
+        {
+          "minute": 113,
+          "period": 4,
+          "player": "Kingsley Coman",
+          "type": "Duel",
+          "x": 4.1,
+          "y": 73.1,
+          "counterpress": false
+        },
+        {
+          "minute": 113,
+          "period": 4,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 4.1,
+          "y": 72.7,
+          "counterpress": false
+        },
+        {
+          "minute": 118,
+          "period": 4,
+          "player": "Youssouf Fofana",
+          "type": "Pressure",
+          "x": 61.2,
+          "y": 25.0,
+          "counterpress": false
+        },
+        {
+          "minute": 118,
+          "period": 4,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 44.6,
+          "y": 32.0,
+          "counterpress": false
+        },
+        {
+          "minute": 118,
+          "period": 4,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 37.1,
+          "y": 28.4,
+          "counterpress": false
+        },
+        {
+          "minute": 118,
+          "period": 4,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Duel",
+          "x": 24.0,
+          "y": 35.0,
+          "counterpress": false
+        },
+        {
+          "minute": 119,
+          "period": 4,
+          "player": "Eduardo Camavinga",
+          "type": "Duel",
+          "x": 21.5,
+          "y": 6.1,
+          "counterpress": true
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Aurélien Djani Tchouaméni",
+          "type": "Pressure",
+          "x": 37.3,
+          "y": 75.0,
+          "counterpress": false
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Ibrahima Konaté",
+          "type": "Interception",
+          "x": 25.5,
+          "y": 74.8,
+          "counterpress": false
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 38.6,
+          "y": 73.1,
+          "counterpress": false
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 60.0,
+          "y": 70.7,
+          "counterpress": false
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Randal Kolo Muani",
+          "type": "Pressure",
+          "x": 62.5,
+          "y": 75.4,
+          "counterpress": false
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 58.2,
+          "y": 66.2,
+          "counterpress": false
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Kingsley Coman",
+          "type": "Duel",
+          "x": 62.7,
+          "y": 68.2,
+          "counterpress": false
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Kingsley Coman",
+          "type": "Pressure",
+          "x": 61.9,
+          "y": 72.2,
+          "counterpress": false
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Ibrahima Konaté",
+          "type": "Pressure",
+          "x": 40.3,
+          "y": 68.2,
+          "counterpress": false
+        },
+        {
+          "minute": 121,
+          "period": 4,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Interception",
+          "x": 32.4,
+          "y": 59.6,
+          "counterpress": false
+        },
+        {
+          "minute": 122,
+          "period": 4,
+          "player": "Eduardo Camavinga",
+          "type": "Pressure",
+          "x": 72.4,
+          "y": 31.4,
+          "counterpress": true
+        },
+        {
+          "minute": 122,
+          "period": 4,
+          "player": "Dayotchanculle Upamecano",
+          "type": "Pressure",
+          "x": 16.1,
+          "y": 19.2,
+          "counterpress": false
+        }
+      ]
+    }
+  }
+}

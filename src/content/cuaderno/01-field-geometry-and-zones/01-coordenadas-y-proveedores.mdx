@@ -1,0 +1,184 @@
+---
+chapterNumber: 1
+chapterCode: "01"
+chapterTitle: "Field Geometry and Zones"
+sheetOrder: "1.1"
+title: "El estándar StatsBomb 120×80 y los sistemas de proveedores"
+summary: "Por qué cada proveedor proyecta el campo en una grilla distinta, cuáles son los puntos anatómicos exactos del estándar 120×80 y cómo normalizar Opta, Wyscout, Understat, Metrica y tracking."
+metrics:
+  - "StatsBomb 120×80"
+  - "IFAB"
+  - "Opta"
+  - "Wyscout"
+  - "Understat"
+  - "Metrica"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data Specification (v4.0)"
+    detail: "Definición del plano 120×80 (yardas), origen superior izquierdo y geometría reglamentaria de áreas y porterías."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "data"
+    label: "Metrica Sports & SkillCorner"
+    detail: "Documentación de muestras abiertas de tracking (25 Hz) y coordenadas normalizadas."
+    url: "https://github.com/metrica-sports/sample-data"
+  - type: "theory"
+    label: "IFAB — Laws of the Game (Law 1: The Field of Play)"
+    detail: "Rangos reglamentarios internacionales (100–110 m × 64–75 m) y estándar UEFA/FIFA recomendado (105 × 68 m)."
+  - type: "theory"
+    label: "mplsoccer Pitch Documentation"
+    detail: "Especificación de sistemas de coordenadas y estandarización cruzada entre proveedores (StatsBomb, Opta, Wyscout, Understat, Tracab)."
+    url: "https://mplsoccer.readthedocs.io/"
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { CoordinateConverter } from '../../../components/interactive/CoordinateConverter';
+
+<AnalystQuestion>
+  Si un mismo remate desde el punto penal aparece como <code>(108, 40)</code> en StatsBomb,{' '}
+  <code>(88.5, 50)</code> en Opta y <code>(42.0, 0.0)</code> en un proveedor de tracking, ¿cómo
+  evitas distorsionar distancias, ángulos y áreas al combinar datos de distintas fuentes?
+</AnalystQuestion>
+
+## El problema del terreno real y las grillas de proveedores
+
+La geometría del campo convierte coordenadas crudas $(x, y)$ en decisiones tácticas: sin un marco
+espacial común, un pase de $(85, 25)$ a $(105, 40)$ es solo ruido estadístico. El primer obstáculo
+es físico: el tamaño del césped varía según el estadio. La **Regla 1 de las Reglas de Juego de la
+IFAB** autoriza para partidos internacionales una longitud de **$100\text{–}110\text{ m}$**
+($110\text{–}120\text{ yd}$) y un ancho de **$64\text{–}75\text{ m}$** ($70\text{–}80\text{ yd}$),
+siendo **$105 \times 68\text{ m}$** la referencia adoptada por UEFA y FIFA.
+
+Para comparar partidos jugados en estadios distintos, cada proveedor de *event data* o *tracking*
+proyecta la cancha sobre una grilla fija. En **xTactica**, todo análisis y visualización se normaliza
+antes de publicarse al estándar único **StatsBomb $120 \times 80$** (origen en la esquina superior
+izquierda, eje $x$ de izquierda a derecha en sentido de ataque y eje $y$ descendente):
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Proveedor</th>
+        <th>Grilla $(x, y)$</th>
+        <th>Origen $(0, 0)$ y eje $y$</th>
+        <th>Conversión a StatsBomb $120 \times 80$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>StatsBomb</strong> <em>(estándar xTactica)</em></td>
+        <td>$120 \times 80$ (yardas)</td>
+        <td>Arriba-izquierda ($y \downarrow$)</td>
+        <td>Nativo</td>
+      </tr>
+      <tr>
+        <td><strong>Opta</strong> (Stats Perform)</td>
+        <td>$100 \times 100$ (%)</td>
+        <td>Abajo-izquierda ($y \uparrow$)</td>
+        <td>$x_{SB} = 1.2\,x$, $\;y_{SB} = 0.8\,(100 - y)$</td>
+      </tr>
+      <tr>
+        <td><strong>Wyscout</strong> (Hudl)</td>
+        <td>$100 \times 100$ (%)</td>
+        <td>Arriba-izquierda ($y \downarrow$)</td>
+        <td>$x_{SB} = 1.2\,x$, $\;y_{SB} = 0.8\,y$</td>
+      </tr>
+      <tr>
+        <td><strong>Understat</strong></td>
+        <td>$[0, 1] \times [0, 1]$</td>
+        <td>Arriba-izquierda ($y \downarrow$)</td>
+        <td>$x_{SB} = 120\,x$, $\;y_{SB} = 80\,y$</td>
+      </tr>
+      <tr>
+        <td><strong>Metrica Sports</strong> (tracking)</td>
+        <td>$[0, 1] \times [0, 1]$</td>
+        <td>Arriba-izquierda (sentido por mitad)</td>
+        <td>$x_{SB} = 120\,x$, $\;y_{SB} = 80\,y$ (invirtiendo en 2.º tiempo si corresponde)</td>
+      </tr>
+      <tr>
+        <td><strong>Tracking óptico</strong> (Tracab / SkillCorner)</td>
+        <td>Metros reales (p. ej. $105 \times 68$)</td>
+        <td>Círculo central $(0, 0)$ ($y \uparrow$)</td>
+        <td>$x_{SB} = 60 + (120/L)\,x$, $\;y_{SB} = 40 - (80/W)\,y$</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Puntos anatómicos exactos en StatsBomb 120×80
+
+La ventaja operativa de $120 \times 80$ frente a escalas porcentuales ($100 \times 100$) es que las
+marcas reglamentarias del fútbol fueron redactadas originalmente en yardas, por lo que sus bordes
+caen en enteros exactos:
+
+<SpecLedger>
+  <SpecRow term="Centro del campo" badge="(60, 40)">
+    Punto medio exacto de la cancha, rodeado por el círculo central de radio <code>10 yd</code>.
+  </SpecRow>
+  <SpecRow term="Área grande rival" badge="x ∈ [102, 120] · y ∈ [18, 62]">
+    Rectángulo de <code>18 yd</code> de profundidad por <code>44 yd</code> de ancho. Sus bordes
+    laterales proyectados definen las bandas y los <em>half-spaces</em>.
+  </SpecRow>
+  <SpecRow term="Área chica rival (6 yd)" badge="x ∈ [114, 120] · y ∈ [30, 50]">
+    Caja interna de <code>6 × 20 yd</code> frente a la línea de gol; sus bordes fijan el corredor
+    central de máxima amenaza.
+  </SpecRow>
+  <SpecRow term="Punto de penal rival" badge="(108, 40)" tone="green">
+    Situado exactamente a <code>12 yd</code> de la línea de meta y centrado sobre el eje{' '}
+    <code>y = 40</code>.
+  </SpecRow>
+  <SpecRow term="Postes del arco rival" badge="(120, 36) y (120, 44)">
+    Boca reglamentaria de <code>8 yd</code> de ancho centrada en <code>y = 40</code>.
+  </SpecRow>
+</SpecLedger>
+
+<FigureFrame
+  figureNumber="Figura 1.1"
+  caption="Selecciona un hito reglamentario o haz clic en cualquier punto del plano 120×80 para inspeccionar su equivalencia exacta en los principales proveedores de datos."
+  source="StatsBomb Open Data Spec v4.0 · mplsoccer"
+>
+  <CoordinateConverter client:load />
+</FigureFrame>
+
+<MetricTraps>
+  <ul>
+    <li>
+      <strong>Invertir el eje $y$ al cruzar Opta y StatsBomb:</strong> Opta coloca el origen en la
+      banda inferior izquierda ($y$ crece hacia arriba), mientras StatsBomb y Wyscout colocan el
+      origen arriba a la izquierda ($y$ crece hacia abajo). Olvidar el término $(100 - y)$ refleja
+      todas las jugadas de banda izquierda hacia la banda derecha.
+    </li>
+    <li>
+      <strong>Usar escalas $100 \times 100$ para distancias euclidianas o ángulos de tiro:</strong>{' '}
+      En una grilla porcentual, una unidad en $x$ mide $\approx 1.05\text{ m}$ pero una unidad en $y$
+      mide solo $\approx 0.68\text{ m}$. Calcular distancias o ángulos sin reescalar primero a yardas
+      ($120 \times 80$) o metros ($105 \times 68$) deforma sistemáticamente la geometría del área.
+    </li>
+    <li>
+      <strong>Asumir que los datos de tracking atacan siempre hacia la derecha:</strong> En muestras
+      como Metrica Sports o Tracab, las coordenadas reflejan lados físicos del estadio y cambian de
+      sentido tras el descanso; siempre hay que normalizar la dirección de ataque antes de agregar.
+    </li>
+  </ul>
+</MetricTraps>
+
+## Verificación en un partido real
+
+En el dataset de <EntityMark id="argentina" strong /> vs. <EntityMark id="france" strong /> (Final
+Copa Mundial FIFA 2022, `match_id 3869685`) de StatsBomb Open Data, el primer gol de Lionel Messi al
+minuto `22:24` (penal) registra exactamente la coordenada `(108.0, 40.0)`. Si el mismo evento
+proviniera de una tabla Opta sin normalizar, aparecería en `(90.0, 50.0)` —o a `88.5` según la
+escala no lineal del área de Opta—, y en metros UEFA centrados en `(+42.0 m, 0.0 m)`. Fijar un único
+sistema de referencia desde la ingesta elimina ambigüedades en todas las particiones espaciales
+posteriores.
+
+<DressingRoomTakeaway>
+  Antes de discutir un solo mapa de pases o tiros con el cuerpo técnico, verifica que todos los
+  eventos compartan plano, origen y sentido de ataque. Una banda invertida convierte un problema del
+  lateral derecho en una crítica injusta al lateral izquierdo.
+</DressingRoomTakeaway>
