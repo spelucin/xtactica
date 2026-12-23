@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  CURRICULUM,
+  getChapterCounts,
+  getChapterHref,
+  getTotalSheetCounts,
+} from '../data/curriculum';
+
+const totals = getTotalSheetCounts();
+const firstSheet = CURRICULUM[0]?.sheets[0];
+---
+
+<BaseLayout
+  title="xTactica"
+  description="Expected Tactics: cuaderno táctico de datos de fútbol sobre StatsBomb 120×80."
+  contextLabel={`${CURRICULUM.length} capítulos · ${totals.published} fichas`}
+>
+  <div class="home-stage">
+    <header class="home-hero">
+      <h1>Cuaderno táctico de datos de fútbol</h1>
+      <p class="home-hero__lead text-muted">
+        Manual de referencia sobre <span class="tabular">StatsBomb 120×80</span> con partidos
+        reales, pizarras interactivas y criterio para interpretar métricas sin sesgos.
+      </p>
+
+      <div class="home-hero__actions">
+        <a href="/chapters" class="home-btn home-btn--primary">
+          <span>Explorar capítulos</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        {firstSheet && (
+          <a href={`/cuaderno/${firstSheet.slug}`} class="home-btn home-btn--secondary">
+            <span>Empezar en {firstSheet.order}</span>
+          </a>
+        )}
+      </div>
+    </header>
+
+    <section class="home-section" aria-labelledby="home-chapters-heading">
+      <div class="home-section__head">
+        <h2 id="home-chapters-heading">Capítulos</h2>
+        <span class="text-sm text-muted tabular">
+          {CURRICULUM.length} capítulos · {totals.published} fichas
+        </span>
+      </div>
+
+      <ol class="home-chapters">
+        {CURRICULUM.map((chapter) => {
+          const counts = getChapterCounts(chapter);
+          return (
+            <li class="home-chapter-item">
+              <a href={getChapterHref(chapter.slug)} class="home-chapter-row">
+                <span class="home-chapter-row__code tabular">{chapter.code}</span>
+                <div class="home-chapter-row__body">
+                  <span class="home-chapter-row__title">{chapter.title}</span>
+                  <span class="home-chapter-row__scope text-sm text-muted">
+                    {chapter.scopeTag}
+                  </span>
+                </div>
+                <span class="home-chapter-row__meta text-sm text-muted tabular">
+                  {counts.published} fichas <span class="home-chapter-row__arrow" aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>

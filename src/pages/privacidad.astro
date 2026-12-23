@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialDeck from '../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../components/notebook/EditorialCard.astro';
+---
+
+<BaseLayout
+  title="Privacidad"
+  description="Política de privacidad y funcionamiento técnico de xTactica: sitio estático sin cookies, sin rastreadores y sin recolección de datos personales."
+>
+  <div class="ref-page">
+    <header class="ref-header">
+      <h1>Privacidad</h1>
+      <p class="text-muted ref-lead">
+        xTactica es un cuaderno técnico de lectura abierta compilado como sitio estático. No exige
+        registro, no instala cookies de seguimiento y no recopila datos personales de quienes lo
+        leen.
+      </p>
+    </header>
+
+    <EditorialDeck columns={3}>
+      <EditorialCard kicker="Seguimiento" title="Cero cookies y sin analítica" tone="green">
+        No cargamos píxeles de publicidad, herramientas de analítica de comportamiento ni cookies
+        propias o de terceros para perfilar tu navegación.
+      </EditorialCard>
+      <EditorialCard kicker="Datos personales" title="Sin cuentas ni formularios">
+        El cuaderno no tiene inicio de sesión, boletines ni formularios de envío, por lo que nunca
+        almacena nombres, correos electrónicos ni identificadores personales.
+      </EditorialCard>
+      <EditorialCard kicker="Activos propios" title="Datasets e imágenes locales">
+        Todos los archivos JSON, mapas SVG, banderas, escudos y retratos se sirven directamente
+        desde el mismo dominio sin hotlinking a plataformas externas.
+      </EditorialCard>
+    </EditorialDeck>
+
+    <div class="priv-sections">
+      <section class="priv-block" aria-labelledby="priv-arch-heading">
+        <h2 id="priv-arch-heading">1. Arquitectura estática y almacenamiento en el navegador</h2>
+        <p class="prose text-muted">
+          Todas las páginas, filtros del glosario, exploradores tácticos y gráficos de xTactica se
+          ejecutan íntegramente en tu navegador a partir de archivos HTML, CSS, JavaScript y JSON
+          estáticos. El historial breve de búsquedas recientes del buscador global (<code>⌘K</code>)
+          se guarda únicamente en <code>sessionStorage</code> de la pestaña activa, se borra al
+          cerrarla y nunca se envía a ningún servidor.
+        </p>
+      </section>
+
+      <section class="priv-block" aria-labelledby="priv-fonts-heading">
+        <h2 id="priv-fonts-heading">2. Carga de tipografía externa (Google Fonts)</h2>
+        <p class="prose text-muted">
+          Para mostrar las fuentes tipográficas <strong>Anybody</strong> y{' '}
+          <strong>Golos Text</strong>, el documento incluye una hoja de estilos alojada en{' '}
+          <code>fonts.googleapis.com</code> y <code>fonts.gstatic.com</code>. Al cargar una página,
+          tu navegador realiza esa solicitud directamente a Google para descargar los archivos de
+          fuente, lo que implica la transmisión técnica habitual de dirección IP y cabeceras del
+          navegador bajo la política de privacidad de Google.
+        </p>
+      </section>
+
+      <section class="priv-block" aria-labelledby="priv-links-heading">
+        <h2 id="priv-links-heading">3. Enlaces externos y plataformas de vídeo</h2>
+        <p class="prose text-muted">
+          La <a href="/videoteca" class="source-link">Videoteca</a>, la página de{' '}
+          <a href="/fuentes" class="source-link">Fuentes</a> y{' '}
+          <a href="/atribuciones" class="source-link">Atribuciones y licencias</a> enlazan a
+          recursos externos como YouTube, FIFA+, Indian Super League, GitHub (StatsBomb y Metrica
+          Sports) y Wikimedia Commons. xTactica no incrusta reproductores de vídeo de terceros en sus
+          páginas: la conexión con esos servicios solo ocurre si decides abrir un enlace externo,
+          momento en el que aplican sus propias políticas de privacidad y cookies.
+        </p>
+      </section>
+
+      <section class="priv-block" aria-labelledby="priv-host-heading">
+        <h2 id="priv-host-heading">4. Registros técnicos del alojamiento y vigencia</h2>
+        <p class="prose text-muted">
+          Como en cualquier sitio web estático, el proveedor de infraestructura donde se aloje el
+          sitio puede mantener registros estándar de servidor (peticiones HTTP y códigos de estado)
+          estrictamente con fines de seguridad y disponibilidad. Esta página refleja el estado real
+          del sitio actual y se actualizará antes de introducir cualquier servicio de medición o
+          interacción con backend.
+        </p>
+      </section>
+    </div>
+
+    <aside class="ref-crossbar" aria-label="Páginas relacionadas">
+      <p class="text-sm text-muted">
+        Consulta también el detalle completo de licencias de datos, retratos y software en{' '}
+        <a href="/atribuciones" class="source-link">Atribuciones y licencias</a>.
+      </p>
+    </aside>
+  </div>
+</BaseLayout>

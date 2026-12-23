@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HairlineGrid from '../components/ui/HairlineGrid.astro';
+import EntityMark from '../components/ui/EntityMark.astro';
+import { LOCAL_DATASETS } from '../data/datasets';
+import {
+  ANALYTICS_SOURCES,
+  OPEN_DATA_SOURCES,
+  PITCH_REFERENCE_ROWS,
+  TACTICAL_SOURCES,
+} from '../data/sources';
+---
+
+<BaseLayout
+  title="Metodología y fuentes"
+  description="Estándar de coordenadas StatsBomb 120×80, datasets locales verificados en JSON y bibliografía autorizada de los capítulos de xTactica."
+>
+  <div class="ref-page">
+    <header class="ref-header">
+      <h1>Metodología y fuentes</h1>
+      <p class="text-muted ref-lead">
+        Todo lo que se publica en xTactica se apoya en un único estándar espacial, datasets locales
+        verificables sin scraping en ejecución y bibliografía táctica y académica explícita.
+      </p>
+      <nav class="ref-jump-links" aria-label="Secciones de esta página">
+        <a href="#estandar" class="source-link">Estándar 120×80</a>
+        <span class="text-subtle" aria-hidden="true">·</span>
+        <a href="#datasets" class="source-link tabular">Datasets JSON ({LOCAL_DATASETS.length})</a>
+        <span class="text-subtle" aria-hidden="true">·</span>
+        <a href="#bibliografia" class="source-link">Bibliografía</a>
+        <span class="text-subtle" aria-hidden="true">·</span>
+        <a href="/videoteca" class="source-link">Ver partidos en Videoteca →</a>
+      </nav>
+    </header>
+
+    <section class="ref-section" id="estandar" aria-labelledby="estandar-heading">
+      <h2 id="estandar-heading">Estándar único de cancha: StatsBomb 120×80</h2>
+      <p class="prose text-muted">
+        Todas las visualizaciones utilizan el plano <span class="tabular">120×80</span> (yardas). El
+        eje <span class="tabular">x</span> va de <span class="tabular">0</span> (línea de meta
+        propia) a <span class="tabular">120</span> (línea de meta rival) en sentido de ataque; el
+        eje <span class="tabular">y</span> va de <span class="tabular">0</span> (banda izquierda
+        mirando al arco rival) a <span class="tabular">80</span> (banda derecha). Cuando un análisis
+        requiere lectura vertical (como las microzonas del área), se rota el viewport sin alterar
+        las coordenadas subyacentes.
+      </p>
+
+      <div class="xt-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Referencia geométrica</th>
+              <th>Coordenada x</th>
+              <th>Coordenada y</th>
+              <th>Uso analítico y ficha</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PITCH_REFERENCE_ROWS.map((row) => (
+              <tr>
+                <td><strong>{row.label}</strong></td>
+                <td class="tabular">{row.coordX}</td>
+                <td class="tabular">{row.coordY}</td>
+                <td>
+                  {row.usage} (
+                  {row.sheets.map((s, idx) => (
+                    <>
+                      <a href={s.href} class="source-link tabular">{s.order}</a>
+                      {idx < row.sheets.length - 1 && ' · '}
+                    </>
+                  ))}
+                  )
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section" id="datasets" aria-labelledby="datasets-heading">
+      <h2 id="datasets-heading">Datasets locales verificados</h2>
+      <p class="prose text-muted">
+        Todos los casos reales del cuaderno se procesan offline y se publican como archivos JSON
+        estáticos bajo <code>/data/</code>. Puedes abrir cada archivo directamente para auditar sus
+        coordenadas, ventanas y metadatos de origen.
+      </p>
+
+      <div class="xt-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset (JSON público)</th>
+              <th>Contexto y fuente</th>
+              <th>Cobertura verificada</th>
+              <th>Fichas</th>
+            </tr>
+          </thead>
+          <tbody>
+            {LOCAL_DATASETS.map((ds) => (
+              <tr>
+                <td>
+                  <div>
+                    <a
+                      href={ds.publicUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="source-link"
+                    >
+                      {ds.publicUrl}
+                    </a>
+                  </div>
+                  <div class="text-sm text-muted tabular">
+                    {ds.name}{ds.sizeLabel ? ` · ${ds.sizeLabel}` : ''} · {ds.standard}
+                  </div>
+                </td>
+                <td>
+                  <div>
+                    {ds.entities && ds.entities.length > 0 && (
+                      <span class="xt-entity" style="margin-right: 0.45rem;">
+                        {ds.entities.map((entityId, idx) => (
+                          <>
+                            <EntityMark id={entityId} showLabel={false} />
+                            {idx < ds.entities!.length - 1 && <span class="text-muted">vs.</span>}
+                          </>
+                        ))}
+                      </span>
+                    )}
+                    <span>{ds.contextLabel}</span>
+                  </div>
+                  <div>
+                    <a
+                      href={ds.providerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="source-link"
+                    >
+                      {ds.providerLabel}
+                    </a>
+                  </div>
+                </td>
+                <td>{ds.coverage}</td>
+                <td style="white-space: nowrap;">
+                  {ds.sheets.map((s, idx) => (
+                    <>
+                      <a href={s.href} class="source-link tabular">
+                        {s.order}
+                      </a>
+                      {idx < ds.sheets.length - 1 && ' · '}
+                    </>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section" id="bibliografia" aria-labelledby="bibliografia-heading">
+      <h2 id="bibliografia-heading">Bibliografía y fuentes autorizadas</h2>
+
+      <HairlineGrid columns={3}>
+        <div class="source-col">
+          <h3>Datos abiertos y normativa</h3>
+          <ul class="source-list">
+            {OPEN_DATA_SOURCES.map((item) => (
+              <li>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="source-link">
+                  {item.name}
+                </a>
+                <p class="text-sm text-muted">{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="source-col">
+          <h3>Teoría táctica</h3>
+          <ul class="source-list">
+            {TACTICAL_SOURCES.map((item) => (
+              <li>
+                {item.url ? (
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" class="source-link">
+                    {item.name}
+                  </a>
+                ) : (
+                  <strong class="source-name">{item.name}</strong>
+                )}
+                <p class="text-sm text-muted">{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="source-col">
+          <h3>Analítica espacial y tracking</h3>
+          <ul class="source-list">
+            {ANALYTICS_SOURCES.map((item) => (
+              <li>
+                {item.url ? (
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" class="source-link">
+                    {item.name}
+                  </a>
+                ) : (
+                  <strong class="source-name">{item.name}</strong>
+                )}
+                <p class="text-sm text-muted">{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </HairlineGrid>
+    </section>
+
+    <aside class="ref-crossbar" aria-label="Páginas relacionadas">
+      <p class="text-sm text-muted">
+        Los créditos y licencias de retratos de jugadores, banderas, escudos, proveedores de datos
+        abiertos y software se centralizan en{' '}
+        <a href="/atribuciones" class="source-link">Atribuciones y licencias</a>. Los partidos
+        reales analizados con sus enlaces de vídeo están en{' '}
+        <a href="/videoteca" class="source-link">Videoteca</a>.
+      </p>
+    </aside>
+  </div>
+</BaseLayout>

@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  CURRICULUM,
+  getAdjacentChapters,
+  getChapterCounts,
+  getChapterHref,
+  type Chapter,
+} from '../../data/curriculum';
+import { FEATURED_MATCHES } from '../../data/matches';
+import { LOCAL_DATASETS } from '../../data/datasets';
+import { GLOSSARY_ENTRIES } from '../../data/glossary';
+
+export function getStaticPaths() {
+  return CURRICULUM.map((chapter) => ({
+    params: { chapter: chapter.slug },
+    props: { chapter },
+  }));
+}
+
+interface Props {
+  chapter: Chapter;
+}
+
+const { chapter } = Astro.props;
+const counts = getChapterCounts(chapter);
+const { prev, next } = getAdjacentChapters(chapter.slug);
+const firstSheet = chapter.sheets[0];
+
+const matchesCount = FEATURED_MATCHES.filter((m) => m.chapterCode === chapter.code).length;
+const datasetsCount = LOCAL_DATASETS.filter((ds) =>
+  ds.sheets.some((s) => s.order.startsWith(`${chapter.number}.`))
+).length;
+const termsCount = GLOSSARY_ENTRIES.filter((g) => g.chapterCode === chapter.code).length;
+const sampleText =
+  chapter.code === '03'
+    ? '21 perfiles · 424 PJ'
+    : `${matchesCount} ${matchesCount === 1 ? 'partido' : 'partidos'}`;
+---
+
+<BaseLayout
+  title={`Capítulo ${chapter.code} · ${chapter.title}`}
+  description={chapter.summary}
+  currentChapterSlug={chapter.slug}
+  contextLabel={`Capítulo ${chapter.code} · ${counts.published} fichas`}
+>
+  <div class="ref-page chap-page">
+    <header class="chap-hero">
+      <div class="chap-breadcrumb text-sm text-muted tabular">
+        <a href="/chapters" class="chap-breadcrumb__link">← Capítulos</a>
+        <span aria-hidden="true">/</span>
+        <span>Capítulo {chapter.code}</span>
+      </div>
+
+      <h1>{chapter.title}</h1>
+      <p class="ref-lead text-muted">{chapter.summary}</p>
+
+      <div class="chap-hero__bar">
+        {firstSheet && (
+          <a href={`/cuaderno/${firstSheet.slug}`} class="home-btn home-btn--primary">
+            <span>Empezar en {firstSheet.order}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+        <p class="chap-hero__meta text-sm text-muted tabular">
+          {counts.published} fichas · {sampleText} · {datasetsCount} JSON
+        </p>
+      </div>
+    </header>
+
+    <section class="ref-section" aria-labelledby="syllabus-heading">
+      <h2 id="syllabus-heading">Fichas del capítulo</h2>
+
+      <ol class="chap-syllabus">
+        {chapter.sheets.map((sheet) => (
+          <li class="chap-syllabus__item">
+            <a href={`/cuaderno/${sheet.slug}`} class="chap-syllabus__link">
+              <span class="chap-syllabus__order tabular">{sheet.order}</span>
+              <div class="chap-syllabus__body">
+                <span class="chap-syllabus__title">{sheet.title}</span>
+                <p class="chap-syllabus__summary text-sm text-muted">{sheet.summary}</p>
+              </div>
+              <span class="chap-syllabus__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <nav class="chap-foot-links text-sm text-muted" aria-label="Referencias relacionadas">
+      <span>Referencias del capítulo:</span>
+      {chapter.code !== '03' && (
+        <a href="/videoteca" class="chap-foot-link">
+          Videoteca ({matchesCount} PJ)
+        </a>
+      )}
+      <a href="/fuentes" class="chap-foot-link">
+        Datasets JSON ({datasetsCount})
+      </a>
+      <a href="/glosario" class="chap-foot-link">
+        Glosario ({termsCount} términos)
+      </a>
+    </nav>
+
+    <nav class="notebook-pager" aria-label="Navegación entre capítulos">
+      <div class="notebook-pager__cell">
+        {prev ? (
+          <a href={getChapterHref(prev.slug)} class="notebook-pager__link">
+            <span class="text-sm text-muted tabular">Capítulo anterior · {prev.code}</span>
+            <span class="notebook-pager__title">{prev.title}</span>
+          </a>
+        ) : (
+          <a href="/chapters" class="notebook-pager__link">
+            <span class="text-sm text-muted">Índice general</span>
+            <span class="notebook-pager__title">← Todos los capítulos</span>
+          </a>
+        )}
+      </div>
+      <div class="notebook-pager__cell notebook-pager__cell--next">
+        {next && (
+          <a href={getChapterHref(next.slug)} class="notebook-pager__link">
+            <span class="text-sm text-muted tabular">Siguiente capítulo · {next.code}</span>
+            <span class="notebook-pager__title">{next.title}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  </div>
+</BaseLayout>

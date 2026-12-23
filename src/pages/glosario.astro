@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GlossaryExplorer } from '../components/interactive/GlossaryExplorer';
+import { GLOSSARY_ENTRIES, GLOSSARY_NOTATIONS } from '../data/glossary';
+---
+
+<BaseLayout
+  title="Glosario"
+  description="Léxico técnico de las métricas, zonas y conceptos estructurales de xTactica con acceso directo a cada ficha del cuaderno."
+>
+  <div class="ref-page">
+    <header class="ref-header">
+      <h1>Glosario</h1>
+      <p class="text-muted ref-lead">
+        Definiciones operativas de las métricas, zonas y estructuras desarrolladas en los Capítulos
+        01, 02 y 03, con acceso directo a la ficha donde se aplican.
+      </p>
+    </header>
+
+    <section class="ref-section" aria-labelledby="notations-heading">
+      <div class="ref-section__head">
+        <h2 id="notations-heading">Símbolos y siglas</h2>
+        <span class="xt-toolbar__meta tabular">Notación común del cuaderno</span>
+      </div>
+
+      <dl class="gloss-notations">
+        {GLOSSARY_NOTATIONS.map((item) => (
+          <div class="gloss-notation-cell">
+            <dt class="gloss-notation-sym tabular">{item.symbol}</dt>
+            <dd class="gloss-notation-def">{item.meaning}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <GlossaryExplorer client:load entries={GLOSSARY_ENTRIES} />
+  </div>
+</BaseLayout>

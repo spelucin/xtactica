@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import NotebookLayout from '../../layouts/NotebookLayout.astro';
+import SourcesFooter from '../../components/notebook/SourcesFooter.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('cuaderno');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<NotebookLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  chapterCode={entry.data.chapterCode}
+  chapterTitle={entry.data.chapterTitle}
+  sheetOrder={entry.data.sheetOrder}
+  currentSlug={entry.id}
+>
+  <div class="notebook-prose">
+    <Content />
+  </div>
+  <SourcesFooter sources={entry.data.sources} />
+</NotebookLayout>

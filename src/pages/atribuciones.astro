@@ -1,0 +1,321 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntityMark from '../components/ui/EntityMark.astro';
+import type { EntityId } from '../data/entities';
+import playersManifest from '../../public/assets/players-manifest.json';
+import wikimediaManifest from '../../public/assets/wikimedia-manifest.json';
+
+interface PlayerAttribution {
+  role_id: string;
+  name: string;
+  localPath: string;
+  fileTitle?: string;
+  sourceUrl: string;
+  license: string;
+  artist?: string;
+}
+
+interface WikimediaAttribution {
+  id: EntityId;
+  name: string;
+  kind: 'flag' | 'crest';
+  localPath: string;
+  wikiSource: string;
+  fileTitle: string;
+  sourceUrl: string;
+  license: string;
+}
+
+const playerAssets = playersManifest.players as PlayerAttribution[];
+const wikimediaAssets = wikimediaManifest.assets as WikimediaAttribution[];
+
+const dataProviders = [
+  {
+    name: 'StatsBomb Open Data (v4.0)',
+    usage: 'Eventos reales en 120×80 (Capítulos 01, 02, pool de 424 partidos del Capítulo 03 y casos + corpus ISL del Capítulo 04).',
+    license: 'StatsBomb Public Data User Agreement (uso abierto con atribución obligatoria).',
+    url: 'https://github.com/statsbomb/open-data',
+  },
+  {
+    name: 'Metrica Sports Open Tracking Data',
+    usage: 'Muestra abierta de tracking óptico a 25 Hz (Sample_Game_2, ficha 2.6).',
+    license: 'Open Sample Data (uso educativo y de investigación con atribución).',
+    url: 'https://github.com/metrica-sports/sample-data',
+  },
+  {
+    name: 'Karun Singh — open_xt_12x8_v1.json',
+    usage: 'Matriz pública 12×8 de Expected Threat proyectada sobre 120×80 (ficha 1.6).',
+    license: 'Publicación técnica abierta con atribución de autoría (2018).',
+    url: 'https://karun.in/blog/expected-threat.html',
+  },
+  {
+    name: 'IFAB — Laws of the Game (Law 1)',
+    usage: 'Dimensiones reglamentarias del terreno de juego y marcas oficiales.',
+    license: 'Referencia normativa pública.',
+    url: 'https://www.theifab.com/laws/latest/the-field-of-play/',
+  },
+];
+
+const softwareAndFonts = [
+  {
+    name: 'Astro & @astrojs/mdx',
+    role: 'Generador de sitio estático y compilación de fichas MDX.',
+    license: 'MIT',
+    url: 'https://astro.build/',
+  },
+  {
+    name: 'Preact',
+    role: 'Islas interactivas ligeras para exploradores, mapas y filtros.',
+    license: 'MIT',
+    url: 'https://preactjs.com/',
+  },
+  {
+    name: 'Apache ECharts',
+    role: 'Gráficos estadísticos interactivos (barras, líneas escalonadas y dispersión).',
+    license: 'Apache-2.0',
+    url: 'https://echarts.apache.org/',
+  },
+  {
+    name: 'Lucide (lucide-preact)',
+    role: 'Iconografía vectorial base de interfaz.',
+    license: 'ISC',
+    url: 'https://lucide.dev/',
+  },
+  {
+    name: 'KaTeX (remark-math / rehype-katex)',
+    role: 'Tipografía matemática en línea y en bloque para fórmulas tácticas.',
+    license: 'MIT',
+    url: 'https://katex.org/',
+  },
+  {
+    name: 'statsbombpy · SciPy · Pillow (pipeline offline)',
+    role: 'Extracción offline de eventos, suavizado KDE y miniaturas WebP Lanczos.',
+    license: 'Apache-2.0 / BSD-3 / HPND',
+    url: 'https://github.com/statsbomb/statsbombpy',
+  },
+  {
+    name: 'Anybody y Golos Text',
+    role: 'Tipografía de titulares (Anybody) y cuerpo tabular (Golos Text).',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://fonts.google.com/',
+  },
+];
+---
+
+<BaseLayout
+  title="Atribuciones y licencias"
+  description="Créditos y licencias de proveedores de datos abiertos, retratos de jugadores, banderas y escudos locales, y software libre utilizado en xTactica."
+>
+  <div class="ref-page">
+    <header class="ref-header">
+      <h1>Atribuciones y licencias</h1>
+      <p class="text-muted ref-lead">
+        Créditos completos de los datos abiertos, fotografías de futbolistas, banderas, escudos,
+        bibliotecas de código abierto y tipografías utilizados en xTactica. Todos los activos
+        gráficos y JSON se sirven localmente sin hotlinking externo.
+      </p>
+      <nav class="ref-jump-links" aria-label="Secciones de atribuciones">
+        <a href="#datos" class="source-link tabular">Datos abiertos ({dataProviders.length})</a>
+        <span class="text-subtle" aria-hidden="true">·</span>
+        <a href="#retratos" class="source-link tabular">Retratos ({playerAssets.length})</a>
+        <span class="text-subtle" aria-hidden="true">·</span>
+        <a href="#insignias" class="source-link tabular">Banderas y escudos ({wikimediaAssets.length})</a>
+        <span class="text-subtle" aria-hidden="true">·</span>
+        <a href="#software" class="source-link">Software y tipografía</a>
+      </nav>
+    </header>
+
+    <section class="ref-section" id="datos" aria-labelledby="datos-heading">
+      <div class="ref-section__head">
+        <h2 id="datos-heading">Datos abiertos y normativa</h2>
+        <span class="xt-toolbar__meta tabular">{dataProviders.length} proveedores</span>
+      </div>
+      <div class="xt-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Proveedor / especificación</th>
+              <th>Uso en el cuaderno</th>
+              <th>Licencia y atribución</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dataProviders.map((item) => (
+              <tr>
+                <td>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" class="source-link">
+                    {item.name}
+                  </a>
+                </td>
+                <td>{item.usage}</td>
+                <td>{item.license}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section" id="retratos" aria-labelledby="retratos-heading">
+      <div class="ref-section__head">
+        <h2 id="retratos-heading">Retratos de futbolistas (Capítulo 03)</h2>
+        <span class="xt-toolbar__meta tabular">{playerAssets.length} retratos locales</span>
+      </div>
+      <p class="prose text-sm text-muted">
+        Retratos descargados localmente y reescalados en miniaturas WebP sin hotlinking externo.
+        Manifiesto completo:{' '}
+        <a
+          href="/assets/players-manifest.json"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="source-link"
+        >
+          /assets/players-manifest.json
+        </a>.
+      </p>
+
+      <div class="xt-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Futbolista</th>
+              <th>Autoría</th>
+              <th>Archivo fuente</th>
+              <th>Licencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            {playerAssets.map((player) => (
+              <tr>
+                <td>
+                  <div class="attr-player-cell">
+                    <span class="attr-thumb">
+                      <picture>
+                        <source
+                          srcset={`/assets/players/thumb-xs/${player.role_id}.webp`}
+                          type="image/webp"
+                        />
+                        <img
+                          src={player.localPath}
+                          alt={`Retrato de ${player.name}`}
+                          width="30"
+                          height="30"
+                          loading="lazy"
+                          decoding="async"
+                          class="attr-thumb__img"
+                        />
+                      </picture>
+                    </span>
+                    <div class="attr-player-meta">
+                      <strong>{player.name}</strong>
+                      <code class="text-sm text-muted">{player.role_id}</code>
+                    </div>
+                  </div>
+                </td>
+                <td>{player.artist ?? 'Referencia editorial'}</td>
+                <td>
+                  <a
+                    href={player.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="source-link"
+                  >
+                    {player.fileTitle ?? 'Imagen de referencia (arunfoot.com)'}
+                  </a>
+                </td>
+                <td style="white-space: nowrap;">{player.license}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section" id="insignias" aria-labelledby="insignias-heading">
+      <div class="ref-section__head">
+        <h2 id="insignias-heading">Banderas y escudos locales</h2>
+        <span class="xt-toolbar__meta tabular">{wikimediaAssets.length} archivos SVG</span>
+      </div>
+      <p class="prose text-sm text-muted">
+        Las banderas nacionales y escudos de clubes se descargan localmente mediante la API de
+        Wikimedia (<code>scripts/fetch-wikimedia-assets.mjs</code>) y se sirven desde{' '}
+        <code>public/assets/</code> sin hotlinking externo. Manifiesto público:{' '}
+        <a
+          href="/assets/wikimedia-manifest.json"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="source-link"
+        >
+          /assets/wikimedia-manifest.json
+        </a>.
+      </p>
+
+      <div class="xt-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Entidad</th>
+              <th>Tipo</th>
+              <th>Archivo fuente (Wikimedia)</th>
+              <th>Origen</th>
+              <th>Licencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            {wikimediaAssets.map((asset) => (
+              <tr>
+                <td>
+                  <EntityMark id={asset.id} label={asset.name} strong />
+                </td>
+                <td>{asset.kind === 'flag' ? 'Bandera' : 'Escudo'}</td>
+                <td>
+                  <a
+                    href={asset.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="source-link"
+                  >
+                    {asset.fileTitle}
+                  </a>
+                </td>
+                <td>{asset.wikiSource}</td>
+                <td style="white-space: nowrap;">{asset.license}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section" id="software" aria-labelledby="software-heading">
+      <div class="ref-section__head">
+        <h2 id="software-heading">Software libre y tipografía</h2>
+        <span class="xt-toolbar__meta tabular">{softwareAndFonts.length} paquetes</span>
+      </div>
+      <div class="xt-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Proyecto</th>
+              <th>Función en xTactica</th>
+              <th>Licencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            {softwareAndFonts.map((pkg) => (
+              <tr>
+                <td>
+                  <a href={pkg.url} target="_blank" rel="noopener noreferrer" class="source-link">
+                    {pkg.name}
+                  </a>
+                </td>
+                <td>{pkg.role}</td>
+                <td style="white-space: nowrap;">{pkg.license}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
