@@ -1,0 +1,19 @@
+---
+interface Props {
+  term: string;
+  badge?: string;
+  tone?: 'neutral' | 'green' | 'red';
+}
+
+const { term, badge, tone = 'neutral' } = Astro.props;
+---
+
+<div class:list={['nb-ledger__row', tone !== 'neutral' && `nb-ledger__row--${tone}`]}>
+  <div class="nb-ledger__term">
+    <span class="nb-ledger__label">{term}</span>
+    {badge && <span class="nb-ledger__badge tabular">{badge}</span>}
+  </div>
+  <div class="nb-ledger__body">
+    <slot />
+  </div>
+</div>

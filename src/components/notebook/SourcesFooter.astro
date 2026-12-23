@@ -1,0 +1,56 @@
+---
+export interface SourceReference {
+  type: 'data' | 'theory';
+  label: string;
+  detail: string;
+  url?: string;
+}
+
+interface Props {
+  sources: SourceReference[];
+}
+
+const { sources } = Astro.props;
+const dataSources = sources.filter((s) => s.type === 'data');
+const theorySources = sources.filter((s) => s.type === 'theory');
+---
+
+<footer class="nb-sources">
+  <h2 class="nb-sources__heading">Fuentes y referencias</h2>
+
+  <div class="nb-sources__grid">
+    <div class="nb-sources__col">
+      <h3>Datos del caso real</h3>
+      <ul class="nb-sources__list">
+        {dataSources.map((src) => (
+          <li>
+            <strong>{src.label}:</strong> {src.detail}
+            {src.url && (
+              <>
+                {' '}
+                (<a href={src.url} target="_blank" rel="noopener noreferrer">fuente</a>)
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="nb-sources__col">
+      <h3>Bibliografía y marco teórico</h3>
+      <ul class="nb-sources__list">
+        {theorySources.map((src) => (
+          <li>
+            <strong>{src.label}:</strong> {src.detail}
+            {src.url && (
+              <>
+                {' '}
+                (<a href={src.url} target="_blank" rel="noopener noreferrer">referencia</a>)
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>

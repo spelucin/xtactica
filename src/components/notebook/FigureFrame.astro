@@ -1,0 +1,20 @@
+---
+interface Props {
+  figureNumber: string;
+  caption: string;
+  source?: string;
+}
+
+const { figureNumber, caption, source } = Astro.props;
+---
+
+<figure class="nb-figure">
+  <div class="nb-figure__content">
+    <slot />
+  </div>
+  <figcaption class="nb-figure__caption text-sm">
+    <span class="nb-figure__num tabular">{figureNumber}</span>
+    <span class="nb-figure__text">{caption}</span>
+    {source && <span class="nb-figure__source text-muted tabular">{source}</span>}
+  </figcaption>
+</figure>

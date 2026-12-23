@@ -1,0 +1,102 @@
+---
+import Logo from './Logo.astro';
+
+interface Props {
+  currentPath?: string;
+  hasSidebar?: boolean;
+  showBrandOnDesktop?: boolean;
+  contextLabel?: string;
+}
+
+const {
+  currentPath = Astro.url.pathname,
+  hasSidebar = true,
+  showBrandOnDesktop = false,
+  contextLabel = '',
+} = Astro.props;
+
+const navItems = [
+  {
+    label: 'Capítulos',
+    href: '/chapters',
+    active: currentPath.startsWith('/chapters') || currentPath.startsWith('/cuaderno'),
+  },
+  {
+    label: 'Glosario',
+    href: '/glosario',
+    active: currentPath.startsWith('/glosario'),
+  },
+  {
+    label: 'Videoteca',
+    href: '/videoteca',
+    active: currentPath.startsWith('/videoteca'),
+  },
+  {
+    label: 'Fuentes',
+    href: '/fuentes',
+    active: currentPath.startsWith('/fuentes'),
+  },
+];
+---
+
+<header class:list={['site-header', { 'site-header--standalone': !hasSidebar }]}>
+  <div class="site-header__inner">
+    <a
+      href="/"
+      rel="home"
+      class:list={['site-header__brand', { 'site-header__brand--always': showBrandOnDesktop }]}
+      aria-label="xTactica — Portada del cuaderno"
+    >
+      <Logo variant="default" size={20} />
+    </a>
+
+    <nav class="site-header__nav" aria-label="Navegación principal">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={['site-header__link', { 'is-active': item.active }]}
+          aria-current={item.active ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="site-header__actions">
+      {contextLabel && (
+        <span class="site-header__context tabular">{contextLabel}</span>
+      )}
+
+      <button
+        type="button"
+        class="site-header__search-btn"
+        data-spotlight-open
+        aria-label="Buscar en todo xTactica (⌘K)"
+        aria-keyshortcuts="Meta+K Control+K /"
+      >
+        <svg class="site-header__search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5" />
+          <path d="M10.75 10.75L14 14" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <span class="site-header__search-label">Buscar…</span>
+        <kbd class="site-header__kbd tabular" data-spotlight-kbd>⌘K</kbd>
+      </button>
+
+      {hasSidebar && (
+        <button
+          type="button"
+          class="site-header__menu-btn"
+          data-sidebar-open
+          aria-controls="notebook-sidebar"
+          aria-expanded="false"
+          aria-label="Abrir menú y capítulos"
+        >
+          <span class="site-header__menu-label">Menú</span>
+          <svg class="site-header__menu-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 5H14M2 11H14" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      )}
+    </div>
+  </div>
+</header>

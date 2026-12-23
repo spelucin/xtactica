@@ -1,0 +1,17 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Lectura de vestuario' } = Astro.props;
+---
+
+<section class="nb-block nb-takeaway">
+  <div class="nb-takeaway__head">
+    <span class="nb-takeaway__marker" aria-hidden="true"></span>
+    <span class="nb-takeaway__title">{title}</span>
+  </div>
+  <div class="nb-takeaway__body">
+    <slot />
+  </div>
+</section>

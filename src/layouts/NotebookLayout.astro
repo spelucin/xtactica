@@ -1,0 +1,67 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { getAdjacentSheets, getChapterByCode, getChapterHref } from '../data/curriculum';
+
+interface Props {
+  title: string;
+  description?: string;
+  chapterCode: string;
+  chapterTitle: string;
+  sheetOrder: string;
+  currentSlug: string;
+}
+
+const { title, description, chapterCode, chapterTitle, sheetOrder, currentSlug } = Astro.props;
+const { prev, next } = getAdjacentSheets(currentSlug);
+const chapter = getChapterByCode(chapterCode);
+const chapterHref = chapter ? getChapterHref(chapter.slug) : '/chapters';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  currentSlug={currentSlug}
+  contextLabel={`Capítulo ${chapterCode} · Ficha ${sheetOrder}`}
+>
+  <article class="notebook-article">
+    <header class="notebook-header">
+      <div class="notebook-meta text-sm text-muted tabular">
+        <nav class="notebook-crumbs" aria-label="Ruta del cuaderno">
+          <a href="/chapters" class="notebook-crumb">Capítulos</a>
+          <span aria-hidden="true">/</span>
+          <a href={chapterHref} class="notebook-crumb">
+            Capítulo {chapterCode} · {chapterTitle}
+          </a>
+        </nav>
+        <span>Ficha {sheetOrder}</span>
+      </div>
+      <h1>{title}</h1>
+      {description && <p class="notebook-lead text-muted">{description}</p>}
+    </header>
+
+    <div class="notebook-body">
+      <slot />
+    </div>
+
+    {(prev || next) && (
+      <nav class="notebook-pager" aria-label="Navegación entre fichas">
+        <div class="notebook-pager__cell">
+          {prev && (
+            <a href={`/cuaderno/${prev.slug}`} class="notebook-pager__link">
+              <span class="text-sm text-muted tabular">Anterior · {prev.order}</span>
+              <span class="notebook-pager__title">{prev.shortTitle}</span>
+            </a>
+          )}
+        </div>
+        <div class="notebook-pager__cell notebook-pager__cell--next">
+          {next && (
+            <a href={`/cuaderno/${next.slug}`} class="notebook-pager__link">
+              <span class="text-sm text-muted tabular">Siguiente · {next.order}</span>
+              <span class="notebook-pager__title">{next.shortTitle}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    )}
+  </article>
+</BaseLayout>

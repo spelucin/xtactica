@@ -1,0 +1,427 @@
+---
+import Logo from './Logo.astro';
+import {
+  CURRICULUM,
+  getChapterCounts,
+  getChapterHref,
+  getTotalSheetCounts,
+} from '../data/curriculum';
+import { normalizeSearchText } from '../lib/search';
+
+interface Props {
+  currentSlug?: string;
+  currentChapterSlug?: string;
+  currentPath?: string;
+}
+
+const { currentSlug = '', currentChapterSlug = '', currentPath = Astro.url.pathname } = Astro.props;
+const totals = getTotalSheetCounts();
+const isChapters = currentPath.startsWith('/chapters') || currentPath.startsWith('/cuaderno');
+const isGlosario = currentPath.startsWith('/glosario');
+const isVideoteca = currentPath.startsWith('/videoteca');
+const isFuentes = currentPath.startsWith('/fuentes');
+
+const mobilePrimaryRoutes = [
+  { label: 'Capítulos', href: '/chapters', active: isChapters },
+  { label: 'Glosario', href: '/glosario', active: isGlosario },
+  { label: 'Videoteca', href: '/videoteca', active: isVideoteca },
+  { label: 'Fuentes', href: '/fuentes', active: isFuentes },
+];
+
+const chapterItems = CURRICULUM.map((chapter) => {
+  const counts = getChapterCounts(chapter);
+  const isChapterPage = currentChapterSlug === chapter.slug;
+  const containsActive = isChapterPage || chapter.sheets.some((s) => s.slug === currentSlug);
+  const defaultOpen = containsActive || counts.published > 0;
+  return { chapter, counts, isChapterPage, containsActive, defaultOpen };
+});
+
+const defaultStatusText =
+  totals.published === totals.total
+    ? `${totals.published} ${totals.published === 1 ? 'ficha disponible' : 'fichas disponibles'}`
+    : `${totals.published} de ${totals.total} fichas disponibles`;
+---
+
+<div class="sidebar-backdrop" data-sidebar-backdrop hidden></div>
+
+<aside id="notebook-sidebar" class="sidebar" aria-label="Navegación del cuaderno">
+  <div class="sidebar__panel">
+    <!-- Brand masthead (persistent on desktop, drawer header on mobile) -->
+    <div class="sidebar__brand-bar">
+      <a
+        href="/"
+        rel="home"
+        class="sidebar__brand"
+        aria-label="xTactica — Portada del cuaderno"
+        data-sidebar-link
+      >
+        <Logo variant="default" size={20} />
+      </a>
+
+      <button
+        type="button"
+        class="sidebar__close"
+        data-sidebar-close
+        aria-label="Cerrar menú"
+      >
+        <span>Cerrar</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Primary routes inside mobile drawer (visible <= 1024px) -->
+    <nav class="sidebar__mobile-routes" aria-label="Secciones principales">
+      {mobilePrimaryRoutes.map((route) => (
+        <a
+          href={route.href}
+          class:list={['sidebar__route-link', { 'is-active': route.active }]}
+          aria-current={route.active ? 'page' : undefined}
+          data-sidebar-link
+        >
+          {route.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Index filter + live availability count -->
+    <div class="sidebar__controls">
+      <div class="sidebar__search-wrap">
+        <label for="sidebar-filter" class="sr-only">Filtrar fichas o métricas</label>
+        <svg class="sidebar__search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.4" />
+          <path d="M10.75 10.75L14 14" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+        <input
+          id="sidebar-filter"
+          type="search"
+          class="sidebar__search"
+          placeholder="Filtrar índice de fichas…"
+          autocomplete="off"
+          spellcheck="false"
+          data-sidebar-filter
+        />
+        <button
+          type="button"
+          class="sidebar__clear-icon"
+          data-sidebar-clear
+          aria-label="Limpiar filtro"
+          hidden
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+
+      <p
+        class="sidebar__status tabular"
+        data-sidebar-status
+        data-default-status={defaultStatusText}
+        aria-live="polite"
+      >
+        {defaultStatusText}
+      </p>
+    </div>
+
+    <!-- Chapter & sheet index -->
+    <nav class="sidebar__nav" data-sidebar-nav aria-label="Índice de capítulos">
+      {chapterItems.map(({ chapter, counts, isChapterPage, containsActive, defaultOpen }) => {
+        const listId = `sidebar-ch-${chapter.code}`;
+        return (
+          <div
+            class:list={[
+              'sidebar__chapter',
+              {
+                'is-current': containsActive,
+                'is-planned': counts.published === 0,
+              },
+            ]}
+            data-chapter
+            data-open={defaultOpen ? 'true' : 'false'}
+            data-default-open={defaultOpen ? 'true' : 'false'}
+          >
+            <div class="sidebar__chapter-head">
+              <a
+                href={getChapterHref(chapter.slug)}
+                class:list={['sidebar__chapter-link', { 'is-active': isChapterPage }]}
+                aria-current={isChapterPage ? 'page' : undefined}
+                data-sidebar-link
+              >
+                <span class="sidebar__chapter-num tabular">{chapter.code}</span>
+                <span class="sidebar__chapter-title">{chapter.title}</span>
+              </a>
+
+              <button
+                type="button"
+                class="sidebar__toggle-btn"
+                data-chapter-toggle
+                aria-expanded={defaultOpen ? 'true' : 'false'}
+                aria-controls={listId}
+                aria-label={`${defaultOpen ? 'Plegar' : 'Desplegar'} fichas del capítulo ${chapter.code}`}
+              >
+                <span class="sidebar__toggle" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <ul id={listId} class="sidebar__list" data-chapter-list hidden={!defaultOpen}>
+              {chapter.sheets.map((sheet) => {
+                const isActive = currentSlug === sheet.slug;
+                const isPublished = sheet.status === 'published';
+                const searchBlob = normalizeSearchText(
+                  [
+                    chapter.code,
+                    chapter.title,
+                    sheet.order,
+                    sheet.title,
+                    sheet.shortTitle,
+                    sheet.summary,
+                    ...(sheet.metrics ?? []),
+                    ...(sheet.keywords ?? []),
+                  ].join(' ')
+                );
+
+                return (
+                  <li class="sidebar__item" data-sheet data-search={searchBlob}>
+                    {isPublished ? (
+                      <a
+                        href={`/cuaderno/${sheet.slug}`}
+                        class:list={['sidebar__link', { 'is-active': isActive }]}
+                        aria-current={isActive ? 'page' : undefined}
+                        data-sidebar-link
+                      >
+                        <span class="sidebar__order tabular">{sheet.order}</span>
+                        <span class="sidebar__text">{sheet.shortTitle}</span>
+                      </a>
+                    ) : (
+                      <span
+                        class="sidebar__upcoming"
+                        aria-disabled="true"
+                        title="Ficha en preparación"
+                      >
+                        <span class="sidebar__order tabular">{sheet.order}</span>
+                        <span class="sidebar__text">{sheet.shortTitle}</span>
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
+
+      <div class="sidebar__empty" data-sidebar-empty hidden>
+        <p class="sidebar__empty-text">
+          No hay fichas para «<span data-sidebar-query></span>».
+        </p>
+        <div class="sidebar__empty-actions">
+          <button type="button" class="sidebar__reset-btn sidebar__reset-btn--primary" data-sidebar-spotlight>
+            Buscar en todo xTactica (⌘K)
+          </button>
+          <button type="button" class="sidebar__reset-btn" data-sidebar-clear>
+            Limpiar filtro
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    if (window.__xtSidebarNavBound) return;
+    window.__xtSidebarNavBound = true;
+
+    const getEls = () => ({
+      sidebar: document.getElementById('notebook-sidebar'),
+      backdrop: document.querySelector('[data-sidebar-backdrop]'),
+      stage: document.querySelector('.app-stage'),
+      openBtn: document.querySelector('[data-sidebar-open]'),
+      closeBtn: document.querySelector('[data-sidebar-close]'),
+      filterInput: document.querySelector('[data-sidebar-filter]'),
+      clearIconBtn: document.querySelector('.sidebar__clear-icon'),
+      statusEl: document.querySelector('[data-sidebar-status]'),
+      emptyState: document.querySelector('[data-sidebar-empty]'),
+      queryEl: document.querySelector('[data-sidebar-query]'),
+    });
+
+    const setChapterOpen = (chapterEl, open) => {
+      chapterEl.setAttribute('data-open', open ? 'true' : 'false');
+      const btn = chapterEl.querySelector('[data-chapter-toggle]');
+      const list = chapterEl.querySelector('[data-chapter-list]');
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+      if (list instanceof HTMLElement) list.hidden = !open;
+    };
+
+    const setDrawerOpen = (open, restoreFocus = false) => {
+      const { sidebar, backdrop, stage, openBtn, closeBtn } = getEls();
+      if (!sidebar || !backdrop || !openBtn) return;
+      sidebar.classList.toggle('is-open', open);
+      backdrop.hidden = !open;
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (stage instanceof HTMLElement) {
+        stage.inert = open;
+      }
+
+      if (open) {
+        closeBtn?.focus({ preventScroll: true });
+      } else if (restoreFocus) {
+        openBtn.focus({ preventScroll: true });
+      }
+    };
+
+    const normalizeText = (s) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const applyFilter = (rawValue) => {
+      const { clearIconBtn, statusEl, emptyState, queryEl } = getEls();
+      const trimmed = rawValue.trim();
+      const normalized = normalizeText(trimmed);
+      const tokens = normalized ? normalized.split(' ').filter(Boolean) : [];
+      const chapters = document.querySelectorAll('[data-chapter]');
+      let visibleSheets = 0;
+
+      chapters.forEach((chapterEl) => {
+        const items = chapterEl.querySelectorAll('[data-sheet]');
+        let chapterMatches = 0;
+
+        items.forEach((item) => {
+          const haystack = item.getAttribute('data-search') ?? '';
+          const matches = tokens.length === 0 || tokens.every((tok) => haystack.includes(tok));
+          item.hidden = !matches;
+          if (matches) {
+            chapterMatches += 1;
+            visibleSheets += 1;
+          }
+        });
+
+        chapterEl.hidden = tokens.length > 0 && chapterMatches === 0;
+        if (tokens.length > 0) {
+          setChapterOpen(chapterEl, chapterMatches > 0);
+        } else {
+          setChapterOpen(chapterEl, chapterEl.getAttribute('data-default-open') === 'true');
+        }
+      });
+
+      if (clearIconBtn) {
+        clearIconBtn.hidden = trimmed === '';
+      }
+
+      if (statusEl) {
+        if (tokens.length === 0) {
+          statusEl.textContent = statusEl.getAttribute('data-default-status') ?? '';
+        } else if (visibleSheets === 0) {
+          statusEl.textContent = 'Sin coincidencias';
+        } else if (visibleSheets === 1) {
+          statusEl.textContent = '1 coincidencia';
+        } else {
+          statusEl.textContent = `${visibleSheets} coincidencias`;
+        }
+      }
+
+      if (queryEl) {
+        queryEl.textContent = trimmed;
+      }
+
+      if (emptyState) {
+        emptyState.hidden = tokens.length === 0 || visibleSheets > 0;
+      }
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+
+      const toggleBtn = target.closest('[data-chapter-toggle]');
+      if (toggleBtn) {
+        const chapterEl = toggleBtn.closest('[data-chapter]');
+        if (chapterEl) {
+          const currentlyOpen = chapterEl.getAttribute('data-open') === 'true';
+          setChapterOpen(chapterEl, !currentlyOpen);
+        }
+        return;
+      }
+
+      if (target.closest('[data-sidebar-open]')) {
+        const { sidebar } = getEls();
+        const isOpen = sidebar?.classList.contains('is-open') ?? false;
+        setDrawerOpen(!isOpen, isOpen);
+        return;
+      }
+
+      if (target.closest('[data-sidebar-close]') || target.closest('[data-sidebar-backdrop]')) {
+        setDrawerOpen(false, true);
+        return;
+      }
+
+      if (target.closest('[data-sidebar-spotlight]')) {
+        const { sidebar, filterInput } = getEls();
+        const q = filterInput instanceof HTMLInputElement ? filterInput.value.trim() : '';
+        if (sidebar?.classList.contains('is-open')) {
+          setDrawerOpen(false, false);
+        }
+        window.dispatchEvent(new CustomEvent('xt:open-spotlight', { detail: { query: q } }));
+        return;
+      }
+
+      if (target.closest('[data-sidebar-clear]')) {
+        const { filterInput } = getEls();
+        if (filterInput instanceof HTMLInputElement) {
+          filterInput.value = '';
+          applyFilter('');
+          filterInput.focus({ preventScroll: true });
+        }
+        return;
+      }
+
+      if (target.closest('[data-sidebar-link]')) {
+        const { sidebar } = getEls();
+        if (sidebar?.classList.contains('is-open')) {
+          setDrawerOpen(false, false);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const { sidebar, filterInput } = getEls();
+      if (
+        document.activeElement === filterInput &&
+        filterInput instanceof HTMLInputElement &&
+        filterInput.value !== ''
+      ) {
+        event.preventDefault();
+        filterInput.value = '';
+        applyFilter('');
+        return;
+      }
+      if (sidebar?.classList.contains('is-open')) {
+        setDrawerOpen(false, true);
+      }
+    });
+
+    document.addEventListener('input', (event) => {
+      const input = event.target instanceof HTMLInputElement ? event.target : null;
+      if (!input || !input.matches('[data-sidebar-filter]')) return;
+      applyFilter(input.value);
+    });
+
+    const desktopMq = window.matchMedia('(min-width: 1025px)');
+    desktopMq.addEventListener('change', (e) => {
+      if (e.matches) {
+        const { sidebar } = getEls();
+        if (sidebar?.classList.contains('is-open')) {
+          setDrawerOpen(false, false);
+        }
+      }
+    });
+  })();
+</script>

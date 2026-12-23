@@ -1,0 +1,127 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/primitives.css';
+import '../styles/math.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import '../styles/notebook.css';
+import '../styles/pages.css';
+import '../styles/home.css';
+import Header from '../components/Header.astro';
+import SidebarNav from '../components/SidebarNav.astro';
+import Logo from '../components/Logo.astro';
+import { GlobalSearch } from '../components/interactive/GlobalSearch';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentSlug?: string;
+  currentChapterSlug?: string;
+  showSidebar?: boolean;
+  contextLabel?: string;
+}
+
+const {
+  title,
+  description = 'Expected Tactics: cuaderno táctico de datos de fútbol.',
+  currentSlug = '',
+  currentChapterSlug = '',
+  showSidebar = true,
+  contextLabel = '',
+} = Astro.props;
+
+const fullTitle = title === 'xTactica' ? 'xTactica — Expected Tactics' : `${title} · xTactica`;
+const currentPath = Astro.url.pathname;
+const footerLinks = [
+  {
+    label: 'Atribuciones y licencias',
+    href: '/atribuciones',
+    active: currentPath.startsWith('/atribuciones'),
+  },
+  {
+    label: 'Privacidad',
+    href: '/privacidad',
+    active: currentPath.startsWith('/privacidad'),
+  },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anybody:wght@600;700;800&family=Golos+Text:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Saltar al contenido</a>
+
+    <div class:list={['app-shell', { 'app-shell--with-sidebar': showSidebar }]}>
+      {showSidebar && <SidebarNav currentSlug={currentSlug} currentChapterSlug={currentChapterSlug} />}
+
+      <div class="app-stage">
+        <Header
+          hasSidebar={showSidebar}
+          showBrandOnDesktop={!showSidebar}
+          contextLabel={contextLabel}
+        />
+
+        <main id="main-content" class="app-main" tabindex="-1">
+          <slot />
+        </main>
+
+        <footer class="site-footer">
+          <div class="site-footer__inner">
+            <div class="site-footer__brand">
+              <Logo variant="steel" size={16} />
+              <span class="text-sm text-muted">Expected Tactics: cuaderno táctico de datos de fútbol.</span>
+            </div>
+
+            <nav class="site-footer__links" aria-label="Información legal y créditos">
+              {footerLinks.map((item) => (
+                <a
+                  href={item.href}
+                  class:list={['site-footer__link', { 'is-active': item.active }]}
+                  aria-current={item.active ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script is:inline>
+      (() => {
+        if (window.__xtSpotEarlyBound) return;
+        window.__xtSpotEarlyBound = true;
+        document.addEventListener('click', (e) => {
+          const el = e.target instanceof Element ? e.target.closest('[data-spotlight-open]') : null;
+          if (!el || window.__xtSpotReady) return;
+          e.preventDefault();
+          window.__xtPendingSpotlight = { query: '' };
+        });
+        document.addEventListener('keydown', (e) => {
+          if (window.__xtSpotReady) return;
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            window.__xtPendingSpotlight = { query: '' };
+          }
+        });
+      })();
+    </script>
+    <GlobalSearch client:load />
+  </body>
+</html>

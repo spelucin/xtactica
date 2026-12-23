@@ -1,0 +1,14 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = 'La pregunta del analista' } = Astro.props;
+---
+
+<section class="nb-block nb-question">
+  <div class="nb-block__label">{label}</div>
+  <div class="nb-question__body">
+    <slot />
+  </div>
+</section>

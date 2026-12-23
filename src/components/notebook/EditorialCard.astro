@@ -1,0 +1,26 @@
+---
+interface Props {
+  kicker?: string;
+  title: string;
+  meta?: string;
+  tone?: 'neutral' | 'green' | 'red';
+}
+
+const { kicker, title, meta, tone = 'neutral' } = Astro.props;
+---
+
+<article class:list={['nb-card', tone !== 'neutral' && `nb-card--${tone}`]}>
+  {(kicker || meta) && (
+    <div class="nb-card__head tabular">
+      {kicker && <span class="nb-card__kicker">{kicker}</span>}
+      {meta && <span class="nb-card__meta">{meta}</span>}
+    </div>
+  )}
+  <div class="nb-card__title">
+    <slot name="mark" />
+    <span>{title}</span>
+  </div>
+  <div class="nb-card__body">
+    <slot />
+  </div>
+</article>

@@ -1,0 +1,51 @@
+---
+import { ENTITIES, type EntityId } from '../../data/entities';
+
+interface Props {
+  id: EntityId;
+  label?: string;
+  size?: 'sm' | 'md';
+  showLabel?: boolean;
+  strong?: boolean;
+}
+
+const { id, label, size = 'sm', showLabel = true, strong = false } = Astro.props;
+const meta = ENTITIES[id];
+const isFlag = meta.kind === 'flag';
+const text = label ?? meta.name;
+---
+
+{showLabel ? (
+  <span class="xt-entity">
+    <img
+      src={meta.src}
+      alt=""
+      aria-hidden="true"
+      width={meta.width}
+      height={meta.height}
+      loading="lazy"
+      decoding="async"
+      class:list={[
+        'xt-entity__img',
+        isFlag ? 'xt-entity__flag' : 'xt-entity__crest',
+        { 'xt-entity__img--md': size === 'md' },
+      ]}
+    />
+    {strong ? <strong>{text}</strong> : <span>{text}</span>}
+  </span>
+) : (
+  <img
+    src={meta.src}
+    alt=""
+    aria-hidden="true"
+    width={meta.width}
+    height={meta.height}
+    loading="lazy"
+    decoding="async"
+    class:list={[
+      'xt-entity__img',
+      isFlag ? 'xt-entity__flag' : 'xt-entity__crest',
+      { 'xt-entity__img--md': size === 'md' },
+    ]}
+  />
+)}
