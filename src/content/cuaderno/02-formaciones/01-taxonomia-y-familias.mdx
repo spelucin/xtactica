@@ -1,0 +1,220 @@
+---
+chapterNumber: 2
+chapterCode: "02"
+chapterTitle: "Formaciones y estructura colectiva"
+sheetOrder: "2.1"
+title: "Modelo de juego, sistema y taxonomía de formaciones"
+summary: "Por qué agrupar partidos por el código Starting XI distorsiona el análisis y cómo ordenar los más de 20 sistemas en familias estructurales comparables sobre StatsBomb 120×80."
+metrics:
+  - "Starting XI"
+  - "Modelo de juego"
+  - "Back 4 / Back 3-5"
+  - "Formas 3-2-5"
+  - "Fragmentación muestral"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Serie A 2015/16 (380 partidos)"
+    detail: "Distribución completa de 760 alineaciones titulares (13 códigos únicos) y contraste en juego abierto bajo etiqueta 4-3-3: Napoli 2-1 Torino (2016-01-06, match_id 3879669) vs. Sampdoria 2-0 Frosinone (2016-02-28, match_id 3879763)."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "data"
+    label: "StatsBomb Open Data Specification (v4.0)"
+    detail: "Definición del evento Starting XI (tactics.formation), coordenadas nativas 120×80 y filtrado de pases en juego abierto."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Jonathan Wilson — Inverting the Pyramid"
+    detail: "Evolución histórica de los sistemas tácticos: Pirámide (2-3-5), WM (3-2-2-3), 4-2-4, sistemas con líbero y su resurgimiento moderno."
+  - type: "theory"
+    label: "Michael Cox — Zonal Marking"
+    detail: "Análisis comparado de sistemas contemporáneos, transición europea hacia la línea de cuatro y asimetrías posicionales."
+  - type: "theory"
+    label: "The Coaches' Voice · Ericsports Methodological Guide · Academia Toca y Vete"
+    detail: "Distinción operativa entre modelo de juego, formación inicial y plan de partido en cuerpos técnicos."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { FormationFamilyExplorer } from '../../../components/interactive/FormationFamilyExplorer';
+
+<AnalystQuestion>
+  Cuando descargas una temporada completa de eventos de fútbol, el registro inicial de cada partido
+  (<code>Starting XI</code>) trae un entero limpio en la columna <code>tactics.formation</code>:{' '}
+  <code>433</code>, <code>4231</code>, <code>352</code> o <code>442</code>. El reflejo inmediato al
+  trabajar con SQL o Python es ejecutar un <code>GROUP BY formation</code> para medir qué sistema
+  genera más xG o concede menos tiros. ¿Por qué esa agrupación suele arrojar conclusiones engañosas,
+  y cómo se ordenan realmente los más de 20 códigos de formación en familias tácticas comparables?
+</AnalystQuestion>
+
+## Tres capas que no significan lo mismo
+
+Antes de tocar una sola tabla, conviene separar tres conceptos que suelen confundirse bajo la
+palabra «sistema»:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Capa 01 · Identidad" title="Modelo de juego (Game Model)" tone="green">
+    Los principios estables que un entrenador sostiene toda la temporada: altura habitual del
+    bloque, forma de progresar, carriles prioritarios y comportamiento tras pérdida.
+  </EditorialCard>
+  <EditorialCard kicker="Capa 02 · Foto inicial" title="Formación o sistema">
+    La distribución geométrica inicial de los 10 jugadores de campo en líneas horizontales. En
+    vestuario es «el número de teléfono»: solo existe con exactitud en el saque inicial y ciertos
+    reinicios.
+  </EditorialCard>
+  <EditorialCard kicker="Capa 03 · 90 minutos" title="Estrategia o plan de partido">
+    Ajustes específicos para neutralizar o explotar a un rival concreto (por ejemplo, fijar al
+    lateral rival con un extremo abierto para liberar el pasillo interior a un volante).
+  </EditorialCard>
+</EditorialDeck>
+
+Dos equipos pueden entregar exactamente la misma planilla `4-3-3` o `4-4-2` y practicar deportes
+opuestos: uno defendiendo en bloque bajo exterior y saliendo en transiciones directas, y el otro
+presionando alto en campo rival con máxima circulación interior.
+
+## Linaje histórico como plano del fútbol moderno
+
+Las formaciones no aparecieron por moda, sino como respuestas sucesivas a cambios reglamentarios y a
+la búsqueda de equilibrio entre protección central y amplitud ofensiva *(Jonathan Wilson, Inverting
+the Pyramid)*:
+
+<SpecLedger>
+  <SpecRow term="La Pirámide (2-3-5)" badge="Inicios del s. XX">
+    Dominante antes de la reforma del fuera de juego en 1925; cinco atacantes ocupaban todo el ancho
+    del frente ofensivo.
+  </SpecRow>
+  <SpecRow term="La WM (3-2-2-3)" badge="1925 · Herbert Chapman">
+    Creada en el Arsenal al reducirse de tres a dos los defensores que habilitan a un atacante;
+    retrasó al mediocentro como tercer central y formó un cuadrado interior en mediocampo.
+  </SpecRow>
+  <SpecRow term="El 4-2-4 y la línea de cuatro" badge="Década de 1950">
+    Consolidado por Hungría y el Brasil campeón de 1958; introdujo la pareja moderna de centrales y
+    abrió paso al <code>4-3-3</code> y al <code>4-4-2</code>.
+  </SpecRow>
+  <SpecRow term="Sistemas con líbero" badge="1960–1980 · 1-3-3-3 / 1-4-3-2">
+    Estructurados alrededor de un defensor libre detrás de marcadores individuales (
+    <em>Catenaccio</em> italiano y fútbol alemán).
+  </SpecRow>
+</SpecLedger>
+
+Lo paradójico del fútbol contemporáneo es que ha resucitado la geometría ofensiva de la **Pirámide
+(`2-3-5`)** y de la **WM (`3-2-2-3`)**, pero ya no escritas en la planilla previa, sino emergiendo
+en movimiento desde alineaciones nominales `4-3-3` o `3-4-2-1`.
+
+## Taxonomía operativa: dos familias base y formas emergentes
+
+En lugar de tratar más de 20 códigos numéricos como compartimentos estancos, los cuerpos técnicos y
+los modelos de datos ordenan el catálogo moderno en tres bloques:
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Familia estructural</th>
+        <th>Códigos nominales habituales</th>
+        <th>Rasgo geométrico y funcional</th>
+        <th>Referentes reales documentados</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Línea de 4 (<em>Back 4</em>)</strong></td>
+        <td><code>4-3-3</code>, <code>4-2-3-1</code>, <code>4-4-2</code> (plano y rombo <code>4-1-2-1-2</code>), <code>4-2-2-2</code>, <code>4-1-4-1</code>, <code>4-4-1-1</code>, <code>4-3-2-1</code></td>
+        <td>Dos centrales cubren el pasillo central y dos laterales gestionan los costados. Las variantes reparten los 6 jugadores restantes entre pivote único (<code>4-3-3</code>), doble pivote (<code>4-2-3-1</code> / <code>4-2-2-2</code>), sobrecarga interior sin extremos (<code>4-1-2-1-2</code>, <code>4-3-2-1</code>) o doble punta (<code>4-4-2</code>).</td>
+        <td><EntityMark id="fc-barcelona" strong /> de Guardiola (<code>4-3-3</code>); Atlético de Madrid de Simeone (<code>4-4-2</code>); RB Leipzig de Rangnick (<code>4-2-2-2</code>); AC Milan de Ancelotti (<code>4-1-2-1-2</code> y <code>4-3-2-1</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Línea de 3 / 5 (<em>Back 3 / Back 5</em>)</strong></td>
+        <td><code>3-5-2</code>, <code>3-4-2-1</code>, <code>3-4-3</code>, <code>3-4-1-2</code>, <code>3-1-4-2</code>, <code>3-3-1-3</code>, <code>5-4-1</code>, <code>5-3-2</code>, <code>5-2-3</code></td>
+        <td>Tres centrales garantizan superioridad numérica contra delanteras de dos puntas y protección permanente del área chica; dos carrileros asumen toda la banda, alternando entre línea de cinco defensiva y frente amplio en ataque.</td>
+        <td>Inter de Conte e Inzaghi (<code>3-5-2</code>); Chelsea de Tuchel y <EntityMark id="bayer-leverkusen" strong /> de Xabi Alonso (<code>3-4-2-1</code>); Atalanta de Gasperini (<code>3-4-1-2</code>); Chile de Bielsa (<code>3-3-1-3</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Formas emergentes (solo en juego)</strong></td>
+        <td><code>3-2-5</code>, <code>2-3-5</code>, <code>3-1-6</code>, <code>4-2-4</code> (salida), <code>2-4-4</code></td>
+        <td>Casi nunca figuran en <code>Starting XI</code>; representan la estructura real en fase de inicio o ataque organizado al distribuir efectivos sobre los 5 carriles verticales.</td>
+        <td><EntityMark id="manchester-city" strong /> de Guardiola (<code>3-2-5</code> desde <code>4-3-3</code>); Brighton de De Zerbi (<code>4-2-4</code> en salida).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Trampa de las etiquetas sinónimas en <em>event data</em>:</strong> la frontera entre{' '}
+      <code>4-3-3</code> y <code>4-1-4-1</code>, entre <code>4-2-3-1</code> y <code>4-4-1-1</code>, o
+      entre <code>3-4-3</code>, <code>3-4-2-1</code> y <code>5-2-3</code> suele depender del criterio
+      subjetivo del operador que etiqueta el partido, no de un cambio táctico real.{' '}
+      <em>Mitigación:</em> colapsar etiquetas en familias base (<em>Back 4</em> vs.{' '}
+      <em>Back 3/5</em>) o clasificar directamente por coordenadas medidas en <code>120×80</code>.
+    </li>
+    <li>
+      <strong>Fragmentación muestral:</strong> al dividir una liga de 380 partidos en más de una
+      docena de códigos de <code>formation</code>, las categorías minoritarias quedan con tamaños de
+      muestra minúsculos ($n \lt 15$) donde la varianza domina cualquier promedio de xG o goles.{' '}
+      <em>Mitigación:</em> reportar siempre el tamaño de muestra $n$ por código y evitar inferencias
+      causales sobre etiquetas aisladas.
+    </li>
+    <li>
+      <strong>Confusión entre calidad de plantilla y sistema:</strong> si el <code>4-3-3</code>{' '}
+      lidera el diferencial de xG de una temporada, rara vez significa que el dibujo sea superior por
+      sí mismo; suele reflejar que los clubes con mayor presupuesto y talento técnico eligen ese
+      esquema. <em>Mitigación:</em> controlar por calidad del equipo o comparar al mismo club cuando
+      cambia de sistema.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: Serie A 2015/16 (380 partidos) y «Misma etiqueta `4-3-3`, distinto fútbol»
+
+Procesando los **380 partidos completos** (`760` alineaciones titulares) de la **Serie A 2015/16**
+en StatsBomb Open Data aparecen **13 códigos únicos** de `tactics.formation`: la familia **Línea de
+4** concentra **`535`** registros (**`70.4%`**) y la familia **Línea de 3 / 5** aporta **`225`**
+(**`29.6%`**). Los cinco sistemas dominantes fueron `4-3-3` (`234` · `30.8%`), `3-5-2` (`125` ·
+`16.4%`), `4-1-2-1-2` (`119` · `15.7%`), `4-4-2` (`68` · `8.9%`) y `4-2-3-1` (`65` · `8.6%`),
+mientras `4-3-2-1` (`n = 3` · `0.4%`) y `4-5-1` (`n = 2` · `0.3%`) ilustran la fragmentación con
+$n < 15$.
+
+Al tomar dos equipos reales etiquetados ambos con exactamente el mismo código **`4-3-3`** sobre la
+misma ventana limpia (`0–67'`), sus geometrías medidas en `120×80` resultan opuestas:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="4-3-3 · Bloque alto asociativo" meta="match_id 3879669 · 2-1" title="Napoli (vs. Torino)" tone="green">
+    <EntityMark slot="mark" id="napoli" showLabel={false} />
+    <strong>412</strong> pases en juego abierto (<code>40</code> aristas ≥ 3), altura ofensiva{' '}
+    <code>x = 61.0</code>, altura defensiva <strong><code>x = 67.2</code></strong>,{' '}
+    <strong>59.5%</strong> de pases por los tres carriles interiores, compacidad vertical{' '}
+    <code>Δx = 31.8 yd</code> (<code>29.4 yd</code> recortada) y Convex Hull de{' '}
+    <code>1,225 yd²</code>.
+  </EditorialCard>
+  <EditorialCard kicker="4-3-3 · Bloque bajo exterior" meta="match_id 3879763 · 1-0" title="Frosinone (vs. Sampdoria)" tone="red">
+    <EntityMark slot="mark" id="frosinone" showLabel={false} />
+    Apenas <strong>144</strong> pases en juego abierto (<code>20</code> aristas), altura ofensiva{' '}
+    <code>x = 53.2</code>, altura defensiva <strong><code>x = 41.9</code></strong> (
+    <strong>25.3 yd</strong> más hundido que el Napoli), <strong>59.0%</strong> de circulación
+    volcada a las bandas (<code>41.0%</code> interior), compacidad estirada en{' '}
+    <code>Δx = 48.9 yd</code> y Convex Hull de <code>1,825 yd²</code>.
+  </EditorialCard>
+</EditorialDeck>
+
+<FigureFrame
+  figureNumber="Figura 2.1"
+  caption="Contraste de dos 4-3-3 opuestos en Serie A 2015/16 (Napoli vs. Frosinone sobre StatsBomb 120×80) y distribución completa de los 13 códigos en 380 partidos."
+  source="StatsBomb Open Data · Serie A 2015/16 (380 partidos · match_id 3879669 y 3879763)"
+>
+  <FormationFamilyExplorer client:load />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  En un club con presupuesto acotado, abrir un informe de rival diciendo únicamente «juegan{' '}
+  <code>4-3-3</code>» aporta casi cero valor al cuerpo técnico. El diagnóstico útil empieza
+  respondiendo tres preguntas sobre sus últimos 3 a 5 partidos: si defienden con línea de 4 o de 5,
+  qué porcentaje de su juego vive en los tres carriles interiores frente a las bandas, y qué
+  conductas repiten siempre (modelo de juego) frente a cuáles ajustaron solo una vez (plan de
+  partido).
+</DressingRoomTakeaway>

@@ -1,0 +1,1345 @@
+{
+  "case": {
+    "id": "cuello-botella",
+    "label": "Caso 1 · Cuello de botella (Euro 2024)",
+    "default_team": "Slovenia"
+  },
+  "source": {
+    "provider": "StatsBomb Open Data",
+    "dataset_url": "https://github.com/statsbomb/open-data",
+    "competition": "UEFA Euro",
+    "season": "2024",
+    "match_id": 3930162,
+    "match_date": "2024-06-16",
+    "home_team": "Slovenia",
+    "away_team": "Denmark",
+    "final_score": "1-1",
+    "pitch_standard": "StatsBomb 120x80"
+  },
+  "teams": {
+    "Slovenia": {
+      "formation_sheet": "4-4-2",
+      "window_minutes": "0-66",
+      "score_in_window": "0-1",
+      "open_play_passes": 162,
+      "defensive_actions_count": 172,
+      "central_lane_pct": 51.2,
+      "wide_lane_pct": 48.8,
+      "avg_possession_height_x": 51.3,
+      "avg_defensive_height_x": 45.1,
+      "defensive_line_x": 46.3,
+      "midfield_line_x": 59.0,
+      "attack_line_x": 79.0,
+      "gap_def_mid": 12.7,
+      "gap_mid_att": 20.0,
+      "vertical_compactness_x": 44.3,
+      "vertical_compactness_trimmed_x": 36.4,
+      "horizontal_spread_y": 53.0,
+      "vertical_compactness_def_x": 37.1,
+      "horizontal_spread_def_y": 46.2,
+      "fullback_asymmetry_x": 0.5,
+      "centroid_offset_y": -1.5,
+      "final_third_by_lane": {
+        "left_wide": 9,
+        "left_hs": 0,
+        "center": 7,
+        "right_hs": 7,
+        "right_wide": 9
+      },
+      "convex_hull_possession": {
+        "area_yd2": 1383.7,
+        "polygon": [
+          {
+            "x": 38.7,
+            "y": 50.9
+          },
+          {
+            "x": 44.0,
+            "y": 27.2
+          },
+          {
+            "x": 51.0,
+            "y": 11.0
+          },
+          {
+            "x": 56.9,
+            "y": 11.1
+          },
+          {
+            "x": 75.1,
+            "y": 33.3
+          },
+          {
+            "x": 83.0,
+            "y": 49.3
+          },
+          {
+            "x": 51.5,
+            "y": 64.0
+          }
+        ]
+      },
+      "convex_hull_defense": {
+        "area_yd2": 1022.3,
+        "polygon": [
+          {
+            "x": 31.0,
+            "y": 16.9
+          },
+          {
+            "x": 57.7,
+            "y": 21.7
+          },
+          {
+            "x": 68.1,
+            "y": 37.3
+          },
+          {
+            "x": 55.6,
+            "y": 55.3
+          },
+          {
+            "x": 43.4,
+            "y": 63.1
+          },
+          {
+            "x": 36.9,
+            "y": 45.4
+          },
+          {
+            "x": 32.7,
+            "y": 27.5
+          }
+        ]
+      },
+      "nodes": [
+        {
+          "player_id": 6378,
+          "name": "Jan Oblak",
+          "jersey": 1,
+          "position": "Goalkeeper",
+          "line": "gk",
+          "avg_x": 7.6,
+          "avg_y": 39.0,
+          "median_x": 7.3,
+          "median_y": 39.6,
+          "std_x": 2.5,
+          "std_y": 6.6,
+          "centroid_alert": false,
+          "passes_completed": 10,
+          "progressive_passes": 1,
+          "xt_added": 0.0091,
+          "def_actions": 0,
+          "def_avg_x": null,
+          "def_avg_y": null,
+          "low_sample_def": true,
+          "delta_x_phase": null,
+          "delta_y_phase": null,
+          "degree": 4,
+          "weighted_degree": 18,
+          "betweenness": 0.015,
+          "closeness": 0.588,
+          "clustering": 0.667,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 205932,
+          "name": "Vanja Drkušić",
+          "jersey": 21,
+          "position": "Right Center Back",
+          "line": "def",
+          "avg_x": 38.7,
+          "avg_y": 50.9,
+          "median_x": 42.2,
+          "median_y": 53.4,
+          "std_x": 17.5,
+          "std_y": 13.4,
+          "centroid_alert": false,
+          "passes_completed": 21,
+          "progressive_passes": 3,
+          "xt_added": 0.0354,
+          "def_actions": 15,
+          "def_avg_x": 36.9,
+          "def_avg_y": 45.4,
+          "low_sample_def": false,
+          "delta_x_phase": 1.8,
+          "delta_y_phase": 5.5,
+          "degree": 6,
+          "weighted_degree": 31,
+          "betweenness": 0.043,
+          "closeness": 0.714,
+          "clustering": 0.667,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 16047,
+          "name": "Jaka Bijol",
+          "jersey": 6,
+          "position": "Left Center Back",
+          "line": "def",
+          "avg_x": 44.0,
+          "avg_y": 27.2,
+          "median_x": 45.1,
+          "median_y": 26.1,
+          "std_x": 21.8,
+          "std_y": 9.0,
+          "centroid_alert": false,
+          "passes_completed": 22,
+          "progressive_passes": 1,
+          "xt_added": 0.0289,
+          "def_actions": 20,
+          "def_avg_x": 32.7,
+          "def_avg_y": 27.5,
+          "low_sample_def": false,
+          "delta_x_phase": 11.3,
+          "delta_y_phase": -0.3,
+          "degree": 7,
+          "weighted_degree": 38,
+          "betweenness": 0.113,
+          "closeness": 0.769,
+          "clustering": 0.524,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 28211,
+          "name": "Erik Janža",
+          "jersey": 13,
+          "position": "Left Back",
+          "line": "def",
+          "avg_x": 51.0,
+          "avg_y": 11.0,
+          "median_x": 51.9,
+          "median_y": 11.6,
+          "std_x": 22.7,
+          "std_y": 6.5,
+          "centroid_alert": false,
+          "passes_completed": 14,
+          "progressive_passes": 2,
+          "xt_added": 0.0677,
+          "def_actions": 18,
+          "def_avg_x": 31.0,
+          "def_avg_y": 16.9,
+          "low_sample_def": false,
+          "delta_x_phase": 20.0,
+          "delta_y_phase": -5.9,
+          "degree": 4,
+          "weighted_degree": 20,
+          "betweenness": 0.046,
+          "closeness": 0.625,
+          "clustering": 0.5,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 137487,
+          "name": "Žan Karničnik",
+          "jersey": 2,
+          "position": "Right Back",
+          "line": "def",
+          "avg_x": 51.5,
+          "avg_y": 64.0,
+          "median_x": 50.8,
+          "median_y": 66.9,
+          "std_x": 28.4,
+          "std_y": 9.3,
+          "centroid_alert": false,
+          "passes_completed": 23,
+          "progressive_passes": 1,
+          "xt_added": 0.0665,
+          "def_actions": 18,
+          "def_avg_x": 43.4,
+          "def_avg_y": 63.1,
+          "low_sample_def": false,
+          "delta_x_phase": 8.1,
+          "delta_y_phase": 0.9,
+          "degree": 6,
+          "weighted_degree": 43,
+          "betweenness": 0.043,
+          "closeness": 0.714,
+          "clustering": 0.667,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 16528,
+          "name": "Petar Stojanović",
+          "jersey": 20,
+          "position": "Right Midfield",
+          "line": "mid",
+          "avg_x": 55.4,
+          "avg_y": 60.2,
+          "median_x": 49.0,
+          "median_y": 66.9,
+          "std_x": 26.7,
+          "std_y": 17.0,
+          "centroid_alert": false,
+          "passes_completed": 14,
+          "progressive_passes": 1,
+          "xt_added": 0.2248,
+          "def_actions": 12,
+          "def_avg_x": 55.6,
+          "def_avg_y": 55.3,
+          "low_sample_def": false,
+          "delta_x_phase": -0.2,
+          "delta_y_phase": 4.9,
+          "degree": 4,
+          "weighted_degree": 20,
+          "betweenness": 0.0,
+          "closeness": 0.625,
+          "clustering": 1.0,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 31089,
+          "name": "Jan Mlakar",
+          "jersey": 17,
+          "position": "Left Midfield",
+          "line": "mid",
+          "avg_x": 56.9,
+          "avg_y": 11.1,
+          "median_x": 59.4,
+          "median_y": 9.8,
+          "std_x": 19.8,
+          "std_y": 5.8,
+          "centroid_alert": false,
+          "passes_completed": 8,
+          "progressive_passes": 0,
+          "xt_added": 0.0,
+          "def_actions": 8,
+          "def_avg_x": 57.7,
+          "def_avg_y": 21.7,
+          "low_sample_def": false,
+          "delta_x_phase": -0.8,
+          "delta_y_phase": -10.6,
+          "degree": 3,
+          "weighted_degree": 9,
+          "betweenness": 0.015,
+          "closeness": 0.588,
+          "clustering": 0.667,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 15896,
+          "name": "Timi Elšnik",
+          "jersey": 10,
+          "position": "Left Defensive Midfield",
+          "line": "mid",
+          "avg_x": 60.9,
+          "avg_y": 33.3,
+          "median_x": 56.1,
+          "median_y": 29.7,
+          "std_x": 25.9,
+          "std_y": 19.0,
+          "centroid_alert": true,
+          "passes_completed": 13,
+          "progressive_passes": 2,
+          "xt_added": 0.0361,
+          "def_actions": 27,
+          "def_avg_x": 47.0,
+          "def_avg_y": 37.2,
+          "low_sample_def": false,
+          "delta_x_phase": 13.9,
+          "delta_y_phase": -3.9,
+          "degree": 3,
+          "weighted_degree": 14,
+          "betweenness": 0.015,
+          "closeness": 0.588,
+          "clustering": 0.667,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 31968,
+          "name": "Adam Gnezda Čerin",
+          "jersey": 22,
+          "position": "Right Defensive Midfield",
+          "line": "mid",
+          "avg_x": 62.8,
+          "avg_y": 44.7,
+          "median_x": 64.4,
+          "median_y": 47.6,
+          "std_x": 21.0,
+          "std_y": 23.6,
+          "centroid_alert": true,
+          "passes_completed": 25,
+          "progressive_passes": 1,
+          "xt_added": 0.0399,
+          "def_actions": 32,
+          "def_avg_x": 44.5,
+          "def_avg_y": 49.8,
+          "low_sample_def": false,
+          "delta_x_phase": 18.3,
+          "delta_y_phase": -5.1,
+          "degree": 9,
+          "weighted_degree": 47,
+          "betweenness": 0.367,
+          "closeness": 0.909,
+          "clustering": 0.361,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 38759,
+          "name": "Benjamin Šeško",
+          "jersey": 11,
+          "position": "Left Center Forward",
+          "line": "att",
+          "avg_x": 75.1,
+          "avg_y": 33.3,
+          "median_x": 85.3,
+          "median_y": 9.8,
+          "std_x": 20.0,
+          "std_y": 35.6,
+          "centroid_alert": false,
+          "passes_completed": 5,
+          "progressive_passes": 1,
+          "xt_added": 0.0059,
+          "def_actions": 13,
+          "def_avg_x": 68.1,
+          "def_avg_y": 37.3,
+          "low_sample_def": false,
+          "delta_x_phase": 7.0,
+          "delta_y_phase": -4.0,
+          "degree": 3,
+          "weighted_degree": 11,
+          "betweenness": 0.011,
+          "closeness": 0.556,
+          "clustering": 0.667,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 31866,
+          "name": "Andraž Šporar",
+          "jersey": 9,
+          "position": "Right Center Forward",
+          "line": "att",
+          "avg_x": 83.0,
+          "avg_y": 49.3,
+          "median_x": 84.1,
+          "median_y": 63.6,
+          "std_x": 19.8,
+          "std_y": 24.8,
+          "centroid_alert": false,
+          "passes_completed": 7,
+          "progressive_passes": 0,
+          "xt_added": 0.2138,
+          "def_actions": 9,
+          "def_avg_x": 55.3,
+          "def_avg_y": 47.0,
+          "low_sample_def": false,
+          "delta_x_phase": 27.7,
+          "delta_y_phase": 2.3,
+          "degree": 3,
+          "weighted_degree": 11,
+          "betweenness": 0.0,
+          "closeness": 0.588,
+          "clustering": 1.0,
+          "is_forward_outlier": true
+        }
+      ],
+      "edges": [
+        {
+          "from": 31968,
+          "to": 137487,
+          "count": 13,
+          "progressive_count": 1,
+          "xt_gain": 0.0288
+        },
+        {
+          "from": 16528,
+          "to": 137487,
+          "count": 11,
+          "progressive_count": 0,
+          "xt_gain": 0.0068
+        },
+        {
+          "from": 16047,
+          "to": 28211,
+          "count": 10,
+          "progressive_count": 0,
+          "xt_gain": 0.0057
+        },
+        {
+          "from": 16047,
+          "to": 205932,
+          "count": 9,
+          "progressive_count": 0,
+          "xt_gain": 0.0021
+        },
+        {
+          "from": 15896,
+          "to": 31968,
+          "count": 7,
+          "progressive_count": 0,
+          "xt_gain": 0.0019
+        },
+        {
+          "from": 6378,
+          "to": 205932,
+          "count": 6,
+          "progressive_count": 0,
+          "xt_gain": 0.0
+        },
+        {
+          "from": 6378,
+          "to": 137487,
+          "count": 5,
+          "progressive_count": 0,
+          "xt_gain": 0.0007
+        },
+        {
+          "from": 16047,
+          "to": 31968,
+          "count": 5,
+          "progressive_count": 0,
+          "xt_gain": 0.0032
+        },
+        {
+          "from": 31866,
+          "to": 137487,
+          "count": 5,
+          "progressive_count": 1,
+          "xt_gain": 0.0572
+        },
+        {
+          "from": 31968,
+          "to": 205932,
+          "count": 5,
+          "progressive_count": 1,
+          "xt_gain": 0.0038
+        },
+        {
+          "from": 137487,
+          "to": 205932,
+          "count": 5,
+          "progressive_count": 0,
+          "xt_gain": 0.0
+        },
+        {
+          "from": 6378,
+          "to": 16047,
+          "count": 4,
+          "progressive_count": 0,
+          "xt_gain": 0.001
+        },
+        {
+          "from": 15896,
+          "to": 38759,
+          "count": 4,
+          "progressive_count": 2,
+          "xt_gain": 0.03
+        },
+        {
+          "from": 16047,
+          "to": 137487,
+          "count": 4,
+          "progressive_count": 0,
+          "xt_gain": 0.0049
+        },
+        {
+          "from": 28211,
+          "to": 31968,
+          "count": 4,
+          "progressive_count": 0,
+          "xt_gain": 0.0035
+        },
+        {
+          "from": 31968,
+          "to": 38759,
+          "count": 4,
+          "progressive_count": 1,
+          "xt_gain": 0.0073
+        },
+        {
+          "from": 6378,
+          "to": 28211,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0006
+        },
+        {
+          "from": 15896,
+          "to": 16047,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0016
+        },
+        {
+          "from": 16047,
+          "to": 16528,
+          "count": 3,
+          "progressive_count": 2,
+          "xt_gain": 0.2043
+        },
+        {
+          "from": 16528,
+          "to": 31968,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0062
+        },
+        {
+          "from": 16528,
+          "to": 205932,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0014
+        },
+        {
+          "from": 28211,
+          "to": 31089,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0012
+        },
+        {
+          "from": 31089,
+          "to": 31968,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0026
+        },
+        {
+          "from": 31089,
+          "to": 38759,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0
+        },
+        {
+          "from": 31866,
+          "to": 31968,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.2145
+        },
+        {
+          "from": 31866,
+          "to": 205932,
+          "count": 3,
+          "progressive_count": 1,
+          "xt_gain": 0.0073
+        }
+      ]
+    },
+    "Denmark": {
+      "formation_sheet": "3-4-1-2",
+      "window_minutes": "0-77",
+      "score_in_window": "1-1",
+      "open_play_passes": 500,
+      "defensive_actions_count": 107,
+      "central_lane_pct": 60.8,
+      "wide_lane_pct": 39.2,
+      "avg_possession_height_x": 61.4,
+      "avg_defensive_height_x": 66.2,
+      "defensive_line_x": 52.3,
+      "midfield_line_x": 69.8,
+      "attack_line_x": 76.7,
+      "gap_def_mid": 17.5,
+      "gap_mid_att": 6.9,
+      "vertical_compactness_x": 31.7,
+      "vertical_compactness_trimmed_x": 23.0,
+      "horizontal_spread_y": 60.4,
+      "vertical_compactness_def_x": 59.4,
+      "horizontal_spread_def_y": 52.8,
+      "fullback_asymmetry_x": -0.7,
+      "centroid_offset_y": 0.3,
+      "final_third_by_lane": {
+        "left_wide": 36,
+        "left_hs": 16,
+        "center": 18,
+        "right_hs": 10,
+        "right_wide": 16
+      },
+      "convex_hull_possession": {
+        "area_yd2": 1285.7,
+        "polygon": [
+          {
+            "x": 49.7,
+            "y": 44.0
+          },
+          {
+            "x": 52.6,
+            "y": 24.2
+          },
+          {
+            "x": 72.7,
+            "y": 12.7
+          },
+          {
+            "x": 81.4,
+            "y": 40.6
+          },
+          {
+            "x": 72.0,
+            "y": 73.1
+          },
+          {
+            "x": 54.6,
+            "y": 63.6
+          }
+        ]
+      },
+      "convex_hull_defense": {
+        "area_yd2": 2154.5,
+        "polygon": [
+          {
+            "x": 41.9,
+            "y": 21.3
+          },
+          {
+            "x": 63.4,
+            "y": 12.7
+          },
+          {
+            "x": 93.2,
+            "y": 19.0
+          },
+          {
+            "x": 101.3,
+            "y": 35.3
+          },
+          {
+            "x": 63.4,
+            "y": 65.5
+          },
+          {
+            "x": 45.4,
+            "y": 60.8
+          },
+          {
+            "x": 43.3,
+            "y": 49.5
+          }
+        ]
+      },
+      "nodes": [
+        {
+          "player_id": 3815,
+          "name": "Kasper Schmeichel",
+          "jersey": 1,
+          "position": "Goalkeeper",
+          "line": "gk",
+          "avg_x": 15.7,
+          "avg_y": 42.6,
+          "median_x": 12.9,
+          "median_y": 41.7,
+          "std_x": 11.3,
+          "std_y": 3.9,
+          "centroid_alert": false,
+          "passes_completed": 13,
+          "progressive_passes": 1,
+          "xt_added": 0.0126,
+          "def_actions": 0,
+          "def_avg_x": null,
+          "def_avg_y": null,
+          "low_sample_def": true,
+          "delta_x_phase": null,
+          "delta_y_phase": null,
+          "degree": 4,
+          "weighted_degree": 15,
+          "betweenness": 0.003,
+          "closeness": 0.625,
+          "clustering": 0.833,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 3959,
+          "name": "Andreas Christensen",
+          "jersey": 6,
+          "position": "Center Back",
+          "line": "def",
+          "avg_x": 49.7,
+          "avg_y": 44.0,
+          "median_x": 51.0,
+          "median_y": 45.1,
+          "std_x": 13.0,
+          "std_y": 9.9,
+          "centroid_alert": false,
+          "passes_completed": 77,
+          "progressive_passes": 1,
+          "xt_added": 0.0818,
+          "def_actions": 5,
+          "def_avg_x": 43.3,
+          "def_avg_y": 49.5,
+          "low_sample_def": false,
+          "delta_x_phase": 6.4,
+          "delta_y_phase": -5.5,
+          "degree": 9,
+          "weighted_degree": 143,
+          "betweenness": 0.041,
+          "closeness": 0.909,
+          "clustering": 0.778,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 8815,
+          "name": "Jannik Vestergaard",
+          "jersey": 3,
+          "position": "Left Center Back",
+          "line": "def",
+          "avg_x": 52.6,
+          "avg_y": 24.2,
+          "median_x": 51.8,
+          "median_y": 24.6,
+          "std_x": 14.5,
+          "std_y": 9.0,
+          "centroid_alert": false,
+          "passes_completed": 59,
+          "progressive_passes": 4,
+          "xt_added": 0.095,
+          "def_actions": 3,
+          "def_avg_x": 41.9,
+          "def_avg_y": 21.3,
+          "low_sample_def": true,
+          "delta_x_phase": 10.7,
+          "delta_y_phase": 2.9,
+          "degree": 8,
+          "weighted_degree": 111,
+          "betweenness": 0.03,
+          "closeness": 0.833,
+          "clustering": 0.786,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 8247,
+          "name": "Joachim Andersen",
+          "jersey": 2,
+          "position": "Right Center Back",
+          "line": "def",
+          "avg_x": 54.6,
+          "avg_y": 63.6,
+          "median_x": 53.4,
+          "median_y": 64.4,
+          "std_x": 14.5,
+          "std_y": 7.8,
+          "centroid_alert": false,
+          "passes_completed": 68,
+          "progressive_passes": 4,
+          "xt_added": 0.0902,
+          "def_actions": 10,
+          "def_avg_x": 45.4,
+          "def_avg_y": 60.8,
+          "low_sample_def": false,
+          "delta_x_phase": 9.2,
+          "delta_y_phase": 2.8,
+          "degree": 8,
+          "weighted_degree": 134,
+          "betweenness": 0.045,
+          "closeness": 0.833,
+          "clustering": 0.714,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 3570,
+          "name": "Pierre-Emile Højbjerg",
+          "jersey": 23,
+          "position": "Left Defensive Midfield",
+          "line": "mid",
+          "avg_x": 66.3,
+          "avg_y": 32.7,
+          "median_x": 69.3,
+          "median_y": 28.8,
+          "std_x": 17.9,
+          "std_y": 18.6,
+          "centroid_alert": true,
+          "passes_completed": 73,
+          "progressive_passes": 3,
+          "xt_added": 0.135,
+          "def_actions": 15,
+          "def_avg_x": 65.2,
+          "def_avg_y": 38.8,
+          "low_sample_def": false,
+          "delta_x_phase": 1.1,
+          "delta_y_phase": -6.1,
+          "degree": 9,
+          "weighted_degree": 140,
+          "betweenness": 0.016,
+          "closeness": 0.909,
+          "clustering": 0.861,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 8621,
+          "name": "Morten Hjulmand",
+          "jersey": 21,
+          "position": "Right Defensive Midfield",
+          "line": "mid",
+          "avg_x": 66.9,
+          "avg_y": 41.3,
+          "median_x": 69.7,
+          "median_y": 40.6,
+          "std_x": 18.0,
+          "std_y": 17.5,
+          "centroid_alert": false,
+          "passes_completed": 62,
+          "progressive_passes": 4,
+          "xt_added": 0.2171,
+          "def_actions": 13,
+          "def_avg_x": 59.0,
+          "def_avg_y": 49.6,
+          "low_sample_def": false,
+          "delta_x_phase": 7.9,
+          "delta_y_phase": -8.3,
+          "degree": 9,
+          "weighted_degree": 122,
+          "betweenness": 0.016,
+          "closeness": 0.909,
+          "clustering": 0.861,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 3043,
+          "name": "Christian Dannemann Eriksen",
+          "jersey": 10,
+          "position": "Center Attacking Midfield",
+          "line": "mid",
+          "avg_x": 70.9,
+          "avg_y": 33.8,
+          "median_x": 73.0,
+          "median_y": 27.5,
+          "std_x": 20.8,
+          "std_y": 19.1,
+          "centroid_alert": true,
+          "passes_completed": 37,
+          "progressive_passes": 3,
+          "xt_added": 0.0551,
+          "def_actions": 17,
+          "def_avg_x": 67.2,
+          "def_avg_y": 31.8,
+          "low_sample_def": false,
+          "delta_x_phase": 3.7,
+          "delta_y_phase": 2.0,
+          "degree": 9,
+          "weighted_degree": 80,
+          "betweenness": 0.016,
+          "closeness": 0.909,
+          "clustering": 0.861,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 24547,
+          "name": "Alexander Hartmann Bah",
+          "jersey": 18,
+          "position": "Right Wing Back",
+          "line": "mid",
+          "avg_x": 72.0,
+          "avg_y": 73.1,
+          "median_x": 69.6,
+          "median_y": 75.3,
+          "std_x": 17.7,
+          "std_y": 4.7,
+          "centroid_alert": false,
+          "passes_completed": 36,
+          "progressive_passes": 5,
+          "xt_added": 0.0961,
+          "def_actions": 16,
+          "def_avg_x": 63.4,
+          "def_avg_y": 65.5,
+          "low_sample_def": false,
+          "delta_x_phase": 8.6,
+          "delta_y_phase": 7.6,
+          "degree": 8,
+          "weighted_degree": 75,
+          "betweenness": 0.009,
+          "closeness": 0.833,
+          "clustering": 0.893,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 51672,
+          "name": "Rasmus Winther Højlund",
+          "jersey": 9,
+          "position": "Left Center Forward",
+          "line": "att",
+          "avg_x": 72.0,
+          "avg_y": 37.2,
+          "median_x": 73.7,
+          "median_y": 36.4,
+          "std_x": 20.4,
+          "std_y": 18.1,
+          "centroid_alert": true,
+          "passes_completed": 12,
+          "progressive_passes": 0,
+          "xt_added": 0.0225,
+          "def_actions": 13,
+          "def_avg_x": 101.3,
+          "def_avg_y": 35.3,
+          "low_sample_def": false,
+          "delta_x_phase": -29.3,
+          "delta_y_phase": 1.9,
+          "degree": 7,
+          "weighted_degree": 29,
+          "betweenness": 0.006,
+          "closeness": 0.769,
+          "clustering": 0.905,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 60343,
+          "name": "Victor Bernth Kristansen",
+          "jersey": 17,
+          "position": "Left Wing Back",
+          "line": "mid",
+          "avg_x": 72.7,
+          "avg_y": 12.7,
+          "median_x": 78.2,
+          "median_y": 7.9,
+          "std_x": 26.4,
+          "std_y": 14.0,
+          "centroid_alert": false,
+          "passes_completed": 40,
+          "progressive_passes": 4,
+          "xt_added": 0.3197,
+          "def_actions": 11,
+          "def_avg_x": 63.4,
+          "def_avg_y": 12.7,
+          "low_sample_def": false,
+          "delta_x_phase": 9.3,
+          "delta_y_phase": 0.0,
+          "degree": 9,
+          "weighted_degree": 85,
+          "betweenness": 0.053,
+          "closeness": 0.909,
+          "clustering": 0.75,
+          "is_forward_outlier": false
+        },
+        {
+          "player_id": 21261,
+          "name": "Jonas Older Wind",
+          "jersey": 19,
+          "position": "Right Center Forward",
+          "line": "att",
+          "avg_x": 81.4,
+          "avg_y": 40.6,
+          "median_x": 79.6,
+          "median_y": 42.3,
+          "std_x": 20.4,
+          "std_y": 22.9,
+          "centroid_alert": true,
+          "passes_completed": 23,
+          "progressive_passes": 1,
+          "xt_added": 0.2765,
+          "def_actions": 4,
+          "def_avg_x": 93.2,
+          "def_avg_y": 19.0,
+          "low_sample_def": true,
+          "delta_x_phase": -11.8,
+          "delta_y_phase": 21.6,
+          "degree": 8,
+          "weighted_degree": 46,
+          "betweenness": 0.01,
+          "closeness": 0.833,
+          "clustering": 0.893,
+          "is_forward_outlier": true
+        }
+      ],
+      "edges": [
+        {
+          "from": 3959,
+          "to": 8247,
+          "count": 42,
+          "progressive_count": 0,
+          "xt_gain": 0.0165
+        },
+        {
+          "from": 8247,
+          "to": 24547,
+          "count": 34,
+          "progressive_count": 0,
+          "xt_gain": 0.0133
+        },
+        {
+          "from": 3959,
+          "to": 8815,
+          "count": 32,
+          "progressive_count": 0,
+          "xt_gain": 0.0094
+        },
+        {
+          "from": 3570,
+          "to": 3959,
+          "count": 29,
+          "progressive_count": 0,
+          "xt_gain": 0.0333
+        },
+        {
+          "from": 3570,
+          "to": 8621,
+          "count": 27,
+          "progressive_count": 0,
+          "xt_gain": 0.0176
+        },
+        {
+          "from": 3570,
+          "to": 60343,
+          "count": 24,
+          "progressive_count": 1,
+          "xt_gain": 0.0754
+        },
+        {
+          "from": 3959,
+          "to": 8621,
+          "count": 20,
+          "progressive_count": 0,
+          "xt_gain": 0.0125
+        },
+        {
+          "from": 8815,
+          "to": 60343,
+          "count": 20,
+          "progressive_count": 0,
+          "xt_gain": 0.025
+        },
+        {
+          "from": 8247,
+          "to": 8621,
+          "count": 18,
+          "progressive_count": 0,
+          "xt_gain": 0.0637
+        },
+        {
+          "from": 3570,
+          "to": 8815,
+          "count": 16,
+          "progressive_count": 0,
+          "xt_gain": 0.0225
+        },
+        {
+          "from": 3043,
+          "to": 3570,
+          "count": 15,
+          "progressive_count": 2,
+          "xt_gain": 0.0154
+        },
+        {
+          "from": 3043,
+          "to": 8815,
+          "count": 13,
+          "progressive_count": 2,
+          "xt_gain": 0.0188
+        },
+        {
+          "from": 8247,
+          "to": 8815,
+          "count": 12,
+          "progressive_count": 0,
+          "xt_gain": 0.0022
+        },
+        {
+          "from": 8621,
+          "to": 60343,
+          "count": 12,
+          "progressive_count": 1,
+          "xt_gain": 0.0144
+        },
+        {
+          "from": 3043,
+          "to": 8621,
+          "count": 11,
+          "progressive_count": 1,
+          "xt_gain": 0.0238
+        },
+        {
+          "from": 3570,
+          "to": 8247,
+          "count": 11,
+          "progressive_count": 0,
+          "xt_gain": 0.0046
+        },
+        {
+          "from": 8621,
+          "to": 24547,
+          "count": 11,
+          "progressive_count": 0,
+          "xt_gain": 0.0128
+        },
+        {
+          "from": 3043,
+          "to": 8247,
+          "count": 10,
+          "progressive_count": 0,
+          "xt_gain": 0.002
+        },
+        {
+          "from": 8621,
+          "to": 8815,
+          "count": 10,
+          "progressive_count": 0,
+          "xt_gain": 0.0154
+        },
+        {
+          "from": 3570,
+          "to": 24547,
+          "count": 9,
+          "progressive_count": 0,
+          "xt_gain": 0.0285
+        },
+        {
+          "from": 3043,
+          "to": 21261,
+          "count": 8,
+          "progressive_count": 1,
+          "xt_gain": 0.073
+        },
+        {
+          "from": 3043,
+          "to": 60343,
+          "count": 8,
+          "progressive_count": 1,
+          "xt_gain": 0.039
+        },
+        {
+          "from": 8621,
+          "to": 21261,
+          "count": 8,
+          "progressive_count": 1,
+          "xt_gain": 0.0362
+        },
+        {
+          "from": 21261,
+          "to": 24547,
+          "count": 7,
+          "progressive_count": 1,
+          "xt_gain": 0.0314
+        },
+        {
+          "from": 3043,
+          "to": 3959,
+          "count": 6,
+          "progressive_count": 0,
+          "xt_gain": 0.0057
+        },
+        {
+          "from": 3570,
+          "to": 21261,
+          "count": 6,
+          "progressive_count": 0,
+          "xt_gain": 0.003
+        },
+        {
+          "from": 51672,
+          "to": 60343,
+          "count": 6,
+          "progressive_count": 3,
+          "xt_gain": 0.3026
+        },
+        {
+          "from": 3043,
+          "to": 24547,
+          "count": 5,
+          "progressive_count": 2,
+          "xt_gain": 0.0307
+        },
+        {
+          "from": 8621,
+          "to": 51672,
+          "count": 5,
+          "progressive_count": 1,
+          "xt_gain": 0.0921
+        },
+        {
+          "from": 21261,
+          "to": 51672,
+          "count": 5,
+          "progressive_count": 0,
+          "xt_gain": 0.0109
+        },
+        {
+          "from": 21261,
+          "to": 60343,
+          "count": 5,
+          "progressive_count": 1,
+          "xt_gain": 0.2311
+        },
+        {
+          "from": 3043,
+          "to": 51672,
+          "count": 4,
+          "progressive_count": 2,
+          "xt_gain": 0.0047
+        },
+        {
+          "from": 3815,
+          "to": 3959,
+          "count": 4,
+          "progressive_count": 0,
+          "xt_gain": 0.0016
+        },
+        {
+          "from": 3815,
+          "to": 8247,
+          "count": 4,
+          "progressive_count": 0,
+          "xt_gain": 0.0
+        },
+        {
+          "from": 3815,
+          "to": 8815,
+          "count": 4,
+          "progressive_count": 0,
+          "xt_gain": 0.0
+        },
+        {
+          "from": 3959,
+          "to": 60343,
+          "count": 4,
+          "progressive_count": 0,
+          "xt_gain": 0.0007
+        },
+        {
+          "from": 8815,
+          "to": 21261,
+          "count": 4,
+          "progressive_count": 1,
+          "xt_gain": 0.0072
+        },
+        {
+          "from": 3570,
+          "to": 51672,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0032
+        },
+        {
+          "from": 3815,
+          "to": 60343,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0017
+        },
+        {
+          "from": 3959,
+          "to": 21261,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0076
+        },
+        {
+          "from": 3959,
+          "to": 24547,
+          "count": 3,
+          "progressive_count": 0,
+          "xt_gain": 0.0035
+        },
+        {
+          "from": 8247,
+          "to": 51672,
+          "count": 3,
+          "progressive_count": 3,
+          "xt_gain": 0.0166
+        },
+        {
+          "from": 24547,
+          "to": 51672,
+          "count": 3,
+          "progressive_count": 1,
+          "xt_gain": 0.0128
+        },
+        {
+          "from": 24547,
+          "to": 60343,
+          "count": 3,
+          "progressive_count": 1,
+          "xt_gain": 0.0058
+        }
+      ]
+    }
+  }
+}

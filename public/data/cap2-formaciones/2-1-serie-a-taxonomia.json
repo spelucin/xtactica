@@ -1,0 +1,1377 @@
+{
+  "source": {
+    "provider": "StatsBomb Open Data",
+    "dataset_url": "https://github.com/statsbomb/open-data",
+    "competition": "Serie A",
+    "season": "2015/2016",
+    "match_id": 3879669,
+    "match_ids": [
+      3879763,
+      3879669
+    ],
+    "match_date": "2015-08-22 / 2016-05-15",
+    "home_team": "Napoli / Sampdoria",
+    "away_team": "Torino / Frosinone",
+    "pitch_standard": "StatsBomb 120x80"
+  },
+  "season_summary": {
+    "total_matches": 380,
+    "total_team_lineups": 760,
+    "unique_codes": 13,
+    "back4_count": 535,
+    "back4_pct": 70.4,
+    "back35_count": 225,
+    "back35_pct": 29.6,
+    "distribution": [
+      {
+        "formation": "4-3-3",
+        "count": 234,
+        "pct": 30.8,
+        "family": "Back 4"
+      },
+      {
+        "formation": "3-5-2",
+        "count": 125,
+        "pct": 16.4,
+        "family": "Back 3 / 5"
+      },
+      {
+        "formation": "4-1-2-1-2",
+        "count": 119,
+        "pct": 15.7,
+        "family": "Back 4"
+      },
+      {
+        "formation": "4-4-2",
+        "count": 68,
+        "pct": 8.9,
+        "family": "Back 4"
+      },
+      {
+        "formation": "4-2-3-1",
+        "count": 65,
+        "pct": 8.6,
+        "family": "Back 4"
+      },
+      {
+        "formation": "3-5-1-1",
+        "count": 29,
+        "pct": 3.8,
+        "family": "Back 3 / 5"
+      },
+      {
+        "formation": "3-4-2-1",
+        "count": 29,
+        "pct": 3.8,
+        "family": "Back 3 / 5"
+      },
+      {
+        "formation": "3-4-3",
+        "count": 26,
+        "pct": 3.4,
+        "family": "Back 3 / 5"
+      },
+      {
+        "formation": "4-4-1-1",
+        "count": 25,
+        "pct": 3.3,
+        "family": "Back 4"
+      },
+      {
+        "formation": "4-1-4-1",
+        "count": 19,
+        "pct": 2.5,
+        "family": "Back 4"
+      },
+      {
+        "formation": "3-4-1-2",
+        "count": 16,
+        "pct": 2.1,
+        "family": "Back 3 / 5"
+      },
+      {
+        "formation": "4-3-2-1",
+        "count": 3,
+        "pct": 0.4,
+        "family": "Back 4"
+      },
+      {
+        "formation": "4-5-1",
+        "count": 2,
+        "pct": 0.3,
+        "family": "Back 4"
+      }
+    ]
+  },
+  "contrast": {
+    "shared_formation": "4-3-3",
+    "teams": [
+      {
+        "id": "napoli",
+        "entity": "napoli",
+        "label": "Napoli (4-3-3 · Bloque alto asociativo)",
+        "match_label": "Napoli 2-1 Torino · 2016-01-06 · match_id 3879669",
+        "match_id": 3879669,
+        "match_date": "2016-01-06",
+        "data": {
+          "formation_sheet": "4-3-3",
+          "window_minutes": "0-67",
+          "score_in_window": "2-1",
+          "open_play_passes": 412,
+          "defensive_actions_count": 125,
+          "central_lane_pct": 59.5,
+          "wide_lane_pct": 40.5,
+          "avg_possession_height_x": 61.0,
+          "avg_defensive_height_x": 67.2,
+          "defensive_line_x": 55.7,
+          "midfield_line_x": 64.2,
+          "attack_line_x": 78.0,
+          "gap_def_mid": 8.5,
+          "gap_mid_att": 13.8,
+          "vertical_compactness_x": 31.8,
+          "vertical_compactness_trimmed_x": 29.4,
+          "horizontal_spread_y": 57.2,
+          "vertical_compactness_def_x": 58.6,
+          "horizontal_spread_def_y": 55.9,
+          "fullback_asymmetry_x": 0.9,
+          "centroid_offset_y": -3.9,
+          "final_third_by_lane": {
+            "left_wide": 17,
+            "left_hs": 15,
+            "center": 17,
+            "right_hs": 6,
+            "right_wide": 11
+          },
+          "convex_hull_possession": {
+            "area_yd2": 1224.6,
+            "polygon": [
+              {
+                "x": 50.0,
+                "y": 51.4
+              },
+              {
+                "x": 51.5,
+                "y": 24.2
+              },
+              {
+                "x": 60.2,
+                "y": 11.5
+              },
+              {
+                "x": 81.8,
+                "y": 15.6
+              },
+              {
+                "x": 79.4,
+                "y": 39.8
+              },
+              {
+                "x": 72.8,
+                "y": 50.6
+              },
+              {
+                "x": 61.1,
+                "y": 68.7
+              }
+            ]
+          },
+          "convex_hull_defense": {
+            "area_yd2": 2135.9,
+            "polygon": [
+              {
+                "x": 35.9,
+                "y": 18.8
+              },
+              {
+                "x": 51.3,
+                "y": 13.7
+              },
+              {
+                "x": 73.4,
+                "y": 13.0
+              },
+              {
+                "x": 94.5,
+                "y": 36.1
+              },
+              {
+                "x": 84.2,
+                "y": 68.9
+              },
+              {
+                "x": 36.4,
+                "y": 41.7
+              }
+            ]
+          },
+          "nodes": [
+            {
+              "player_id": 7028,
+              "name": "José Manuel Reina Páez",
+              "jersey": 25,
+              "position": "Goalkeeper",
+              "line": "gk",
+              "avg_x": 11.7,
+              "avg_y": 37.0,
+              "median_x": 12.7,
+              "median_y": 35.7,
+              "std_x": 3.7,
+              "std_y": 8.9,
+              "centroid_alert": false,
+              "passes_completed": 8,
+              "progressive_passes": 2,
+              "xt_added": 0.0071,
+              "def_actions": 0,
+              "def_avg_x": null,
+              "def_avg_y": null,
+              "low_sample_def": true,
+              "delta_x_phase": null,
+              "delta_y_phase": null,
+              "degree": 2,
+              "weighted_degree": 8,
+              "betweenness": 0.0,
+              "closeness": 0.556,
+              "clustering": 1.0,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 7030,
+              "name": "Raúl Albiol i Tortajada",
+              "jersey": 33,
+              "position": "Right Center Back",
+              "line": "def",
+              "avg_x": 50.0,
+              "avg_y": 51.4,
+              "median_x": 52.6,
+              "median_y": 50.5,
+              "std_x": 10.8,
+              "std_y": 10.4,
+              "centroid_alert": false,
+              "passes_completed": 57,
+              "progressive_passes": 2,
+              "xt_added": 0.0768,
+              "def_actions": 2,
+              "def_avg_x": 36.4,
+              "def_avg_y": 41.7,
+              "low_sample_def": true,
+              "delta_x_phase": 13.6,
+              "delta_y_phase": 9.7,
+              "degree": 10,
+              "weighted_degree": 105,
+              "betweenness": 0.152,
+              "closeness": 1.0,
+              "clustering": 0.667,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 5675,
+              "name": "Kalidou Koulibaly",
+              "jersey": 26,
+              "position": "Left Center Back",
+              "line": "def",
+              "avg_x": 51.5,
+              "avg_y": 24.2,
+              "median_x": 55.3,
+              "median_y": 24.3,
+              "std_x": 12.3,
+              "std_y": 8.8,
+              "centroid_alert": false,
+              "passes_completed": 57,
+              "progressive_passes": 7,
+              "xt_added": 0.1542,
+              "def_actions": 10,
+              "def_avg_x": 35.9,
+              "def_avg_y": 18.8,
+              "low_sample_def": false,
+              "delta_x_phase": 15.6,
+              "delta_y_phase": 5.4,
+              "degree": 9,
+              "weighted_degree": 110,
+              "betweenness": 0.03,
+              "closeness": 0.909,
+              "clustering": 0.806,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 8876,
+              "name": "Faouzi Ghoulam",
+              "jersey": 31,
+              "position": "Left Back",
+              "line": "def",
+              "avg_x": 60.2,
+              "avg_y": 11.5,
+              "median_x": 63.4,
+              "median_y": 8.4,
+              "std_x": 17.6,
+              "std_y": 8.7,
+              "centroid_alert": false,
+              "passes_completed": 53,
+              "progressive_passes": 3,
+              "xt_added": 0.2105,
+              "def_actions": 10,
+              "def_avg_x": 51.3,
+              "def_avg_y": 13.7,
+              "low_sample_def": false,
+              "delta_x_phase": 8.9,
+              "delta_y_phase": -2.2,
+              "degree": 6,
+              "weighted_degree": 98,
+              "betweenness": 0.0,
+              "closeness": 0.714,
+              "clustering": 1.0,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 7031,
+              "name": "Elseid Hysaj",
+              "jersey": 2,
+              "position": "Right Back",
+              "line": "def",
+              "avg_x": 61.1,
+              "avg_y": 68.7,
+              "median_x": 58.8,
+              "median_y": 72.8,
+              "std_x": 20.0,
+              "std_y": 9.2,
+              "centroid_alert": false,
+              "passes_completed": 37,
+              "progressive_passes": 1,
+              "xt_added": 0.3329,
+              "def_actions": 7,
+              "def_avg_x": 84.2,
+              "def_avg_y": 68.9,
+              "low_sample_def": false,
+              "delta_x_phase": -23.1,
+              "delta_y_phase": -0.2,
+              "degree": 7,
+              "weighted_degree": 67,
+              "betweenness": 0.059,
+              "closeness": 0.769,
+              "clustering": 0.714,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 8194,
+              "name": "Mirko Valdifiori",
+              "jersey": 6,
+              "position": "Center Defensive Midfield",
+              "line": "mid",
+              "avg_x": 61.8,
+              "avg_y": 32.7,
+              "median_x": 65.0,
+              "median_y": 29.0,
+              "std_x": 15.9,
+              "std_y": 20.1,
+              "centroid_alert": true,
+              "passes_completed": 61,
+              "progressive_passes": 11,
+              "xt_added": 0.2061,
+              "def_actions": 13,
+              "def_avg_x": 61.7,
+              "def_avg_y": 34.4,
+              "low_sample_def": false,
+              "delta_x_phase": 0.1,
+              "delta_y_phase": -1.7,
+              "degree": 9,
+              "weighted_degree": 118,
+              "betweenness": 0.03,
+              "closeness": 0.909,
+              "clustering": 0.806,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 6754,
+              "name": "David López Silva",
+              "jersey": 19,
+              "position": "Right Center Midfield",
+              "line": "mid",
+              "avg_x": 64.6,
+              "avg_y": 45.7,
+              "median_x": 63.9,
+              "median_y": 49.8,
+              "std_x": 11.5,
+              "std_y": 16.4,
+              "centroid_alert": false,
+              "passes_completed": 40,
+              "progressive_passes": 2,
+              "xt_added": 0.0274,
+              "def_actions": 27,
+              "def_avg_x": 65.2,
+              "def_avg_y": 50.7,
+              "low_sample_def": false,
+              "delta_x_phase": -0.6,
+              "delta_y_phase": -5.0,
+              "degree": 9,
+              "weighted_degree": 77,
+              "betweenness": 0.03,
+              "closeness": 0.909,
+              "clustering": 0.806,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 7025,
+              "name": "Marek Hamšík",
+              "jersey": 17,
+              "position": "Left Center Midfield",
+              "line": "mid",
+              "avg_x": 66.3,
+              "avg_y": 20.9,
+              "median_x": 65.3,
+              "median_y": 19.4,
+              "std_x": 15.4,
+              "std_y": 13.3,
+              "centroid_alert": false,
+              "passes_completed": 25,
+              "progressive_passes": 0,
+              "xt_added": 0.0169,
+              "def_actions": 17,
+              "def_avg_x": 67.8,
+              "def_avg_y": 25.9,
+              "low_sample_def": false,
+              "delta_x_phase": -1.5,
+              "delta_y_phase": -5.0,
+              "degree": 7,
+              "weighted_degree": 51,
+              "betweenness": 0.004,
+              "closeness": 0.769,
+              "clustering": 0.952,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 7029,
+              "name": "José María Callejón Bueno",
+              "jersey": 7,
+              "position": "Right Wing",
+              "line": "att",
+              "avg_x": 72.8,
+              "avg_y": 50.6,
+              "median_x": 72.8,
+              "median_y": 51.9,
+              "std_x": 17.6,
+              "std_y": 19.7,
+              "centroid_alert": true,
+              "passes_completed": 27,
+              "progressive_passes": 1,
+              "xt_added": 0.0299,
+              "def_actions": 13,
+              "def_avg_x": 81.3,
+              "def_avg_y": 64.1,
+              "low_sample_def": false,
+              "delta_x_phase": -8.5,
+              "delta_y_phase": -13.5,
+              "degree": 7,
+              "weighted_degree": 56,
+              "betweenness": 0.008,
+              "closeness": 0.769,
+              "clustering": 0.905,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 5497,
+              "name": "Gonzalo Gerardo Higuaín",
+              "jersey": 9,
+              "position": "Center Forward",
+              "line": "att",
+              "avg_x": 79.4,
+              "avg_y": 39.8,
+              "median_x": 80.4,
+              "median_y": 40.4,
+              "std_x": 16.0,
+              "std_y": 14.6,
+              "centroid_alert": false,
+              "passes_completed": 11,
+              "progressive_passes": 1,
+              "xt_added": 0.0415,
+              "def_actions": 9,
+              "def_avg_x": 94.5,
+              "def_avg_y": 36.1,
+              "low_sample_def": false,
+              "delta_x_phase": -15.1,
+              "delta_y_phase": 3.7,
+              "degree": 6,
+              "weighted_degree": 31,
+              "betweenness": 0.004,
+              "closeness": 0.714,
+              "clustering": 0.933,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 7037,
+              "name": "Lorenzo Insigne",
+              "jersey": 24,
+              "position": "Left Wing",
+              "line": "att",
+              "avg_x": 81.8,
+              "avg_y": 15.6,
+              "median_x": 78.4,
+              "median_y": 13.3,
+              "std_x": 14.6,
+              "std_y": 10.8,
+              "centroid_alert": false,
+              "passes_completed": 36,
+              "progressive_passes": 3,
+              "xt_added": 0.1477,
+              "def_actions": 17,
+              "def_avg_x": 73.4,
+              "def_avg_y": 13.0,
+              "low_sample_def": false,
+              "delta_x_phase": 8.4,
+              "delta_y_phase": 2.6,
+              "degree": 8,
+              "weighted_degree": 77,
+              "betweenness": 0.016,
+              "closeness": 0.833,
+              "clustering": 0.857,
+              "is_forward_outlier": true
+            }
+          ],
+          "edges": [
+            {
+              "from": 5675,
+              "to": 8876,
+              "count": 36,
+              "progressive_count": 1,
+              "xt_gain": 0.0218
+            },
+            {
+              "from": 7037,
+              "to": 8876,
+              "count": 21,
+              "progressive_count": 1,
+              "xt_gain": 0.0479
+            },
+            {
+              "from": 5675,
+              "to": 7030,
+              "count": 20,
+              "progressive_count": 0,
+              "xt_gain": 0.0167
+            },
+            {
+              "from": 7030,
+              "to": 7031,
+              "count": 18,
+              "progressive_count": 0,
+              "xt_gain": 0.0115
+            },
+            {
+              "from": 7037,
+              "to": 8194,
+              "count": 18,
+              "progressive_count": 3,
+              "xt_gain": 0.0408
+            },
+            {
+              "from": 8194,
+              "to": 8876,
+              "count": 18,
+              "progressive_count": 0,
+              "xt_gain": 0.012
+            },
+            {
+              "from": 7025,
+              "to": 8194,
+              "count": 16,
+              "progressive_count": 0,
+              "xt_gain": 0.0279
+            },
+            {
+              "from": 7029,
+              "to": 7031,
+              "count": 16,
+              "progressive_count": 1,
+              "xt_gain": 0.2702
+            },
+            {
+              "from": 6754,
+              "to": 7030,
+              "count": 15,
+              "progressive_count": 0,
+              "xt_gain": 0.0193
+            },
+            {
+              "from": 7030,
+              "to": 8876,
+              "count": 14,
+              "progressive_count": 0,
+              "xt_gain": 0.004
+            },
+            {
+              "from": 5675,
+              "to": 6754,
+              "count": 13,
+              "progressive_count": 1,
+              "xt_gain": 0.0168
+            },
+            {
+              "from": 5675,
+              "to": 8194,
+              "count": 13,
+              "progressive_count": 1,
+              "xt_gain": 0.0234
+            },
+            {
+              "from": 7030,
+              "to": 8194,
+              "count": 13,
+              "progressive_count": 0,
+              "xt_gain": 0.0155
+            },
+            {
+              "from": 6754,
+              "to": 7031,
+              "count": 12,
+              "progressive_count": 0,
+              "xt_gain": 0.0225
+            },
+            {
+              "from": 6754,
+              "to": 8194,
+              "count": 12,
+              "progressive_count": 0,
+              "xt_gain": 0.0094
+            },
+            {
+              "from": 5497,
+              "to": 7037,
+              "count": 10,
+              "progressive_count": 3,
+              "xt_gain": 0.0606
+            },
+            {
+              "from": 5675,
+              "to": 7037,
+              "count": 10,
+              "progressive_count": 3,
+              "xt_gain": 0.0223
+            },
+            {
+              "from": 7029,
+              "to": 7030,
+              "count": 10,
+              "progressive_count": 1,
+              "xt_gain": 0.014
+            },
+            {
+              "from": 7029,
+              "to": 8194,
+              "count": 10,
+              "progressive_count": 3,
+              "xt_gain": 0.0452
+            },
+            {
+              "from": 7031,
+              "to": 8194,
+              "count": 10,
+              "progressive_count": 0,
+              "xt_gain": 0.0066
+            },
+            {
+              "from": 6754,
+              "to": 7029,
+              "count": 9,
+              "progressive_count": 0,
+              "xt_gain": 0.0002
+            },
+            {
+              "from": 5497,
+              "to": 8194,
+              "count": 8,
+              "progressive_count": 5,
+              "xt_gain": 0.0839
+            },
+            {
+              "from": 5675,
+              "to": 7025,
+              "count": 8,
+              "progressive_count": 0,
+              "xt_gain": 0.0082
+            },
+            {
+              "from": 7025,
+              "to": 7037,
+              "count": 7,
+              "progressive_count": 1,
+              "xt_gain": 0.1034
+            },
+            {
+              "from": 6754,
+              "to": 7025,
+              "count": 6,
+              "progressive_count": 0,
+              "xt_gain": 0.0031
+            },
+            {
+              "from": 7025,
+              "to": 8876,
+              "count": 6,
+              "progressive_count": 0,
+              "xt_gain": 0.009
+            },
+            {
+              "from": 7025,
+              "to": 7030,
+              "count": 5,
+              "progressive_count": 0,
+              "xt_gain": 0.0016
+            },
+            {
+              "from": 7029,
+              "to": 7037,
+              "count": 5,
+              "progressive_count": 1,
+              "xt_gain": 0.0045
+            },
+            {
+              "from": 5497,
+              "to": 6754,
+              "count": 4,
+              "progressive_count": 2,
+              "xt_gain": 0.0221
+            },
+            {
+              "from": 5675,
+              "to": 7031,
+              "count": 4,
+              "progressive_count": 0,
+              "xt_gain": 0.0005
+            },
+            {
+              "from": 7028,
+              "to": 7030,
+              "count": 4,
+              "progressive_count": 0,
+              "xt_gain": 0.0005
+            },
+            {
+              "from": 7028,
+              "to": 7031,
+              "count": 4,
+              "progressive_count": 2,
+              "xt_gain": 0.0037
+            },
+            {
+              "from": 5497,
+              "to": 5675,
+              "count": 3,
+              "progressive_count": 1,
+              "xt_gain": 0.0508
+            },
+            {
+              "from": 5497,
+              "to": 7030,
+              "count": 3,
+              "progressive_count": 1,
+              "xt_gain": 0.0042
+            },
+            {
+              "from": 5497,
+              "to": 7031,
+              "count": 3,
+              "progressive_count": 0,
+              "xt_gain": 0.0531
+            },
+            {
+              "from": 5675,
+              "to": 7029,
+              "count": 3,
+              "progressive_count": 0,
+              "xt_gain": 0.0026
+            },
+            {
+              "from": 6754,
+              "to": 7037,
+              "count": 3,
+              "progressive_count": 0,
+              "xt_gain": 0.0029
+            },
+            {
+              "from": 6754,
+              "to": 8876,
+              "count": 3,
+              "progressive_count": 0,
+              "xt_gain": 0.0051
+            },
+            {
+              "from": 7025,
+              "to": 7029,
+              "count": 3,
+              "progressive_count": 0,
+              "xt_gain": 0.0135
+            },
+            {
+              "from": 7030,
+              "to": 7037,
+              "count": 3,
+              "progressive_count": 0,
+              "xt_gain": 0.0096
+            }
+          ]
+        }
+      },
+      {
+        "id": "frosinone",
+        "entity": "frosinone",
+        "label": "Frosinone (4-3-3 · Bloque bajo exterior)",
+        "match_label": "Sampdoria 2-0 Frosinone · 2016-02-28 · match_id 3879763",
+        "match_id": 3879763,
+        "match_date": "2016-02-28",
+        "data": {
+          "formation_sheet": "4-3-3",
+          "window_minutes": "0-67",
+          "score_in_window": "1-0",
+          "open_play_passes": 144,
+          "defensive_actions_count": 173,
+          "central_lane_pct": 41.0,
+          "wide_lane_pct": 59.0,
+          "avg_possession_height_x": 53.2,
+          "avg_defensive_height_x": 41.9,
+          "defensive_line_x": 46.5,
+          "midfield_line_x": 55.5,
+          "attack_line_x": 75.5,
+          "gap_def_mid": 9.0,
+          "gap_mid_att": 20.0,
+          "vertical_compactness_x": 48.9,
+          "vertical_compactness_trimmed_x": 35.4,
+          "horizontal_spread_y": 54.2,
+          "vertical_compactness_def_x": 54.4,
+          "horizontal_spread_def_y": 50.2,
+          "fullback_asymmetry_x": -2.7,
+          "centroid_offset_y": -2.6,
+          "final_third_by_lane": {
+            "left_wide": 10,
+            "left_hs": 6,
+            "center": 3,
+            "right_hs": 5,
+            "right_wide": 15
+          },
+          "convex_hull_possession": {
+            "area_yd2": 1825.2,
+            "polygon": [
+              {
+                "x": 36.6,
+                "y": 14.6
+              },
+              {
+                "x": 55.1,
+                "y": 13.5
+              },
+              {
+                "x": 85.5,
+                "y": 23.6
+              },
+              {
+                "x": 72.0,
+                "y": 62.8
+              },
+              {
+                "x": 69.3,
+                "y": 67.7
+              },
+              {
+                "x": 52.4,
+                "y": 65.8
+              },
+              {
+                "x": 42.0,
+                "y": 48.1
+              }
+            ]
+          },
+          "convex_hull_defense": {
+            "area_yd2": 1587.2,
+            "polygon": [
+              {
+                "x": 16.0,
+                "y": 33.8
+              },
+              {
+                "x": 21.9,
+                "y": 14.4
+              },
+              {
+                "x": 65.5,
+                "y": 23.1
+              },
+              {
+                "x": 70.4,
+                "y": 33.7
+              },
+              {
+                "x": 47.1,
+                "y": 61.8
+              },
+              {
+                "x": 44.0,
+                "y": 64.6
+              }
+            ]
+          },
+          "nodes": [
+            {
+              "player_id": 32037,
+              "name": "Nicola Leali",
+              "jersey": 33,
+              "position": "Goalkeeper",
+              "line": "gk",
+              "avg_x": 14.7,
+              "avg_y": 39.8,
+              "median_x": 15.6,
+              "median_y": 41.4,
+              "std_x": 2.8,
+              "std_y": 5.4,
+              "centroid_alert": false,
+              "passes_completed": 5,
+              "progressive_passes": 0,
+              "xt_added": 0.0,
+              "def_actions": 0,
+              "def_avg_x": null,
+              "def_avg_y": null,
+              "low_sample_def": true,
+              "delta_x_phase": null,
+              "delta_y_phase": null,
+              "degree": 0,
+              "weighted_degree": 0,
+              "betweenness": 0.0,
+              "closeness": 0.0,
+              "clustering": 0.0,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 387847,
+              "name": "Leonardo Blanchard",
+              "jersey": 6,
+              "position": "Left Center Back",
+              "line": "def",
+              "avg_x": 36.6,
+              "avg_y": 14.6,
+              "median_x": 37.1,
+              "median_y": 12.5,
+              "std_x": 12.8,
+              "std_y": 7.9,
+              "centroid_alert": false,
+              "passes_completed": 23,
+              "progressive_passes": 4,
+              "xt_added": 0.0891,
+              "def_actions": 8,
+              "def_avg_x": 16.0,
+              "def_avg_y": 33.8,
+              "low_sample_def": false,
+              "delta_x_phase": 20.6,
+              "delta_y_phase": -19.2,
+              "degree": 5,
+              "weighted_degree": 29,
+              "betweenness": 0.05,
+              "closeness": 0.643,
+              "clustering": 0.6,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 8291,
+              "name": "Arlind Afrim Ajeti",
+              "jersey": 93,
+              "position": "Right Center Back",
+              "line": "def",
+              "avg_x": 42.0,
+              "avg_y": 48.1,
+              "median_x": 42.3,
+              "median_y": 54.8,
+              "std_x": 20.6,
+              "std_y": 16.1,
+              "centroid_alert": false,
+              "passes_completed": 9,
+              "progressive_passes": 0,
+              "xt_added": 0.0121,
+              "def_actions": 13,
+              "def_avg_x": 24.0,
+              "def_avg_y": 42.1,
+              "low_sample_def": false,
+              "delta_x_phase": 18.0,
+              "delta_y_phase": 6.0,
+              "degree": 2,
+              "weighted_degree": 8,
+              "betweenness": 0.0,
+              "closeness": 0.5,
+              "clustering": 1.0,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 386512,
+              "name": "Alessandro Frara",
+              "jersey": 7,
+              "position": "Left Center Midfield",
+              "line": "mid",
+              "avg_x": 44.0,
+              "avg_y": 16.5,
+              "median_x": 43.4,
+              "median_y": 15.1,
+              "std_x": 25.8,
+              "std_y": 12.9,
+              "centroid_alert": false,
+              "passes_completed": 9,
+              "progressive_passes": 1,
+              "xt_added": 0.0148,
+              "def_actions": 33,
+              "def_avg_x": 37.5,
+              "def_avg_y": 18.8,
+              "low_sample_def": false,
+              "delta_x_phase": 6.5,
+              "delta_y_phase": -2.3,
+              "degree": 3,
+              "weighted_degree": 15,
+              "betweenness": 0.0,
+              "closeness": 0.562,
+              "clustering": 1.0,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 20636,
+              "name": "Mirko Gori",
+              "jersey": 5,
+              "position": "Center Defensive Midfield",
+              "line": "mid",
+              "avg_x": 50.4,
+              "avg_y": 31.7,
+              "median_x": 48.8,
+              "median_y": 25.5,
+              "std_x": 16.7,
+              "std_y": 20.1,
+              "centroid_alert": true,
+              "passes_completed": 26,
+              "progressive_passes": 2,
+              "xt_added": 0.0669,
+              "def_actions": 31,
+              "def_avg_x": 39.0,
+              "def_avg_y": 37.6,
+              "low_sample_def": false,
+              "delta_x_phase": 11.4,
+              "delta_y_phase": -5.9,
+              "degree": 7,
+              "weighted_degree": 46,
+              "betweenness": 0.287,
+              "closeness": 0.818,
+              "clustering": 0.381,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 7462,
+              "name": "Aleandro Rosi",
+              "jersey": 28,
+              "position": "Right Back",
+              "line": "def",
+              "avg_x": 52.4,
+              "avg_y": 65.8,
+              "median_x": 54.3,
+              "median_y": 65.1,
+              "std_x": 25.9,
+              "std_y": 9.8,
+              "centroid_alert": false,
+              "passes_completed": 17,
+              "progressive_passes": 0,
+              "xt_added": 0.0272,
+              "def_actions": 20,
+              "def_avg_x": 47.1,
+              "def_avg_y": 61.8,
+              "low_sample_def": false,
+              "delta_x_phase": 5.3,
+              "delta_y_phase": 4.0,
+              "degree": 3,
+              "weighted_degree": 27,
+              "betweenness": 0.046,
+              "closeness": 0.6,
+              "clustering": 0.667,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 8661,
+              "name": "Daniel Pavlovic",
+              "jersey": 20,
+              "position": "Left Back",
+              "line": "def",
+              "avg_x": 55.1,
+              "avg_y": 13.5,
+              "median_x": 51.1,
+              "median_y": 6.5,
+              "std_x": 26.6,
+              "std_y": 13.3,
+              "centroid_alert": false,
+              "passes_completed": 18,
+              "progressive_passes": 6,
+              "xt_added": 0.2168,
+              "def_actions": 14,
+              "def_avg_x": 21.9,
+              "def_avg_y": 14.4,
+              "low_sample_def": false,
+              "delta_x_phase": 33.2,
+              "delta_y_phase": -0.9,
+              "degree": 5,
+              "weighted_degree": 32,
+              "betweenness": 0.057,
+              "closeness": 0.643,
+              "clustering": 0.6,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 9898,
+              "name": "Aleksandar Tonev",
+              "jersey": 19,
+              "position": "Right Wing",
+              "line": "att",
+              "avg_x": 69.3,
+              "avg_y": 67.7,
+              "median_x": 88.3,
+              "median_y": 68.7,
+              "std_x": 29.9,
+              "std_y": 6.5,
+              "centroid_alert": false,
+              "passes_completed": 5,
+              "progressive_passes": 0,
+              "xt_added": 0.0102,
+              "def_actions": 9,
+              "def_avg_x": 44.0,
+              "def_avg_y": 64.6,
+              "low_sample_def": false,
+              "delta_x_phase": 25.3,
+              "delta_y_phase": 3.1,
+              "degree": 2,
+              "weighted_degree": 11,
+              "betweenness": 0.0,
+              "closeness": 0.45,
+              "clustering": 1.0,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 13613,
+              "name": "Daniel Ciofani",
+              "jersey": 9,
+              "position": "Center Forward",
+              "line": "att",
+              "avg_x": 71.7,
+              "avg_y": 29.4,
+              "median_x": 74.3,
+              "median_y": 23.4,
+              "std_x": 18.1,
+              "std_y": 17.7,
+              "centroid_alert": false,
+              "passes_completed": 7,
+              "progressive_passes": 0,
+              "xt_added": 0.0079,
+              "def_actions": 10,
+              "def_avg_x": 70.4,
+              "def_avg_y": 33.7,
+              "low_sample_def": false,
+              "delta_x_phase": 1.3,
+              "delta_y_phase": -4.3,
+              "degree": 3,
+              "weighted_degree": 13,
+              "betweenness": 0.013,
+              "closeness": 0.562,
+              "clustering": 0.667,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 23349,
+              "name": "Paolo Sammarco",
+              "jersey": 21,
+              "position": "Right Center Midfield",
+              "line": "mid",
+              "avg_x": 72.0,
+              "avg_y": 62.8,
+              "median_x": 78.8,
+              "median_y": 69.7,
+              "std_x": 24.1,
+              "std_y": 14.2,
+              "centroid_alert": false,
+              "passes_completed": 16,
+              "progressive_passes": 7,
+              "xt_added": 0.1619,
+              "def_actions": 24,
+              "def_avg_x": 54.0,
+              "def_avg_y": 47.8,
+              "low_sample_def": false,
+              "delta_x_phase": 18.0,
+              "delta_y_phase": 15.0,
+              "degree": 5,
+              "weighted_degree": 31,
+              "betweenness": 0.154,
+              "closeness": 0.692,
+              "clustering": 0.4,
+              "is_forward_outlier": false
+            },
+            {
+              "player_id": 24235,
+              "name": "Federico Dionisi",
+              "jersey": 18,
+              "position": "Left Wing",
+              "line": "att",
+              "avg_x": 85.5,
+              "avg_y": 23.6,
+              "median_x": 93.1,
+              "median_y": 15.4,
+              "std_x": 25.5,
+              "std_y": 21.5,
+              "centroid_alert": false,
+              "passes_completed": 9,
+              "progressive_passes": 1,
+              "xt_added": 0.0666,
+              "def_actions": 11,
+              "def_avg_x": 65.5,
+              "def_avg_y": 23.1,
+              "low_sample_def": false,
+              "delta_x_phase": 20.0,
+              "delta_y_phase": 0.5,
+              "degree": 5,
+              "weighted_degree": 24,
+              "betweenness": 0.059,
+              "closeness": 0.692,
+              "clustering": 0.6,
+              "is_forward_outlier": true
+            }
+          ],
+          "edges": [
+            {
+              "from": 7462,
+              "to": 20636,
+              "count": 11,
+              "progressive_count": 1,
+              "xt_gain": 0.0459
+            },
+            {
+              "from": 7462,
+              "to": 23349,
+              "count": 11,
+              "progressive_count": 1,
+              "xt_gain": 0.0333
+            },
+            {
+              "from": 8661,
+              "to": 20636,
+              "count": 9,
+              "progressive_count": 0,
+              "xt_gain": 0.0037
+            },
+            {
+              "from": 20636,
+              "to": 387847,
+              "count": 9,
+              "progressive_count": 0,
+              "xt_gain": 0.0041
+            },
+            {
+              "from": 8661,
+              "to": 387847,
+              "count": 7,
+              "progressive_count": 1,
+              "xt_gain": 0.0357
+            },
+            {
+              "from": 8661,
+              "to": 24235,
+              "count": 6,
+              "progressive_count": 2,
+              "xt_gain": 0.0298
+            },
+            {
+              "from": 8661,
+              "to": 386512,
+              "count": 6,
+              "progressive_count": 0,
+              "xt_gain": 0.0093
+            },
+            {
+              "from": 9898,
+              "to": 23349,
+              "count": 6,
+              "progressive_count": 1,
+              "xt_gain": 0.0288
+            },
+            {
+              "from": 13613,
+              "to": 24235,
+              "count": 6,
+              "progressive_count": 0,
+              "xt_gain": 0.0003
+            },
+            {
+              "from": 20636,
+              "to": 23349,
+              "count": 6,
+              "progressive_count": 0,
+              "xt_gain": 0.0077
+            },
+            {
+              "from": 386512,
+              "to": 387847,
+              "count": 6,
+              "progressive_count": 0,
+              "xt_gain": 0.011
+            },
+            {
+              "from": 7462,
+              "to": 9898,
+              "count": 5,
+              "progressive_count": 0,
+              "xt_gain": 0.0159
+            },
+            {
+              "from": 23349,
+              "to": 24235,
+              "count": 5,
+              "progressive_count": 4,
+              "xt_gain": 0.1056
+            },
+            {
+              "from": 8291,
+              "to": 20636,
+              "count": 4,
+              "progressive_count": 0,
+              "xt_gain": 0.0017
+            },
+            {
+              "from": 8291,
+              "to": 387847,
+              "count": 4,
+              "progressive_count": 0,
+              "xt_gain": 0.0036
+            },
+            {
+              "from": 8661,
+              "to": 13613,
+              "count": 4,
+              "progressive_count": 3,
+              "xt_gain": 0.1713
+            },
+            {
+              "from": 20636,
+              "to": 24235,
+              "count": 4,
+              "progressive_count": 1,
+              "xt_gain": 0.0182
+            },
+            {
+              "from": 13613,
+              "to": 23349,
+              "count": 3,
+              "progressive_count": 1,
+              "xt_gain": 0.0085
+            },
+            {
+              "from": 20636,
+              "to": 386512,
+              "count": 3,
+              "progressive_count": 0,
+              "xt_gain": 0.0
+            },
+            {
+              "from": 24235,
+              "to": 387847,
+              "count": 3,
+              "progressive_count": 1,
+              "xt_gain": 0.0099
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

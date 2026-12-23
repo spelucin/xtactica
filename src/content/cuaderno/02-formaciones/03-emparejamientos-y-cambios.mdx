@@ -1,0 +1,168 @@
+---
+chapterNumber: 2
+chapterCode: "02"
+chapterTitle: "Formaciones y estructura colectiva"
+sheetOrder: "2.3"
+title: "Emparejamientos, asimetrías y Tactical Shifts"
+summary: "Cómo interactúan dos estructuras enfrentadas sobre 120×80, cuantificación de asimetrías deliberadas y evaluación de un Tactical Shift real en Copa América 2024."
+metrics:
+  - "Emparejamiento en espejo"
+  - "Asimetría lateral"
+  - "Tactical Shift"
+  - "Game State"
+  - "Coordenadas invertidas"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Copa América 2024"
+    detail: "Peru 0-1 Canada (2024-06-25, match_id 3939978): Tactical Shift exacto de Canadá al minuto 45' (4-2-3-1 → 3-4-2-1) frente al 3-5-2 de Perú en 120×80."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "data"
+    label: "StatsBomb Open Data Specification (v4.0)"
+    detail: "Evento Tactical Shift, segmentación estricta Pre-Shift / Post-Shift e inversión de coordenadas rivales (120−x, 80−y)."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Bauer, Anzer & Shaw (2023) — Journal of Sports Analytics, 9(1)"
+    detail: "«Putting team formations in association football into context»: eficacia relativa de formaciones defensivas frente a estructuras ofensivas rivales y efecto del marcador."
+  - type: "theory"
+    label: "American Soccer Analysis"
+    detail: "Documentación empírica del sesgo de estado del marcador (Game State) sobre altura de bloque, volumen de pases y perfil de riesgo."
+  - type: "theory"
+    label: "René Marić (Spielverlagerung) · The Coaches' Voice · Total Football Analysis"
+    detail: "Teoría de emparejamientos en espejo, hombre libre (+1) en salida, asimetrías de laterales y ajustes intra-partido."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { MatchupOverlay } from '../../../components/interactive/MatchupOverlay';
+
+<AnalystQuestion>
+  Una formación no existe en el vacío: el mismo <code>4-2-3-1</code> encuentra autopistas interiores
+  contra un rival y se atasca por completo contra otro. Además, los entrenadores alteran su dibujo a
+  mitad del partido en respuesta al marcador o al emparejamiento rival. ¿Cómo interactúan dos
+  estructuras enfrentadas sobre la misma cancha <code>120×80</code>, cómo medimos las asimetrías
+  deliberadas y cómo aislamos un <code>Tactical Shift</code> real sin contaminar el análisis con el
+  estado del marcador?
+</AnalystQuestion>
+
+## Emparejamientos en espejo vs. desajustes estructurales
+
+Cada cruce entre dos sistemas determina automáticamente **dónde aparece el hombre libre (`+1`)** y
+quién debe saltar fuera de su zona para corregirlo:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Cruce 01 · 1v1 global" title="Emparejamiento en espejo">
+    Cuando ambos coinciden (p. ej. <code>3-4-2-1</code> vs. <code>3-4-2-1</code> o{' '}
+    <code>4-3-3</code> vs. <code>4-3-3</code>), aparecen duelos 1v1 en casi todo el campo. La
+    ventaja pasa a depender de <strong>rotaciones posicionales</strong>, calidad en duelos o el
+    arquero sumándose en salida para fabricar el <code>+1</code>.
+  </EditorialCard>
+  <EditorialCard kicker="Cruce 02 · 4 vs. 3" title="Línea de 4 contra Línea de 3" tone="green">
+    Presionar una salida de tres centrales con dos puntas (<code>4-4-2</code>) deja inferioridad
+    2v3 y obliga a saltar a un volante exterior, liberando al carrilero rival. Presionar con
+    tridente (<code>4-3-3</code>) iguala 3v3 atrás pero deja mano a mano la última línea.
+  </EditorialCard>
+  <EditorialCard kicker="Cruce 03 · Centro" title="Desequilibrios en mediocampo">
+    Un triángulo interior (<code>4-3-3</code>) frente a un doble pivote plano (<code>4-4-2</code>)
+    genera superioridad 3v2 por dentro salvo que un delantero rival baje sobre el pivote o un
+    central salte a perseguir entre líneas.
+  </EditorialCard>
+</EditorialDeck>
+
+## Asimetrías deliberadas y medición en 120×80
+
+Los equipos rara vez son simétricos respecto al eje central ($y = 40$). Una asimetría planificada
+busca potenciar el perfil individual de la plantilla o atacar la banda más vulnerable del rival. En
+`120×80`, la asimetría se resume mediante dos indicadores directos:
+
+$$
+\text{Asimetría lateral de laterales} = \bar{x}_{\text{LD}} - \bar{x}_{\text{LI}}, \qquad \text{Desplazamiento del centroide} = \bar{y}_{\text{equipo}} - 40
+$$
+
+<div class="xt-formula-key">
+  <span><strong>$\bar{x}_{\text{LD}}, \bar{x}_{\text{LI}}$:</strong> altura media en juego abierto del lateral o carrilero derecho e izquierdo (cuando $|\bar{x}_{\text{LD}} - \bar{x}_{\text{LI}}| \ge 12\text{ yd}$, suele reflejar conversión asimétrica donde uno cierra como tercer central y el opuesto ataca como extremo).</span>
+  <span><strong>$\bar{y}_{\text{equipo}} - 40$:</strong> sesgo lateral del bloque respecto al centro de la cancha (valores positivos cargan la banda derecha; negativos cargan la banda izquierda).</span>
+</div>
+
+## `Tactical Shifts` intra-partido y evidencia empírica
+
+Los cambios estructurales durante el partido responden a dos motores: **corrección táctica**
+(emparejar a un hombre libre rival que progresaba sin oposición) o **gestión del marcador** (pasar
+de línea de cuatro a línea de cinco al proteger una ventaja, o sumar un segundo punta al ir por
+debajo). **Bauer, Anzer y Shaw (2023)** evaluaron en la Bundesliga qué dibujos defensivos
+neutralizaban mejor cada estructura ofensiva rival por fase, confirmando que el rendimiento de una
+formación depende siempre de la interacción de ambas geometrías y del estado del marcador
+(*Game State*).
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Sesgo de estado del marcador (<em>Game State</em>):</strong> un equipo que se pone{' '}
+      <code>2-0</code> en el minuto 20 suele retrasar su altura media entre 10 y 15 yardas frente a
+      un <code>0-0</code>. Evaluar un <code>5-4-1</code> o un <code>3-4-2-1</code> sin registrar el
+      marcador atribuye a la táctica lo que fue conservación de ventaja. <em>Mitigación:</em>{' '}
+      mostrar siempre <code>score_in_window</code> y minutos exactos en cada tramo.
+    </li>
+    <li>
+      <strong>Promediar a través de un <code>Tactical Shift</code>:</strong> agregar eventos antes y
+      después de un cambio de dibujo construye un mapa fantasma donde ningún jugador estuvo parado
+      en realidad. <em>Mitigación:</em> cortar estrictamente en <strong>Ventana Pre-Shift</strong> y{' '}
+      <strong>Ventana Post-Shift</strong> (exigiendo al menos 20 minutos limpios por tramo).
+    </li>
+    <li>
+      <strong>Confundir asimetría propia con empuje rival:</strong> si el rival vuelca el 65% de sus
+      ataques por tu costado izquierdo, tu lateral izquierdo defenderá más hundido aunque tu plan
+      original fuera simétrico. <em>Mitigación:</em> superponer siempre ambas estructuras sobre el
+      mismo campo, invirtiendo al rival mediante $(120 - x,\; 80 - y)$.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: Copa América 2024 (`Peru 0-1 Canada`, Shift en min 45')
+
+En <EntityMark id="peru" strong /> `0-1` <EntityMark id="canada" strong /> (`2024-06-25`,
+`match_id 3939978`), StatsBomb registra un **`Tactical Shift` exacto en el minuto `45'`** cuando
+<EntityMark id="canada" strong /> abandonó el `4-2-3-1` de la primera parte para emparejar en espejo
+con un **`3-4-2-1`** frente al `3-5-2` de <EntityMark id="peru" strong />:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Ventana 1 · Pre-Shift (0–45')" meta="Marcador 0-0 · 4-2-3-1 vs. 3-5-2" title="Asimetría izquierda y partido parejo">
+    <EntityMark slot="mark" id="canada" showLabel={false} />
+    Canadá (<code>126</code> pases abiertos) acusa asimetría entre laterales (derecho menos
+    izquierdo: <code>x_LD − x_LI = −12.1 yd</code>, centroide <code>+4.1 yd</code>) y suma{' '}
+    <strong>34</strong> entradas al tercio final, mientras Perú (<code>3-5-2</code>,{' '}
+    <code>120</code> pases) responde con <strong>29</strong> entradas y altura ofensiva de{' '}
+    <code>x = 54.1</code>.
+  </EditorialCard>
+  <EditorialCard kicker="Ventana 2 · Post-Shift (45–90')" meta="Marcador 0-1 · 3-4-2-1 vs. 3-5-2" title="Espejo de 3 centrales y salto territorial" tone="green">
+    <EntityMark slot="mark" id="canada" showLabel={false} />
+    Al pasar a <strong><code>3-4-2-1</code></strong> (<code>147</code> pases),{' '}
+    <strong>Alphonso Davies</strong> pasa a carrilero (<code>93.0 → 62.9</code>,{' '}
+    <code>−30.1 yd</code>), <strong>Bombito</strong> centra como líbero (<code>−10.5 yd</code>) y{' '}
+    <strong>Johnston</strong> cierra de central derecho (<code>−7.0 yd</code>). Canadá comprime su
+    bloque (<code>53.6 → 43.0 yd</code>), reduce su Convex Hull (<code>2,424 → 1,596 yd²</code>) y
+    sube a <strong>48</strong> entradas al tercio final mientras Perú cae a <strong>17</strong>{' '}
+    (tramo condicionado además por la expulsión y el gol del <code>0-1</code>).
+  </EditorialCard>
+</EditorialDeck>
+
+<FigureFrame
+  figureNumber="Figura 2.3"
+  caption="Superposición directa de Canadá (verde, ataca →) frente a Perú invertido en (120−x, 80−y) (rojo, ataca ←) antes y después del Tactical Shift del minuto 45' en Copa América 2024."
+  source="StatsBomb Open Data · Copa América 2024 · 2024-06-25 · match_id 3939978"
+>
+  <MatchupOverlay client:load />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  Cuando preparas un partido para un cuerpo técnico, nunca presentes la formación rival aislada
+  sobre una pizarra vacía: dibuja siempre <strong>tu estructura superpuesta sobre la suya</strong>{' '}
+  para señalar dónde aparece el hombre libre en salida y qué banda queda en inferioridad numérica.
+  Además, documenta siempre el <strong>plan B de marcador</strong> del entrenador rival: saber si
+  pasa a línea de tres/cinco al descanso o al minuto 70 permite ensayar de antemano cómo atacar esa
+  línea extra.
+</DressingRoomTakeaway>

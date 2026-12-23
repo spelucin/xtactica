@@ -1,0 +1,207 @@
+---
+chapterNumber: 2
+chapterCode: "02"
+chapterTitle: "Formaciones y estructura colectiva"
+sheetOrder: "2.2"
+title: "Mutación dinámica: planeada vs. formas con y sin balón"
+summary: "Evidencia empírica de la doble estructura ofensiva/defensiva, rest defense, ocupación de los 5 carriles y contraste medido en Bundesliga 2023/24."
+metrics:
+  - "In vs. Out of Possession"
+  - "Rest Defense"
+  - "3-2-5 / 5-4-1"
+  - "Desplazamiento Δx_fase"
+  - "n_def mínimo"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — 1. Bundesliga 2023/24"
+    detail: "Bayer Leverkusen 1-1 Borussia Dortmund (2023-12-03, match_id 3895158), ventana limpia 0–63' (marcador 0-1), pases en juego abierto vs. acciones defensivas en 120×80."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "data"
+    label: "StatsBomb Open Data Specification (v4.0)"
+    detail: "Ausencia de etiqueta nativa de formación defensiva; contraste mediante eventos Pass (juego abierto) frente a Pressure, Duel, Interception y Block."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Bialkowski et al. (2014) — IEEE ICDM"
+    detail: "«Large-Scale Analysis of Soccer Matches Using Spatiotemporal Tracking Data»: separación sistemática de estructura ofensiva y defensiva en 380 partidos."
+  - type: "theory"
+    label: "Shaw & Glickman (2019) — Barça Sports Analytics Summit"
+    detail: "«Dynamic analysis of team strategy in professional football»: agrupamiento jerárquico sobre ventanas separadas de posesión y no-posesión."
+  - type: "theory"
+    label: "Bauer, Anzer & Shaw (2023) — Journal of Sports Analytics, 9(1)"
+    detail: "«Putting team formations in association football into context»: cuantificación con tracking oficial de Bundesliga de salidas de tres y asimetrías desde líneas de cuatro."
+  - type: "theory"
+    label: "René Marić (Spielverlagerung) · Martí Perarnau (Herr Pep, La Metamorfosis)"
+    detail: "Teoría de Half-Spaces (2014), cuadrícula de 20 zonas y reglas geométricas de ocupación de los 5 carriles verticales."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { PhaseShapeToggle } from '../../../components/interactive/PhaseShapeToggle';
+
+<AnalystQuestion>
+  Si tomas la lista titular <code>Starting XI</code> de un equipo que anuncia <code>4-2-3-1</code> o{' '}
+  <code>4-3-3</code>, asumes implícitamente cuatro defensores, tres o cinco mediocampistas y un
+  tridente arriba durante los 90 minutos. ¿Cómo muta realmente un equipo entre su fase con balón y
+  su fase sin balón, qué evidencia empírica demuestra que esa doble estructura es la norma
+  profesional, y por qué el <em>event data</em> estándar oculta esa transformación si no se separa
+  por tipo de acción?
+</AnalystQuestion>
+
+## Evidencia empírica: la doble (y triple) vida estructural
+
+Que un equipo no ataca con el mismo dibujo con el que defiende no es un dogma de pizarra, sino un
+patrón medido sobre temporadas completas de *tracking*:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="IEEE ICDM · 2014" meta="380 partidos" title="Bialkowski et al.">
+    Demostraron sobre una temporada completa de élite que la distribución espacial real de cada
+    equipo se escinde sistemáticamente en una <strong>formación en posesión</strong> y una{' '}
+    <strong>formación sin balón</strong>, moduladas incluso por la localía.
+  </EditorialCard>
+  <EditorialCard kicker="Barça Analytics · 2019" meta="Clustering por fase" title="Shaw y Glickman">
+    Aplicaron agrupamiento jerárquico sobre ventanas separadas de posesión y no-posesión, probando
+    que emparejar dos dibujos distintos es la norma y que las mutaciones ocurren sin sustituciones.
+  </EditorialCard>
+  <EditorialCard kicker="JSA vol. 9 · 2023" meta="Tracking Bundesliga" title="Bauer, Anzer y Shaw">
+    Contrastaron varias temporadas oficiales de Bundesliga frente a la planilla previa,
+    cuantificando la frecuencia real de salidas de tres y asimetrías desde líneas nominales de
+    cuatro.
+  </EditorialCard>
+</EditorialDeck>
+
+A estas dos fases se suma una tercera geometría crítica: la **estructura de vigilancia ofensiva
+(*rest defense*)**, es decir, los jugadores que permanecen detrás de la línea del balón mientras el
+equipo ataca (habitualmente `3+2` o `2+3`) para frenar contraataques inmediatos tras pérdida.
+
+## Mecanismos de transformación y conexión con los 5 carriles
+
+La razón geométrica detrás de casi todas las mutaciones ofensivas modernas conecta directamente con
+los **5 carriles verticales** del Capítulo 1 ($y \in [0, 18]$, $[18, 30]$, $[30, 50]$, $[50, 62]$ y
+$[62, 80]$ en `120×80`). Para desarmar una defensa de cuatro en bloque medio, los ataques
+posicionales buscan ocupar simultáneamente los 5 carriles en última línea (`3-2-5` o `2-3-5`),
+fijando horizontalmente en 5v4 a la zaga rival y aplicando las dos reglas de la cuadrícula de 20
+zonas documentadas por **Martí Perarnau** (*Herr Pep*, 2014): no situar más de dos jugadores en la
+misma línea horizontal ni más de tres en el mismo carril vertical.
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Planilla (<code>Starting XI</code>)</th>
+        <th>Forma habitual con balón</th>
+        <th>Forma habitual sin balón</th>
+        <th>Mecanismo táctico y referente real documentado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>4-3-3</code></td>
+        <td><code>3-2-5</code> o <code>2-3-5</code></td>
+        <td><code>4-5-1</code> o <code>4-4-2</code></td>
+        <td><EntityMark id="bayern-munich" strong /> de Guardiola (2013–2016) y <EntityMark id="manchester-city" strong /> (2022/23): un lateral se invierte al centro (Lahm/Alaba) o un central salta al doble pivote (John Stones) mientras ambos interiores ganan altura en los <em>half-spaces</em>.</td>
+      </tr>
+      <tr>
+        <td><code>4-2-3-1</code></td>
+        <td><code>3-2-5</code> (<em>Salida Lavolpiana</em>)</td>
+        <td><code>4-4-2</code> o <code>4-4-1-1</code></td>
+        <td>México de La Volpe (2005–2006) y <EntityMark id="bayern-munich" strong /> de Heynckes (2012/13): un pivote desciende entre centrales para proyectar laterales; sin balón, el mediapunta se empareja con el <code>9</code> o repliega en bloque medio-bajo.</td>
+      </tr>
+      <tr>
+        <td><code>3-4-2-1</code></td>
+        <td><code>3-2-5</code></td>
+        <td><code>5-4-1</code> o <code>5-2-3</code></td>
+        <td>Chelsea de Tuchel (2020/21) y <EntityMark id="bayer-leverkusen" strong /> de Xabi Alonso (2023/24): los carrileros fijan amplitud máxima ($y \lt 18$ y $y \gt 62$) en ataque y retroceden a línea de cinco en bloque bajo o saltan en presión tras pérdida.</td>
+      </tr>
+      <tr>
+        <td><code>4-4-2</code></td>
+        <td><code>3-2-5</code> asimétrico o <code>4-2-4</code></td>
+        <td><code>4-4-2</code> compacto</td>
+        <td>Atlético de Madrid de Simeone (2013–2016) y <EntityMark id="france" strong /> Mundial 2018: un volante externo se cierra hacia el pasillo interior (Koke/Matuidi), cediendo toda la banda a su lateral y generando una red asimétrica.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## El punto ciego del *event data*
+
+Según la **StatsBomb Open Data Specification (v4.0)**, el evento `Starting XI` guarda una sola
+formación inicial y el evento `Tactical Shift` solo aparece cuando el analista observador detecta un
+cambio deliberado y sostenido del entrenador. Ningún campo nativo etiqueta por separado la
+estructura con balón y la estructura sin balón. En *event data*, esa doble vida únicamente emerge al
+comparar **en la misma ventana limpia de minutos** las coordenadas medias de pases completados en
+juego abierto frente a las coordenadas medias de acciones defensivas (`Pressure`, `Duel`,
+`Interception` y `Block`).
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Mezclar fases en un mismo mapa:</strong> inferir cómo defendió un equipo a partir de
+      su red de pases oculta por completo los repliegues a <code>4-4-2</code> o línea de cinco,
+      porque los pases solo ocurren cuando el equipo tiene el balón. <em>Mitigación:</em> presentar
+      siempre en capas alternables o vectoriales la forma con balón (pases) y la forma sin balón
+      (acciones defensivas).
+    </li>
+    <li>
+      <strong>Contaminación de transiciones con ataque posicional:</strong> promediar posesiones
+      largas frente a bloque bajo junto con contragolpes a campo abierto difumina las posiciones
+      estructurales reales. <em>Mitigación:</em> separar pases tras recuperación inmediata de
+      posesiones estabilizadas cuando el volumen lo permite.
+    </li>
+    <li>
+      <strong>Sesgo de volumen en acciones defensivas:</strong> un delantero centro o un central muy
+      protegido puede registrar apenas 2 o 4 acciones defensivas en toda la ventana limpia; su
+      centroide defensivo $(\bar{x}_{\text{def}}, \bar{y}_{\text{def}})$ tiene varianza mucho mayor
+      que su centroide de pases. <em>Mitigación:</em> mostrar siempre el conteo $n_{\text{def}}$ en
+      el inspector y atenuar visualmente nodos con menos de 5 acciones defensivas.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: 1. Bundesliga 2023/24 (Bayer Leverkusen vs. Borussia Dortmund)
+
+En el cruce <EntityMark id="bayer-leverkusen" strong /> `1-1` <EntityMark id="borussia-dortmund" strong />
+(`2023-12-03`, `match_id 3895158`, ventana limpia `0–63'` con marcador `0-1`), la separación por
+fases sobre `120×80` expone dos modelos opuestos de mutación estructural:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="4-2-3-1 · Repliegue −15.3 yd" meta="155 pases · 185 acc. def." title="Borussia Dortmund" tone="red">
+    <EntityMark slot="mark" id="borussia-dortmund" showLabel={false} />
+    Con balón promedia <strong><code>x = 48.9</code></strong>, pero sin balón repliega todo su
+    bloque hasta <strong><code>x = 33.6</code></strong>. Los mayores vectores individuales:
+    <strong>Jamie Bynoe-Gittens</strong> (<code>69.1 → 33.4</code>,{' '}
+    <strong><code>Δx = +35.7 yd</code></strong>, 20 acc.), <strong>Marcel Sabitzer</strong> (
+    <code>+33.4 yd</code>), <strong>Julian Ryerson</strong> (<code>+30.4 yd</code>) y{' '}
+    <strong>Mats Hummels</strong> (<code>+27.3 yd</code>).
+  </EditorialCard>
+  <EditorialCard kicker="3-4-2-1 · Contrapresión alta" meta="395 pases · 130 acc. def." title="Bayer Leverkusen" tone="green">
+    <EntityMark slot="mark" id="bayer-leverkusen" showLabel={false} />
+    Al ir por debajo (<code>0-1</code>), sostiene una altura ofensiva de{' '}
+    <strong><code>x = 72.0</code></strong> y presiona aún más alto sin balón (
+    <strong><code>x = 72.8</code></strong>). Aun así, sus piezas de equilibrio y banda derecha sí
+    retroceden al perderla: <strong>Granit Xhaka</strong> (<code>70.6 → 44.9</code>,{' '}
+    <code>+25.7 yd</code>) y <strong>Jeremie Frimpong</strong> (<code>84.9 → 63.6</code>,{' '}
+    <code>+21.3 yd</code>).
+  </EditorialCard>
+</EditorialDeck>
+
+<FigureFrame
+  figureNumber="Figura 2.2"
+  caption="Vectores de mutación individual entre fase con balón (círculos, pases en juego abierto) y sin balón (rombos rojos, acciones defensivas) en Bayer Leverkusen vs. Borussia Dortmund (0–63', marcador 0-1)."
+  source="StatsBomb Open Data · 1. Bundesliga 2023/24 · 2023-12-03 · match_id 3895158"
+>
+  <PhaseShapeToggle client:load />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  El momento más rentable para atacar a un rival que muta de <code>4-2-3-1</code> o{' '}
+  <code>3-4-2-1</code> hacia <code>3-2-5</code> no es cuando ya está ordenado, sino en los{' '}
+  <strong>3 a 5 segundos en que deshace su forma tras perder el balón</strong>. Si el mapa de
+  vectores revela que un lateral o extremo rival ataca por encima de <code>x = 69–85</code> y debe
+  recorrer más de 25 yardas hacia atrás al perderla, el primer pase de transición debe castigar esa
+  espalda antes de que logre recomponer la línea defensiva.
+</DressingRoomTakeaway>

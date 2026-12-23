@@ -1,0 +1,185 @@
+---
+chapterNumber: 2
+chapterCode: "02"
+chapterTitle: "Formaciones y estructura colectiva"
+sheetOrder: "2.6"
+title: "La frontera con Tracking 25 Hz: detección automática de formaciones"
+summary: "Cómo el algoritmo húngaro (EM), el agrupamiento por distancia de Wasserstein y las CNN por fase reconstruyen la formación real sobre tracking 25 Hz sin atarse al dorsal."
+metrics:
+  - "Tracking 25 Hz"
+  - "Algoritmo húngaro (EM)"
+  - "Distancia de Wasserstein"
+  - "CNN por fase"
+  - "Hull instantáneo"
+sources:
+  - type: "data"
+    label: "Metrica Sports Open Tracking Data (Sample_Game_2 · 25 Hz)"
+    detail: "Ventana real del Periodo 1 (07:06–07:22, t = 426.2–442.0 s, frames 10655–11050, exportada a 5 Hz = 80 fotogramas) normalizada a StatsBomb 120×80 con permuta real entre dorsales #3 y #5."
+    url: "https://github.com/metrica-sports/sample-data"
+  - type: "theory"
+    label: "Bialkowski et al. (2014) — IEEE ICDM"
+    detail: "«Large-Scale Analysis of Soccer Matches Using Spatiotemporal Tracking Data»: formulación EM + algoritmo húngaro de asignación dinámica de roles sobre 380 partidos."
+  - type: "theory"
+    label: "Shaw & Glickman (2019) — Barça Sports Analytics Summit"
+    detail: "«Dynamic analysis of team strategy in professional football»: agrupamiento jerárquico mediante distancia de Wasserstein (Earth Mover's Distance) por fases."
+  - type: "theory"
+    label: "Bauer, Anzer & Shaw (2023) — Journal of Sports Analytics, 9(1)"
+    detail: "«Putting team formations in association football into context»: clasificación supervisada de formaciones con CNN en Bundesliga distinguiendo posesión, defensa y transiciones."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import { RoleAssignmentDemo } from '../../../components/interactive/RoleAssignmentDemo';
+
+<AnalystQuestion>
+  Incluso con redes de pases limpias y elipses de dispersión, el <em>event data</em> tiene un límite
+  físico infranqueable: solo registra dónde está el balón cuando ocurre un evento, no dónde están
+  los otros 21 jugadores cada 40 milisegundos. ¿Cómo detectan los clubes de élite y la literatura
+  científica la formación real a partir de datos de <em>tracking</em> a 25 Hz cuando los futbolistas
+  intercambian bandas y posiciones continuamente?
+</AnalystQuestion>
+
+## El problema del promedio por dorsal en datos de *tracking*
+
+Con *tracking* óptico de los 22 jugadores a $25\text{ Hz}$ (un fotograma cada $40\text{ ms}$), el
+primer impulso ingenuo es promediar las coordenadas $(x_i(t), y_i(t))$ de cada jugador $i$ por su
+número de camiseta. Ese método falla de inmediato en cuanto dos compañeros intercambian roles
+(por ejemplo, dos extremos que rotan de banda o un interior que cae a banda mientras el lateral se
+cierra por dentro): ambos promedios colapsan hacia el medio del campo y borran la amplitud real del
+equipo.
+
+## Tres generaciones de detección automática de formaciones
+
+La analítica científica ha resuelto el problema en tres saltos metodológicos consecutivos:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Gen. 01 · IEEE ICDM 2014" title="EM + algoritmo húngaro" tone="green">
+    <strong>Bialkowski et al.</strong> reemplazan dorsales fijos por una plantilla de 10 roles
+    relativos al centroide colectivo $\mu_1, \dots, \mu_{10}$. En cada fotograma, el algoritmo
+    húngaro halla la permutación óptima $\pi_t^*$ sin atarse a la camiseta.
+  </EditorialCard>
+  <EditorialCard kicker="Gen. 02 · Barça Analytics 2019" title="Distancia de Wasserstein">
+    <strong>Shaw y Glickman</strong> comparan plantillas relativas en ventanas separadas de posesión
+    y no-posesión mediante <em>Earth Mover&apos;s Distance</em>, descubriendo familias tácticas sin
+    imponer etiquetas previas.
+  </EditorialCard>
+  <EditorialCard kicker="Gen. 03 · JSA 2023" title="CNN por fase en Bundesliga">
+    <strong>Bauer, Anzer y Shaw</strong> entrenan redes convolucionales sobre tracking oficial de
+    Bundesliga para clasificar formaciones en ventanas cortas separando ataque, defensa y
+    transiciones.
+  </EditorialCard>
+</EditorialDeck>
+
+$$
+\pi_t^* = \arg\min_{\pi \in S_{10}} \sum_{r=1}^{10} \left\| \tilde{\mathbf{p}}_{\pi(r)}(t) - \boldsymbol{\mu}_r \right\|_2^2
+$$
+
+<div class="xt-formula-key">
+  <span><strong>$\tilde{\mathbf{p}}_i(t)$:</strong> posición relativa del jugador $i$ en el fotograma $t$ respecto al centroide colectivo del bloque (para que la plantilla no se distorsione cuando el equipo sube o baja por el campo).</span>
+  <span><strong>$\boldsymbol{\mu}_r$:</strong> centroide aprendido del rol táctico $r \in \{1, \dots, 10\}$; iterar entre asignar $\pi_t^*$ y actualizar $\boldsymbol{\mu}_r$ separa automáticamente los roles sin importar qué dorsal los ocupe en cada segundo.</span>
+</div>
+
+## Qué aporta el *tracking* frente al *event data*
+
+<div class="xt-table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Dimensión estructural</th>
+        <th>Con <em>Event Data</em> (StatsBomb 120×80)</th>
+        <th>Con <em>Tracking Data</em> (25 Hz)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Resolución temporal</strong></td>
+        <td>Solo cuando ocurre un evento con balón (≈ 1,500–2,500 filas/partido).</td>
+        <td>25 fotogramas por segundo de los 22 jugadores y el balón (≈ 135,000 filas/partido).</td>
+      </tr>
+      <tr>
+        <td><strong>Compacidad y Convex Hull</strong></td>
+        <td>Aproximación sobre centroides promedio en ventana limpia.</td>
+        <td>Compacidad instantánea $\Delta x(t)$, $\Delta y(t)$ y envolvente fotograma a fotograma.</td>
+      </tr>
+      <tr>
+        <td><strong>Rotaciones e intercambios</strong></td>
+        <td>Expuestos solo mediante dispersión $\sigma_x, \sigma_y$ y contraste media vs. mediana.</td>
+        <td>Resueltos fotograma a fotograma mediante asignación dinámica de roles (algoritmo húngaro).</td>
+      </tr>
+      <tr>
+        <td><strong>Vigilancia sin balón (<em>rest defense</em>)</strong></td>
+        <td>Invisible hasta que ocurre una acción defensiva o pérdida.</td>
+        <td>Observable en tiempo real en cada segundo de ataque organizado.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>No centrar respecto al centroide colectivo antes de asignar roles:</strong> aplicar
+      el algoritmo húngaro sobre coordenadas absolutas mezcla la altura del equipo (bloque alto vs.
+      bajo) con la forma relativa, distorsionando la plantilla de roles. <em>Mitigación:</em>{' '}
+      restar siempre el centroide instantáneo $(\bar{x}(t), \bar{y}(t))$ durante la asignación y
+      reproyectar a <code>120×80</code> para visualizar.
+    </li>
+    <li>
+      <strong>Confundir permuta posicional con cambio de formación:</strong> si los dorsales{' '}
+      <code>#3</code> y <code>#5</code> intercambian banda durante 15 segundos, el equipo sigue
+      jugando con la misma estructura. El promedio fijo por dorsal interpreta erróneamente que el
+      equipo perdió amplitud; la asignación dinámica distingue intercambio de roles de un verdadero{' '}
+      <em>Tactical Shift</em>.
+    </li>
+    <li>
+      <strong>Olvidar invertir el sentido de ataque en el segundo tiempo:</strong> en{' '}
+      <em>tracking</em> abierto (como Metrica Sports), ambos equipos cambian de portería tras el
+      descanso. <em>Mitigación:</em> normalizar todos los fotogramas de izquierda a derecha sobre{' '}
+      <code>120×80</code> antes de cualquier cálculo.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: Metrica Sports `Sample_Game_2` (25 Hz → 5 Hz en vivo)
+
+La secuencia siguiente procede directamente de los datos abiertos a **25 Hz** de **Metrica Sports
+(`Sample_Game_2`)**, Periodo 1 (`07:06–07:22`, `t = 426.2–442.0 s`, fotogramas `10655–11050`,
+exportada suavemente a `5 Hz` = `80` fotogramas y normalizada de izquierda a derecha en `120×80`).
+Durante esos `15.8` segundos, los dorsales **`#3`** y **`#5`** cruzan carriles laterales mientras el
+bloque respira en vivo (`Δx`: `31.7–46.6 yd`, `Δy`: `46.9–68.0 yd`, Hull: `1,185–1,693 yd²`):
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Modo A · Colapso" meta="Brecha lateral = 0.0 yd" title="Promedio fijo por dorsal" tone="red">
+    Al promediar por camiseta sobre los 80 fotogramas, <code>#3</code> queda en{' '}
+    <code>(74.2, 35.7)</code> (<code>σ_y = 5.0 yd</code>) y <code>#5</code> cae en{' '}
+    <code>(85.5, 35.7)</code> con dispersión disparada (<strong><code>σ_y = 18.3 yd</code></strong>
+    ). Ambos colapsan sobre la misma franja central, borrando la amplitud real del equipo.
+  </EditorialCard>
+  <EditorialCard kicker="Modo B · Rescate" meta="Brecha lateral = 48.2 yd" title="Asignación dinámica (EM húngaro)" tone="green">
+    Al reasignar los 10 jugadores de campo en cada fotograma con{' '}
+    <code>linear_sum_assignment</code>, la plantilla separa los roles <strong><code>R3</code></strong>{' '}
+    <code>(88.4, 59.5)</code> y <strong><code>R5</code></strong> <code>(88.3, 11.3)</code> por{' '}
+    <strong>48.2 yd</strong> y reduce la dispersión lateral de <code>R5</code> de <code>18.3</code>{' '}
+    a solo <strong><code>3.3 yd</code></strong>.
+  </EditorialCard>
+</EditorialDeck>
+
+<FigureFrame
+  figureNumber="Figura 2.6"
+  caption="Secuencia real de tracking óptico (Metrica Sports Sample_Game_2, 25 Hz exportada a 5 Hz): recorre los 80 fotogramas en vivo y compara el colapso del promedio fijo por dorsal frente a la asignación dinámica de roles (algoritmo húngaro)."
+  source="Metrica Sports Open Tracking Data · Sample_Game_2 · Periodo 1 (t = 426.2–442.0 s)"
+>
+  <RoleAssignmentDemo client:load />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  No necesitas comprar un proveedor de <em>tracking</em> de 25 Hz para aprovechar la lección de
+  Bialkowski, Shaw y Bauer en un club pequeño. El principio operativo se traslada directo al video y
+  al <em>event data</em>: <strong>evalúa siempre los espacios ocupados (roles), no los dorsales</strong>.
+  Cuando un extremo entra a recibir por dentro y el lateral ocupa la banda, la estructura del equipo
+  no se rompió: simplemente rotó quién cubre cada uno de los cinco carriles.
+</DressingRoomTakeaway>

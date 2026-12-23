@@ -1,0 +1,164 @@
+---
+chapterNumber: 2
+chapterCode: "02"
+chapterTitle: "Formaciones y estructura colectiva"
+sheetOrder: "2.4"
+title: "Líneas, compacidad, espacio entre líneas y envolventes convexas"
+summary: "Cómo cuantificar altura de bloque, compacidad vertical Δx y horizontal Δy, compacidad recortada, Zwischenlinienraum y Convex Hull en 120×80."
+metrics:
+  - "Compacidad Δx / Δy"
+  - "Compacidad recortada"
+  - "Zwischenlinienraum"
+  - "Convex Hull (yd²)"
+  - "Exclusión del arquero"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Indian Super League 2021/22"
+    detail: "Kerala Blasters 3-0 Chennaiyin (2022-02-26, match_id 3817858), ventana limpia común 0–45' con marcador 0-0 (sin sesgo de Game State) en StatsBomb 120×80."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "David Sumpter — Soccermatics · Friends of Tracking · mplsoccer"
+    detail: "Cálculo de envolventes convexas (Convex Hulls) de los 10 jugadores de campo y análisis geométrico de compacidad."
+  - type: "theory"
+    label: "Stefan Reinartz & Jens Hegeler — Impect / Packing (2016)"
+    detail: "Cuantificación de progresión mediante defensores superados y disrupción de la estructura defensiva rival."
+  - type: "theory"
+    label: "René Marić (Spielverlagerung) · The Coaches' Voice"
+    detail: "Teoría de compacidad vertical/horizontal, distancias entre líneas y explotación del Zwischenlinienraum."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { CompactnessExplorer } from '../../../components/interactive/CompactnessExplorer';
+
+<AnalystQuestion>
+  Dos equipos pueden defender nominalmente con un mismo <code>4-4-2</code> o <code>4-1-4-1</code> y
+  producir resultados opuestos: uno concede apenas 0.4 xG mientras el otro recibe pases constantes a
+  la espalda de sus mediocentros. La diferencia no está en el dibujo de planilla, sino en las{' '}
+  <strong>distancias entre sus líneas</strong>. ¿Cómo medimos rigurosamente la altura del bloque, la
+  compacidad vertical y horizontal, el espacio entre líneas y el área que ocupa un equipo mediante
+  envolventes convexas en <code>120×80</code>?
+</AnalystQuestion>
+
+## Líneas funcionales y altura de bloque
+
+Un bloque se descompone en tres líneas horizontales —defensiva, mediocampo y delantera— cuya altura
+sobre el eje $x$ clasifica el comportamiento colectivo:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="x_def ≳ 50" title="Bloque alto" tone="green">
+    Línea defensiva adelantada y ataque presionando en tercio rival ($x_{\text{att}} \gtrsim 80$),
+    comprimiendo el campo hacia adelante a costa de asumir metros a la espalda de los centrales.
+  </EditorialCard>
+  <EditorialCard kicker="x ∈ [40, 80]" title="Bloque medio">
+    Equipo estacionado en el tercio central, protegiendo los <em>half-spaces</em> y orientando la
+    circulación rival hacia disparadores de presión (<em>triggers</em>) en banda.
+  </EditorialCard>
+  <EditorialCard kicker="x_def ≲ 25–30" title="Bloque bajo">
+    Línea defensiva hundida cerca del área propia, renunciando a la altura para eliminar la espalda
+    y saturar Zona 14 y el área penal.
+  </EditorialCard>
+</EditorialDeck>
+
+## Compacidad vertical, compacidad horizontal y espacio entre líneas
+
+La estructura de los 10 jugadores de campo (excluyendo siempre al arquero) se resume en dos
+dimensiones complementarias sobre `120×80`:
+
+$$
+\Delta x = x_{\max} - x_{\min} \quad (\text{compacidad vertical / profundidad}), \qquad \Delta y = y_{\max} - y_{\min} \quad (\text{compacidad horizontal / amplitud})
+$$
+
+<div class="xt-formula-key">
+  <span><strong>Compacidad vertical ($\Delta x$):</strong> yardas que separan al jugador de campo más retrasado del más adelantado. Cuando un equipo se parte por encima de 35–40 yd, abre el <em>Zwischenlinienraum</em> (espacio entre líneas) para que interiores rivales reciban de frente a los centrales.</span>
+  <span><strong>Compacidad horizontal ($\Delta y$):</strong> anchura lateral del bloque. Cerrar $\Delta y$ por debajo de 35–40 yd blinda el centro y Zona 14, pero deja vulnerable el lado débil ante cambios de orientación rápidos (<em>Overload to Isolate</em>).</span>
+</div>
+
+## Envolventes convexas (*Convex Hulls*) y disrupción estructural
+
+Para capturar simultáneamente largo, ancho y forma geométrica en una sola cifra se calcula la
+**envolvente convexa (*Convex Hull*)** de los 10 jugadores de campo: es el polígono convexo mínimo
+que encierra sus posiciones, cuya superficie en yardas cuadradas ($\text{yd}^2$) mide la huella
+espacial del bloque —**expandiéndola** con balón para estirar al rival y **comprimiéndola** sin
+balón para cerrar los intervalos entre líneas.
+
+En analítica moderna, la geometría también mide el **efecto de un pase sobre la estructura rival**:
+junto al concepto de *Packing* *(Reinartz y Hegeler, 2016)* —que cuenta cuántos defensores quedan
+eliminados detrás de la línea del balón—, los marcos de disrupción estructural evalúan cuánto
+expande un pase rompelíneas el ancho, la profundidad $\Delta x$, el centroide y el área de la
+envolvente convexa defensiva en los segundos inmediatos a la recepción.
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>Distorsión por incluir al arquero:</strong> meter al portero dentro del cálculo de{' '}
+      $\Delta x$ o del <em>Convex Hull</em> estira el polígono entre 20 y 30 yardas hacia atrás y
+      destruye la medición de compacidad del bloque de campo. <em>Mitigación:</em> filtrar siempre{' '}
+      <code>position != "Goalkeeper"</code>.
+    </li>
+    <li>
+      <strong>Sensibilidad a un delantero descolgado (<em>outlier</em>):</strong> si nueve jugadores
+      defienden en un bloque ultracompacto de 25–28 yardas pero el delantero centro queda descolgado
+      para contraatacar, $\Delta x$ se dispara por encima de 40 yardas y el área del polígono se
+      infla artificialmente. <em>Mitigación:</em> reportar junto al valor completo la{' '}
+      <strong>compacidad recortada</strong> (excluyendo el jugador de campo más adelantado) y la
+      distancia directa entre defensa y mediocampo.
+    </li>
+    <li>
+      <strong>Confundir envolvente de promedios (<em>event data</em>) con envolvente instantánea
+      (<em>tracking</em>):</strong> en <em>event data</em>, el <em>Convex Hull</em> une los
+      centroides promedio de los 10 jugadores durante toda una ventana, no su foto simultánea en un
+      segundo concreto. <em>Mitigación:</em> declarar siempre al pie del gráfico que se trata de una
+      envolvente de posiciones medias en ventana limpia.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Caso real interactivo: Indian Super League 2021/22 (`Kerala Blasters vs. Chennaiyin`, 0–45' · 0-0)
+
+En <EntityMark id="kerala-blasters" strong /> `3-0` <EntityMark id="chennaiyin" strong />
+(`2022-02-26`, `match_id 3817858`), ambos equipos jugaron los primeros **45 minutos completos sin
+cambios y con marcador `0-0`**, lo que elimina cualquier sesgo de *Game State* y permite aislar la
+diferencia estructural pura (arqueros excluidos en todos los cálculos):
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="4-4-2 · Bloque alto" meta="def x = 64.3 · gap 5.3 yd" title="Kerala Blasters" tone="green">
+    <EntityMark slot="mark" id="kerala-blasters" showLabel={false} />
+    Defiende <strong>18.7 yd más arriba</strong> (línea defensiva <code>53.2</code>, mediocampo{' '}
+    <code>58.5</code>, intervalo de solo <strong><code>5.3 yd</code></strong>), completa{' '}
+    <code>226</code> pases abiertos (<code>68.6%</code> interiores) y registra{' '}
+    <code>Δx = 43.2 yd</code> (<code>38.8 yd</code> recortada sin Álvaro Vázquez en{' '}
+    <code>89.1</code>), <code>Δy = 53.1 yd</code> y Convex Hull de <code>1,472 yd²</code> en
+    posesión vs. <strong><code>1,232 yd²</code></strong> en defensa.
+  </EditorialCard>
+  <EditorialCard kicker="4-1-4-1 · Efecto outlier" meta="Altura def. x = 45.6 · Δx 40.5 → 27.3 yd" title="Chennaiyin" tone="red">
+    <EntityMark slot="mark" id="chennaiyin" showLabel={false} />
+    Defiende más replegado (línea defensiva <code>45.5</code>, mediocampo <code>57.9</code>,{' '}
+    intervalo entre líneas de <code>12.4 yd</code>) y demuestra el efecto del punta descolgado: con{' '}
+    <strong>Łukasz Gikiewicz</strong> (<code>x = 73.2</code>) su profundidad parece estirada (
+    <strong><code>Δx = 40.5 yd</code></strong>), pero al activar la{' '}
+    <strong>compacidad recortada</strong> los 9 jugadores restantes caen 13.2 yd hasta{' '}
+    <strong><code>27.3 yd</code></strong>.
+  </EditorialCard>
+</EditorialDeck>
+
+<FigureFrame
+  figureNumber="Figura 2.4"
+  caption="Comparativa de líneas funcionales, espacio entre líneas (banda roja) y compacidad completa vs. recortada (excluyendo al punta descolgado y al arquero) en Kerala Blasters vs. Chennaiyin (0–45', 0-0)."
+  source="StatsBomb Open Data · Indian Super League 2021/22 · 2022-02-26 · match_id 3817858"
+>
+  <CompactnessExplorer client:load />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  La compacidad es el termómetro más honesto de la salud defensiva de tu propio equipo. Cuando un
+  club con recursos limitados concede ocasiones claras por dentro, rara vez se trata de «falta de
+  actitud»: casi siempre el gráfico muestra que la distancia entre defensa y mediocampo superó las
+  15–20 yardas porque los centrales dudaron en acompañar la presión. Referenciar la altura de la
+  línea defensiva al salto del mediocentro corrige el problema más rápido que cambiar de formación.
+</DressingRoomTakeaway>

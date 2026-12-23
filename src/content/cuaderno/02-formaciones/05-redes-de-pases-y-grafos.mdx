@@ -1,0 +1,205 @@
+---
+chapterNumber: 2
+chapterCode: "02"
+chapterTitle: "Formaciones y estructura colectiva"
+sheetOrder: "2.5"
+title: "Reconstruir la forma real: redes de pases y teoría de grafos"
+summary: "Pipeline de ventana limpia, métricas de grafos (Degree, Betweenness, Closeness, Clustering), ponderación por volumen vs. ΔxT y elipses σ contra la falacia del centroide."
+metrics:
+  - "Pass Networks"
+  - "Betweenness C_B"
+  - "Closeness / Clustering"
+  - "Aristas ΔxT"
+  - "Elipses σ / Mediana"
+sources:
+  - type: "data"
+    label: "StatsBomb Open Data — Caso A (UEFA Euro 2024)"
+    detail: "Slovenia 1-1 Denmark (2024-06-16, match_id 3930162): contraste entre red con cuello de botella central (Eslovenia 4-4-2, 0–66', 0-1) y red hiperdistribuida (Dinamarca 3-4-1-2, 0–77', 1-1)."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "data"
+    label: "StatsBomb Open Data — Caso B (Ligue 1 2015/16)"
+    detail: "Lorient 3-2 Bordeaux (2015-10-04, match_id 3829498): demostración real de la falacia del centroide en Yann Jouffre (Lorient 4-4-2, 0–45', 0-1, σ_y = 28.1 yd)."
+    url: "https://github.com/statsbomb/open-data"
+  - type: "theory"
+    label: "Javier Buldú et al. — Redes complejas en fútbol"
+    detail: "Aplicación de teoría de grafos, centralidad de intermediación (Betweenness), agrupamiento (Clustering) y motivos de pase al análisis estructural."
+  - type: "theory"
+    label: "David Sumpter — Soccermatics · Friends of Tracking · StatsBomb Technical Blog"
+    detail: "Protocolos de ventana limpia, filtrado de balón parado, ponderación progresiva y sesgos estadísticos en redes de pases."
+---
+
+import AnalystQuestion from '../../../components/notebook/AnalystQuestion.astro';
+import MetricTraps from '../../../components/notebook/MetricTraps.astro';
+import DressingRoomTakeaway from '../../../components/notebook/DressingRoomTakeaway.astro';
+import FigureFrame from '../../../components/notebook/FigureFrame.astro';
+import EditorialDeck from '../../../components/notebook/EditorialDeck.astro';
+import EditorialCard from '../../../components/notebook/EditorialCard.astro';
+import SpecLedger from '../../../components/notebook/SpecLedger.astro';
+import SpecRow from '../../../components/notebook/SpecRow.astro';
+import EntityMark from '../../../components/ui/EntityMark.astro';
+import { PassNetwork } from '../../../components/interactive/PassNetwork';
+
+<AnalystQuestion>
+  Las redes de pases (<em>pass networks</em>) son el gráfico más popular para pasar de una
+  alineación en papel a la forma real sobre el césped usando únicamente <em>event data</em>. Sin
+  embargo, muchas redes que circulan en prensa están rotas por dentro: incluyen córners, mezclan
+  sustituciones y dibujan jugadores en zonas que jamás pisaron. ¿Cómo construimos una red de pases
+  metodológicamente limpia en <code>120×80</code>, qué métricas de teoría de grafos revelan quién
+  sostiene la estructura y cómo neutralizamos la falacia del centroide?
+</AnalystQuestion>
+
+## El pipeline de ventana limpia (cuatro reglas obligatorias)
+
+Para que una red de pases describa una estructura táctica real y no ruido agregado, el
+preprocesamiento debe cumplir cuatro filtros estrictos:
+
+<EditorialDeck columns={2}>
+  <EditorialCard kicker="Regla 01 · Filtrado" title="Solo juego abierto completado" tone="green">
+    Excluir <code>pass_type</code> en <code>Corner</code>, <code>Free Kick</code>,{' '}
+    <code>Throw-in</code>, <code>Goal Kick</code> y <code>Kick Off</code>, además de pases
+    incompletos (<code>pass_outcome</code> no nulo).
+  </EditorialCard>
+  <EditorialCard kicker="Regla 02 · Ventana" title="Corte duro estructural">
+    Acotar desde el minuto <code>0</code> hasta{' '}
+    $\min(\text{primera sustitución del equipo},\; \text{primer Tactical Shift})$ para no mezclar
+    dos planos tácticos distintos.
+  </EditorialCard>
+  <EditorialCard kicker="Regla 03 · Contexto" title="Registro de score_in_window">
+    Mostrar siempre el marcador parcial de la ventana para no confundir gestión del resultado (
+    <em>Game State</em>) con identidad estructural.
+  </EditorialCard>
+  <EditorialCard kicker="Regla 04 · Dispersión" title="Media, mediana y elipses σ">
+    Calcular para cada titular tanto su media $(\bar{x}_i, \bar{y}_i)$ como su{' '}
+    <strong>mediana</strong> $(\tilde{x}_i, \tilde{y}_i)$ y desviaciones estándar{' '}
+    $(\sigma_{x,i}, \sigma_{y,i})$.
+  </EditorialCard>
+</EditorialDeck>
+
+## Teoría de grafos traducida a lenguaje táctico
+
+Una red de pases es un grafo ponderado $G = (V, E)$ donde cada vértice $v_i \in V$ representa a un
+titular y cada arista $e_{ij} \in E$ (filtrada habitualmente a peso $\ge 3$) acumula el volumen de
+pases completados entre $i$ y $j$ o la ganancia progresiva $\Delta xT$ generada por ese corredor.
+Sobre $G$ se leen cuatro propiedades clave *(Javier Buldú et al.; David Sumpter)*:
+
+$$
+C_B(v) = \sum_{s \neq v \neq t} \frac{\sigma_{st}(v)}{\sigma_{st}}
+$$
+
+<div class="xt-formula-key">
+  <span><strong>$\sigma_{st}$:</strong> número total de caminos más cortos entre los futbolistas $s$ y $t$ dentro del grafo de pases.</span>
+  <span><strong>$\sigma_{st}(v)$:</strong> fracción de esos caminos que pasa necesariamente por el nodo $v$. Un mediocentro con $C_B$ muy alta es un <strong>cuello de botella estructural</strong>: bloquearlo con sombra de cobertura parte al equipo en dos islas.</span>
+</div>
+
+<SpecLedger>
+  <SpecRow term="Grado ponderado (Weighted Degree)" badge="Volumen de circulación">
+    Suma de pases completados que entran y salen de un futbolista; detecta quién monopoliza el
+    contacto con el balón en la secuencia.
+  </SpecRow>
+  <SpecRow term="Intermediación (Betweenness C_B)" badge="Cuellos de botella" tone="green">
+    Mide qué fracción de rutas óptimas atraviesa al nodo $v$ (fórmula superior). Valores altos
+    señalan el puente obligado que conviene anular en presión.
+  </SpecRow>
+  <SpecRow term="Cercanía y Clustering" badge="Triangulación del grafo">
+    Un <em>clustering</em> elevado delata juego asociativo en triángulos cortos; valores bajos
+    reflejan circulación vertical, directa o fragmentada.
+  </SpecRow>
+  <SpecRow term="Motivos y aristas ΔxT" badge="Secuencias de 3 pases">
+    Analizar motivos (<code>ABAB</code> pared, <code>ABAC</code> pivoteo, <code>ABCA</code>{' '}
+    triángulo, <code>ABCB</code> tercer hombre) y alternar peso por volumen frente a $\Delta xT$
+    separa circulación estéril entre centrales de progresión real.
+  </SpecRow>
+</SpecLedger>
+
+<MetricTraps>
+  <ol>
+    <li>
+      <strong>La falacia del centroide (intercambio de banda o mediocampista flotante):</strong> si
+      un volante opera media ventana en el costado derecho y la otra mitad volcado a la izquierda,
+      su media $(\bar{x}, \bar{y})$ cae en el centro del campo aunque casi no pisara esa franja.{' '}
+      <em>Mitigación:</em> dibujar <strong>elipses de dispersión $(\sigma_x, \sigma_y)$</strong>{' '}
+      con alerta visual cuando $\sigma_y \ge 18\text{ yd}$ y superponer la mediana $(\tilde{x}, \tilde{y})$.
+    </li>
+    <li>
+      <strong>Contaminación por balón parado:</strong> incluir córners, tiros libres laterales y
+      saques de banda empuja a los centrales hacia $x \gt 100$ y arrastra a los ejecutores hacia
+      las esquinas $(120, 0)$ o $(120, 80)$. <em>Mitigación:</em> filtrar estrictamente juego
+      abierto antes de calcular cualquier centroide o arista.
+    </li>
+    <li>
+      <strong>Confundir aristas gruesas con peligro ofensivo:</strong> la línea más ancha de casi
+      cualquier red de pases une a los dos defensas centrales intercambiando pases horizontales de
+      bajísimo riesgo. <em>Mitigación:</em> alternar siempre la ponderación de aristas entre{' '}
+      <strong>Volumen (pases)</strong> y <strong>Progresión ($\Delta xT$)</strong>.
+    </li>
+  </ol>
+</MetricTraps>
+
+## Casos reales interactivos: UEFA Euro 2024 y Ligue 1 2015/16
+
+El tablero inferior contrasta dos partidos reales de competiciones distintas —en ambos puedes
+alternar entre **Volumen (pases)** y **Progresión ($\Delta xT$)** y activar **Elipses $\sigma$ y
+Mediana**:
+
+<EditorialDeck columns={3}>
+  <EditorialCard kicker="Caso A · Cuello de botella" meta="Euro 2024 · 0–66' · 0-1" title="Eslovenia (4-4-2)" tone="green">
+    <EntityMark slot="mark" id="slovenia" showLabel={false} />
+    <strong>Adam Gnezda Čerin</strong> concentra <strong><code>C_B = 0.367</code></strong>{' '}
+    (closeness <code>0.909</code>, grado <code>47</code>), más del triple que el segundo nodo (
+    <strong>Bijol</strong>, <code>0.113</code>). Por volumen manda Čerin–Karničnik (<code>13</code>{' '}
+    pases, <code>+0.029 ΔxT</code>), pero en <strong>ΔxT</strong> mandan Šporar–Čerin (
+    <strong><code>+0.215</code></strong>) y Bijol–Stojanović (<strong><code>+0.204</code></strong>).
+  </EditorialCard>
+  <EditorialCard kicker="Caso A · Red distribuida" meta="Euro 2024 · 0–77' · 1-1" title="Dinamarca (3-4-1-2)">
+    <EntityMark slot="mark" id="denmark" showLabel={false} />
+    <code>500</code> pases y <code>clustering 0.71–0.78</code> con <code>C_B</code> máxima de
+    apenas <code>0.053</code> (Kristiansen). Trampa extrema de volumen: la arista más gruesa es
+    Christensen–Andersen (<code>42</code> pases, <code>+0.017 ΔxT</code>), mientras la más
+    peligrosa es Højlund–Kristiansen (<code>6</code> pases, <strong><code>+0.303 ΔxT</code></strong>).
+  </EditorialCard>
+  <EditorialCard kicker="Caso B · Falacia centroide" meta="Ligue 1 15/16 · 0–45' · 0-1" title="Lorient (4-4-2)" tone="red">
+    <EntityMark slot="mark" id="lorient" showLabel={false} />
+    En el <code>3-2</code> ante Bordeaux (<code>match_id 3829498</code>), el volante derecho{' '}
+    <strong>Yann Jouffre</strong> dispara la alerta de dispersión con{' '}
+    <strong><code>σ_y = 28.1 yd</code></strong> (<code>σ_x = 19.7 yd</code>): su media cae en el
+    centro (<code>avg_y = 43.4</code>), <strong>10.1 yd</strong> desviada respecto a su mediana en
+    el <em>half-space</em> derecho (<code>median_y = 53.5</code>).
+  </EditorialCard>
+</EditorialDeck>
+
+<FigureFrame
+  figureNumber="Figura 2.5"
+  caption="Redes de pases en ventana limpia con selector de ponderación (Volumen vs. Progresión ΔxT), elipses de dispersión (σx, σy) con alerta roja cuando σy ≥ 18 yd, mediana y métricas completas de grafos."
+  source="StatsBomb Open Data · UEFA Euro 2024 (match_id 3930162) y Ligue 1 2015/16 (match_id 3829498)"
+>
+  <PassNetwork
+    client:load
+    cases={[
+      {
+        id: 'euro-2024',
+        label: 'Caso A · Euro 2024: Eslovenia vs. Dinamarca',
+        dataUrl: '/data/cap2-formaciones/2-5-euro-2024-svn-den.json',
+        defaultTeam: 'Slovenia',
+        entity: 'slovenia',
+        defaultDispersion: false,
+      },
+      {
+        id: 'ligue1-2015',
+        label: 'Caso B · Ligue 1: Lorient vs. Bordeaux (Centroide)',
+        dataUrl: '/data/cap2-formaciones/2-5-ligue1-2015-lor-bdx.json',
+        defaultTeam: 'Lorient',
+        entity: 'lorient',
+        defaultDispersion: true,
+      },
+    ]}
+  />
+</FigureFrame>
+
+<DressingRoomTakeaway>
+  Antes de decidir a quién presionar en el rival, mira la red de pases en modo{' '}
+  <strong>Progresión (ΔxT)</strong> y revisa la columna de <strong>Betweenness</strong>. Si un solo
+  mediocentro concentra $C_B \gt 0.25$ (como Gnezda Čerin en Eslovenia), fijarlo con sombra de
+  cobertura colapsa su salida; si el rival tiene una red hiperdistribuida con <em>clustering</em>{' '}
+  alto y $C_B \lt 0.08$ (como Dinamarca), perseguir a un solo hombre te desordena y conviene
+  orientar la presión hacia los corredores de mayor $\Delta xT$ en banda.
+</DressingRoomTakeaway>
