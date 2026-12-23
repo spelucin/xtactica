@@ -1,0 +1,101 @@
+/* xTactica — Design Tokens (BRAND.md)
+   Única fuente de verdad para paleta mineral de lectura, espaciado, tipografía y filetes 1px. */
+
+@layer tokens, base, primitives, components, layout, pages;
+
+@layer tokens {
+  :root {
+    /* 85% Neutros minerales calibrados para lectura prolongada sin halación */
+    --bg-canvas: #0B0F0C;
+    --bg-surface: #121814;
+    --bg-elevated: #18201B;
+    --border-hairline: #232E27;
+    --border-strong: #34443A;
+
+    --text-heading: #EEF2EE;
+    --text-primary: #EEF2EE; /* Alias retrocompatible */
+    --text-body: #D6DDD7;
+    --text-muted: #98A59B;
+    --text-subtle: #6D7A71;
+    --brand-steel: #545454;
+
+    /* 10% Acento primario: Verde Césped Estadio */
+    --accent-green: #3B9E62;
+    --accent-green-soft: rgba(59, 158, 98, 0.14);
+
+    /* 5% Acento semántico: Rojo Pizarra */
+    --accent-red: #E84C3D;
+    --accent-red-soft: rgba(232, 76, 61, 0.14);
+
+    /* Espectro mineral para visualización de datos (WCAG AA >= 5.2:1 sobre #121814) */
+    --viz-green: #3B9E62;
+    --viz-green-soft: rgba(59, 158, 98, 0.16);
+    --viz-sky: #56A3D9;
+    --viz-sky-soft: rgba(86, 163, 217, 0.16);
+    --viz-amber: #DDA448;
+    --viz-amber-soft: rgba(221, 164, 72, 0.16);
+    --viz-red: #E84C3D;
+    --viz-red-soft: rgba(232, 76, 61, 0.16);
+    --viz-teal: #3FB5A8;
+    --viz-teal-soft: rgba(63, 181, 168, 0.16);
+    --viz-violet: #A682DF;
+    --viz-violet-soft: rgba(166, 130, 223, 0.16);
+
+    /* Tipografía (máximo 2 familias) */
+    --font-display: 'Anybody', system-ui, -apple-system, sans-serif;
+    --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+
+    /* Escala tipográfica del cuerpo (escritorio amplio; baja a 16px en <=768px) */
+    --text-h2: 1.65rem;
+    --text-body-size: 1.0625rem;
+    --text-sm: 0.9rem;
+    --text-xs: 0.8125rem;
+    --leading-body: 1.78;
+    --leading-tight: 1.25;
+
+    /* Escala modular de espaciado */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-7: 2rem;
+    --space-8: 2.5rem;
+    --space-10: 3.5rem;
+    --space-12: 4.5rem;
+
+    /* Geometría, selección fina 1px y sistema editorial de doble pista */
+    --radius: 0px;
+    --stroke-hairline: 1px;
+    --stroke-active: 1px;
+    --hairline: var(--stroke-hairline) solid var(--border-hairline);
+    --focus-outline: 1px solid var(--accent-green);
+    --focus-halo: 0 0 0 2px rgba(59, 158, 98, 0.18);
+
+    --header-height: 72px;
+    --sidebar-width: 304px;
+    --sidebar-gutter: 1.5rem;
+    --stage-gutter: 2.75rem;
+    --shell-max: 1680px;
+    --article-max: 1360px;
+    --container-max: 1440px;
+    --prose-max: 68ch;
+
+    /* Filtros ópticos calibrados para banderas y escudos sobre fondo mineral oscuro */
+    --filter-flag: saturate(0.78) contrast(1.04) brightness(0.91)
+      drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45));
+    --filter-flag-active: saturate(0.95) contrast(1.04) brightness(0.98)
+      drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+    --filter-crest: saturate(0.84) contrast(1.06) brightness(0.96)
+      drop-shadow(0 0 0.75px rgba(238, 242, 238, 0.44))
+      drop-shadow(0 1px 2px rgba(0, 0, 0, 0.58));
+    --filter-crest-active: saturate(1) contrast(1.06) brightness(1.03)
+      drop-shadow(0 0 0.9px rgba(238, 242, 238, 0.58))
+      drop-shadow(0 1px 2.5px rgba(0, 0, 0, 0.65));
+
+    /* Movimiento */
+    --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 160ms;
+  }
+}

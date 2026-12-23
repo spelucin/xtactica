@@ -1,0 +1,82 @@
+/* xTactica — KaTeX Typography & Layout Isolation
+   Sin @layer intencionalmente para sobreescribir con limpieza katex/dist/katex.min.css. */
+
+.katex {
+  font-size: 1.03em;
+  line-height: 1.25;
+  color: var(--text-heading);
+  font-variant-numeric: normal;
+}
+
+/* Aire horizontal suave en matemática inline para que nunca se pegue al texto vecino */
+.notebook-prose p .katex,
+.notebook-prose li .katex,
+.prose p .katex,
+.prose li .katex,
+.nb-card__body .katex,
+.nb-ledger__body .katex,
+.nb-traps__body .katex {
+  padding-inline: 0.14em;
+  margin-inline: 0.02em;
+}
+
+/* Tablas con expresiones matemáticas */
+table .katex {
+  font-size: 0.96em;
+  padding-inline: 0.08em;
+}
+
+/* Bloques display ($$\n...\n$$ -> .katex-display) — flujo tipográfico limpio sin caja */
+.katex-display {
+  display: block;
+  margin: 0;
+  padding: 0.35rem 0;
+  background-color: transparent;
+  border: none;
+  text-align: left;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.katex-display > .katex {
+  display: inline-block;
+  text-align: left;
+  font-size: 1.06em;
+  padding-inline: 0;
+  margin-inline: 0;
+  white-space: nowrap;
+}
+
+/* Leyenda discreta de variables inmediatamente debajo de un bloque display */
+.xt-formula-key {
+  margin-top: calc(var(--space-2) * -1);
+  max-width: var(--prose-max);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.xt-formula-key,
+.xt-formula-key p {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.xt-formula-key .katex {
+  font-size: 0.98em;
+  padding-inline: 0.12em;
+}
+
+@media (max-width: 640px) {
+  .katex-display {
+    padding: 0.25rem 0;
+  }
+
+  .katex-display > .katex {
+    font-size: 0.98em;
+  }
+}

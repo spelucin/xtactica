@@ -1,0 +1,182 @@
+/* xTactica — Portada minimalista de entrada rápida (/)
+   Solo dos bloques con aire editorial: abertura + recorrido directo de capítulos. */
+
+@layer pages {
+  .home-stage {
+    width: 100%;
+    max-width: 960px;
+    padding: 3.75rem var(--stage-gutter) 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.25rem;
+  }
+
+  .home-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    max-width: var(--prose-max);
+    padding-bottom: 2.5rem;
+    border-bottom: var(--hairline);
+  }
+
+  .home-hero h1 {
+    font-size: clamp(2.15rem, 4.1vw, 3.1rem);
+    letter-spacing: -0.035em;
+    line-height: 1.03;
+  }
+
+  .home-hero__lead {
+    max-width: 56ch;
+    font-size: 1.0625rem;
+    line-height: 1.68;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+
+  .home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.65rem 1.2rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    border: var(--hairline);
+    transition: background-color var(--dur-fast) var(--ease-snap),
+      border-color var(--dur-fast) var(--ease-snap),
+      color var(--dur-fast) var(--ease-snap);
+  }
+
+  .home-btn--primary {
+    background-color: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #0b0f0c;
+  }
+
+  .home-btn--primary:hover {
+    background-color: #46b271;
+    border-color: #46b271;
+    color: #0b0f0c;
+  }
+
+  .home-btn--secondary {
+    background-color: var(--bg-surface);
+    border-color: var(--border-strong);
+    color: var(--text-heading);
+  }
+
+  .home-btn--secondary:hover {
+    background-color: var(--bg-elevated);
+    border-color: var(--accent-green);
+  }
+
+  .home-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .home-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .home-section__head h2 {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .home-chapters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--hairline);
+  }
+
+  .home-chapter-item {
+    border-bottom: var(--hairline);
+  }
+
+  .home-chapter-row {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.45rem 1.15rem;
+    padding: 1.25rem 0.65rem;
+    transition: background-color var(--dur-fast) var(--ease-snap);
+  }
+
+  .home-chapter-row:hover {
+    background-color: var(--bg-surface);
+  }
+
+  .home-chapter-row__code {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-green);
+  }
+
+  .home-chapter-row__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    min-width: 0;
+  }
+
+  .home-chapter-row__title {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-heading);
+    line-height: 1.28;
+  }
+
+  .home-chapter-row__scope {
+    line-height: 1.5;
+  }
+
+  .home-chapter-row__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .home-chapter-row__arrow {
+    color: var(--text-subtle);
+    transition: color var(--dur-fast) var(--ease-snap);
+  }
+
+  .home-chapter-row:hover .home-chapter-row__arrow {
+    color: var(--accent-green);
+  }
+
+  @media (max-width: 768px) {
+    .home-stage {
+      padding: 2.25rem var(--stage-gutter) 3.5rem;
+      gap: 2.25rem;
+    }
+
+    .home-chapter-row {
+      grid-template-columns: 2.2rem minmax(0, 1fr);
+      padding: 1.05rem 0.35rem;
+    }
+
+    .home-chapter-row__meta {
+      grid-column: 2;
+      margin-top: 0.25rem;
+    }
+  }
+}
