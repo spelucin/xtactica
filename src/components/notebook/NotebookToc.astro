@@ -1,0 +1,87 @@
+---
+import NotebookMark from './NotebookMark.astro';
+import { KEY_KINDS, QUICK_LABELS, type OutlineItem } from './outline';
+
+interface Props {
+  items: OutlineItem[];
+  variant: 'rail' | 'inline';
+}
+
+const { items, variant } = Astro.props;
+const keyItems = items.filter((item) => KEY_KINDS.includes(item.kind));
+const sectionCount = items.length;
+---
+
+{items.length > 0 && (
+  variant === 'rail' ? (
+    <nav class="nb-toc nb-toc--rail" aria-label="En esta ficha" data-toc>
+      <p class="nb-toc__title">En esta ficha</p>
+      <ol class="nb-toc__list">
+        {items.map((item) => (
+          <li class="nb-toc__item">
+            <a
+              href={`#${item.id}`}
+              class="nb-toc__link"
+              data-kind={item.kind}
+              data-toc-link
+              data-crumb={item.crumb}
+            >
+              {item.kind !== 'section' && <NotebookMark kind={item.kind} />}
+              <span class="nb-toc__label">{item.label}</span>
+              {item.meta && <span class="nb-toc__meta tabular">{item.meta}</span>}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  ) : (
+    <nav class="nb-toc nb-toc--inline" aria-label="En esta ficha (índice)" data-toc>
+      <ul class="nb-toc__quick">
+        {keyItems.map((item) => (
+          <li>
+            <a
+              href={`#${item.id}`}
+              class="nb-toc__quick-link"
+              data-kind={item.kind}
+              data-toc-link
+              data-crumb={item.crumb}
+            >
+              {item.kind !== 'section' && <NotebookMark kind={item.kind} />}
+              <span class="nb-toc__quick-label">
+                {item.kind !== 'section' && QUICK_LABELS[item.kind]}
+              </span>
+              {item.meta && <span class="nb-toc__meta tabular">{item.meta}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <details class="nb-toc__details">
+        <summary class="nb-toc__summary">
+          Índice completo <span class="text-muted tabular">· {sectionCount} secciones</span>
+        </summary>
+        <ol class="nb-toc__list">
+          {items.map((item) => (
+            <li class="nb-toc__item">
+              <a
+                href={`#${item.id}`}
+                class="nb-toc__link"
+                data-kind={item.kind}
+                data-toc-link
+                data-crumb={item.crumb}
+              >
+                {item.kind !== 'section' && <NotebookMark kind={item.kind} />}
+                <span class="nb-toc__label">{item.label}</span>
+                {item.meta && <span class="nb-toc__meta tabular">{item.meta}</span>}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+  )
+)}
+
+<script>
+  import { initNotebookOutline } from '../../scripts/notebook-outline';
+  initNotebookOutline();
+</script>

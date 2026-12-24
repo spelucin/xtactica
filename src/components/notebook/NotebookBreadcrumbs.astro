@@ -1,0 +1,34 @@
+---
+import NotebookMark from './NotebookMark.astro';
+
+interface Props {
+  chapterCode: string;
+  chapterTitle: string;
+  chapterHref: string;
+  sheetOrder: string;
+}
+
+const { chapterCode, chapterTitle, chapterHref, sheetOrder } = Astro.props;
+---
+
+<nav class="nb-crumbs" aria-label="Ruta de navegación" data-crumbs>
+  <ol class="nb-crumbs__list text-sm tabular">
+    <li class="nb-crumbs__item nb-crumbs__item--home"><a href="/">Inicio</a></li>
+    <li class="nb-crumbs__item"><a href="/chapters">Capítulos</a></li>
+    <li class="nb-crumbs__item nb-crumbs__item--chapter">
+      <a href={chapterHref} title={`Capítulo ${chapterCode} · ${chapterTitle}`}>
+        Cap. {chapterCode}<span class="nb-crumbs__chapter-title"> · {chapterTitle}</span>
+      </a>
+    </li>
+    <li class="nb-crumbs__item nb-crumbs__item--sheet">
+      <a href="#main-content" aria-current="page">Ficha {sheetOrder}</a>
+    </li>
+    <li class="nb-crumbs__item nb-crumbs__section" data-crumb-section data-kind="section" hidden>
+      <NotebookMark kind="question" />
+      <NotebookMark kind="interactive" />
+      <NotebookMark kind="traps" />
+      <NotebookMark kind="takeaway" />
+      <span class="nb-crumbs__section-label" data-crumb-label></span>
+    </li>
+  </ol>
+</nav>
