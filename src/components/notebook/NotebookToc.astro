@@ -1,5 +1,4 @@
 ---
-import NotebookMark from './NotebookMark.astro';
 import { KEY_KINDS, QUICK_LABELS, type OutlineItem } from './outline';
 
 interface Props {
@@ -26,7 +25,6 @@ const sectionCount = items.length;
               data-toc-link
               data-crumb={item.crumb}
             >
-              {item.kind !== 'section' && <NotebookMark kind={item.kind} />}
               <span class="nb-toc__label">{item.label}</span>
               {item.meta && <span class="nb-toc__meta tabular">{item.meta}</span>}
             </a>
@@ -46,7 +44,6 @@ const sectionCount = items.length;
               data-toc-link
               data-crumb={item.crumb}
             >
-              {item.kind !== 'section' && <NotebookMark kind={item.kind} />}
               <span class="nb-toc__quick-label">
                 {item.kind !== 'section' && QUICK_LABELS[item.kind]}
               </span>
@@ -69,7 +66,6 @@ const sectionCount = items.length;
                 data-toc-link
                 data-crumb={item.crumb}
               >
-                {item.kind !== 'section' && <NotebookMark kind={item.kind} />}
                 <span class="nb-toc__label">{item.label}</span>
                 {item.meta && <span class="nb-toc__meta tabular">{item.meta}</span>}
               </a>
