@@ -142,6 +142,71 @@
     color: var(--brand-steel);
   }
 
+  /* Reading progress y volver arriba */
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  .reading-progress__bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-green);
+    opacity: 0.55;
+    transform: scaleX(0);
+    transform-origin: left center;
+    will-change: transform;
+  }
+
+  .scroll-top {
+    position: fixed;
+    right: var(--stage-gutter);
+    bottom: 1.5rem;
+    z-index: 45;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    background-color: var(--bg-elevated);
+    border: var(--hairline);
+    color: var(--text-muted);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--dur-fast) var(--ease-snap),
+      visibility 0s linear var(--dur-fast),
+      color var(--dur-fast) var(--ease-snap),
+      border-color var(--dur-fast) var(--ease-snap);
+  }
+
+  .scroll-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--dur-fast) var(--ease-snap),
+      visibility 0s,
+      color var(--dur-fast) var(--ease-snap),
+      border-color var(--dur-fast) var(--ease-snap);
+  }
+
+  .scroll-top:hover {
+    color: var(--text-heading);
+    border-color: var(--border-strong);
+  }
+
+  .scroll-top:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: 2px;
+    box-shadow: var(--focus-halo);
+  }
+
   /* Top Navigation */
   .site-header {
     position: sticky;

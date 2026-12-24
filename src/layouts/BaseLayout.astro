@@ -64,6 +64,10 @@ const footerLinks = [
     <title>{fullTitle}</title>
   </head>
   <body>
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress__bar" data-reading-progress></div>
+    </div>
+
     <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
     <div class:list={['app-shell', { 'app-shell--with-sidebar': showSidebar }]}>
@@ -121,6 +125,22 @@ const footerLinks = [
           }
         });
       })();
+    </script>
+    <button
+      type="button"
+      class="scroll-top"
+      data-scroll-top
+      aria-label="Volver arriba"
+      title="Volver arriba"
+    >
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </button>
+
+    <script>
+      import { initReadingChrome } from '../scripts/reading-chrome';
+      initReadingChrome();
     </script>
     <GlobalSearch client:load />
   </body>
