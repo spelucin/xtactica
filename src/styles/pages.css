@@ -704,7 +704,7 @@
   }
 
   /* ============================================================
-     Índice minimalista /chapters y páginas de capítulo /cuaderno/<capitulo>
+     Índice minimalista /capitulos y páginas de capítulo /cuaderno/<capitulo>
      ============================================================ */
   .chap-index {
     max-width: 960px;

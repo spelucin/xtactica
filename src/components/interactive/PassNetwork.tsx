@@ -8,6 +8,8 @@ import { teamNameToEntity, type EntityId } from '../../data/entities';
 import { FIVE_LANES_ZONES, pitchToSvgPoint } from './pitchMath';
 import { classifyLane, positionLabelEs, shortPlayer, teamLabelEs } from './formationHelpers';
 
+import { withBase } from '../../lib/paths';
+
 export interface PassNode {
   player_id: number;
   name: string;
@@ -106,7 +108,7 @@ export interface PassNetworkProps {
 type LensMode = 'volume' | 'xt' | 'dispersion' | 'defense';
 
 export function PassNetwork({
-  dataUrl = '/data/arg-fra-2022/pass_network.json',
+  dataUrl = withBase('/data/arg-fra-2022/pass_network.json'),
   defaultTeam,
   cases,
 }: PassNetworkProps) {

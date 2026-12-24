@@ -4,6 +4,8 @@ import { Pitch120x80 } from './Pitch120x80';
 import { SegmentedControl } from './SegmentedControl';
 import { EntityMark } from './EntityMark';
 import { useJsonData } from './useJsonData';
+import { withBase } from '../../lib/paths';
+
 import {
   BOX_MICROZONES,
   FIVE_LANES_ZONES,
@@ -89,7 +91,7 @@ export function ZoneExplorer({
   availableViews = ['thirds', 'fourZones', 'lanes', 'grid20', 'grid18-eq', 'grid18-tac', 'microzones'],
   initialZoneId,
   showMatchShots = false,
-  shotsDataUrl = '/data/arg-fra-2022/shots.json',
+  shotsDataUrl = withBase('/data/arg-fra-2022/shots.json'),
 }: ZoneExplorerProps) {
   const [orientation, setOrientation] = useState<PitchOrientation>(initialOrientation);
   const [view, setView] = useState<ZoneViewId>(initialView);

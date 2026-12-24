@@ -4,13 +4,17 @@ import preact from '@astrojs/preact';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { remarkNotebookOutline } from './src/lib/remark-notebook-outline.mjs';
+import { remarkBasePaths } from './src/lib/remark-base-paths.mjs';
+import { BASE } from './src/lib/paths.ts';
 import { ENTITIES } from './src/data/entities.ts';
 
 export default defineConfig({
   output: 'static',
+  site: 'https://spelucin.github.io',
+  base: BASE,
   integrations: [
     mdx({
-      remarkPlugins: [remarkMath, [remarkNotebookOutline, { entities: ENTITIES }]],
+      remarkPlugins: [remarkMath, [remarkNotebookOutline, { entities: ENTITIES }], [remarkBasePaths, { base: BASE }]],
       rehypePlugins: [rehypeKatex],
     }),
     preact(),

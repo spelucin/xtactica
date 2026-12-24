@@ -10,6 +10,8 @@ import { RoleRadar } from './RoleRadar';
 import { SearchField } from './SearchField';
 import { VizFrame } from '../charts/VizFrame';
 import { useJsonData } from './useJsonData';
+import { withBase } from '../../lib/paths';
+
 import {
   formatRawMetric,
   POS_GROUP_TITLES,
@@ -36,7 +38,7 @@ export interface RoleDossierProps {
  * normalizado y radar hexagonal con explicación directa de métricas.
  */
 export function RoleDossier({
-  dataUrl = '/data/cap3-roles/roles_dossier.json',
+  dataUrl = withBase('/data/cap3-roles/roles_dossier.json'),
   initialRoleId = 'mf-mezzala',
   initialCompareId = '',
 }: RoleDossierProps) {

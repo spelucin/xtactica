@@ -97,7 +97,7 @@ export function VideotecaExplorer({ matches }: VideotecaExplorerProps) {
       return {
         code,
         chapterTitle: ch?.title ?? `Capítulo ${code}`,
-        chapterHref: ch ? getChapterHref(ch.slug) : '/chapters',
+        chapterHref: ch ? getChapterHref(ch.slug) : '/capitulos',
         items: filtered.filter((m) => m.chapterCode === code),
       };
     }).filter((g) => g.items.length > 0);

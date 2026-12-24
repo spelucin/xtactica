@@ -36,6 +36,8 @@ const sampleText =
   chapter.code === '03'
     ? '21 perfiles · 424 PJ'
     : `${matchesCount} ${matchesCount === 1 ? 'partido' : 'partidos'}`;
+
+import { withBase } from '../../lib/paths';
 ---
 
 <BaseLayout
@@ -47,7 +49,7 @@ const sampleText =
   <div class="ref-page chap-page">
     <header class="chap-hero">
       <div class="chap-breadcrumb text-sm text-muted tabular">
-        <a href="/chapters" class="chap-breadcrumb__link">← Capítulos</a>
+        <a href={withBase('/capitulos')} class="chap-breadcrumb__link">← Capítulos</a>
         <span aria-hidden="true">/</span>
         <span>Capítulo {chapter.code}</span>
       </div>
@@ -57,7 +59,7 @@ const sampleText =
 
       <div class="chap-hero__bar">
         {firstSheet && (
-          <a href={`/cuaderno/${firstSheet.slug}`} class="home-btn home-btn--primary">
+          <a href={withBase(`/cuaderno/${firstSheet.slug}`)} class="home-btn home-btn--primary">
             <span>Empezar en {firstSheet.order}</span>
             <span aria-hidden="true">→</span>
           </a>
@@ -74,7 +76,7 @@ const sampleText =
       <ol class="chap-syllabus">
         {chapter.sheets.map((sheet) => (
           <li class="chap-syllabus__item">
-            <a href={`/cuaderno/${sheet.slug}`} class="chap-syllabus__link">
+            <a href={withBase(`/cuaderno/${sheet.slug}`)} class="chap-syllabus__link">
               <span class="chap-syllabus__order tabular">{sheet.order}</span>
               <div class="chap-syllabus__body">
                 <span class="chap-syllabus__title">{sheet.title}</span>
@@ -90,14 +92,14 @@ const sampleText =
     <nav class="chap-foot-links text-sm text-muted" aria-label="Referencias relacionadas">
       <span>Referencias del capítulo:</span>
       {chapter.code !== '03' && (
-        <a href="/videoteca" class="chap-foot-link">
+        <a href={withBase('/videoteca')} class="chap-foot-link">
           Videoteca ({matchesCount} PJ)
         </a>
       )}
-      <a href="/fuentes" class="chap-foot-link">
+      <a href={withBase('/fuentes')} class="chap-foot-link">
         Datasets JSON ({datasetsCount})
       </a>
-      <a href="/glosario" class="chap-foot-link">
+      <a href={withBase('/glosario')} class="chap-foot-link">
         Glosario ({termsCount} términos)
       </a>
     </nav>
@@ -110,7 +112,7 @@ const sampleText =
             <span class="notebook-pager__title">{prev.title}</span>
           </a>
         ) : (
-          <a href="/chapters" class="notebook-pager__link">
+          <a href={withBase('/capitulos')} class="notebook-pager__link">
             <span class="text-sm text-muted">Índice general</span>
             <span class="notebook-pager__title">← Todos los capítulos</span>
           </a>

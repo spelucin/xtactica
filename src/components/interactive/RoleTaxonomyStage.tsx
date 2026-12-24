@@ -13,6 +13,8 @@ import { PITCH } from './pitchMath';
 import { useJsonData } from './useJsonData';
 import { formatRawMetric, kdeCellColor, type PosGroup, type RoleEntry, type RolesDossierDataset } from './roleTypes';
 
+import { withBase } from '../../lib/paths';
+
 export interface RoleTaxonomyStageProps {
   dataUrl?: string;
 }
@@ -286,7 +288,7 @@ function CompactKdeStrip({
  * - Derecha: siluetas espaciales KDE 120×80 con retrato, sincronizadas bidireccionalmente.
  */
 export function RoleTaxonomyStage({
-  dataUrl = '/data/cap3-roles/roles_dossier.json',
+  dataUrl = withBase('/data/cap3-roles/roles_dossier.json'),
 }: RoleTaxonomyStageProps) {
   const { data, error } = useJsonData<RolesDossierDataset>(dataUrl, 'Error cargando taxonomía.');
   const [selectedPos, setSelectedPos] = useState<PosGroup>('MF');

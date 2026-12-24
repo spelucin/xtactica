@@ -10,6 +10,8 @@ import type { ECOption } from '../charts/echartsCore';
 import { escapeHtml, XT_COLORS, XT_FONT_FAMILY, xtTooltipBase } from '../charts/xtacticaTheme';
 import type { EntityId } from '../../data/entities';
 
+import { withBase } from '../../lib/paths';
+
 interface ChannelStat {
   channel: string;
   shots: number;
@@ -155,7 +157,7 @@ function arrowHead(x1: number, y1: number, x2: number, y2: number, size = 1.45):
 }
 
 export function SetPieceExplorer({
-  dataUrl = '/data/cap4-momentos/4-5-balon-parado-abp.json',
+  dataUrl = withBase('/data/cap4-momentos/4-5-balon-parado-abp.json'),
 }: {
   dataUrl?: string;
 }) {

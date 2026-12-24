@@ -11,6 +11,8 @@ import { RoleGlyph } from '../icons/TacticalIcons';
 import { useJsonData } from './useJsonData';
 import type { RoleEntry, RolesDossierDataset } from './roleTypes';
 
+import { withBase } from '../../lib/paths';
+
 export interface RoleDuelCompareProps {
   dataUrl?: string;
 }
@@ -36,7 +38,7 @@ function fmtVal(val: number, unit: string): string {
  * (mismo costado, misma etiqueta Right Back) con barras divergentes espejo en ECharts.
  */
 export function RoleDuelCompare({
-  dataUrl = '/data/cap3-roles/roles_dossier.json',
+  dataUrl = withBase('/data/cap3-roles/roles_dossier.json'),
 }: RoleDuelCompareProps) {
   const { data, error } = useJsonData<RolesDossierDataset>(dataUrl, 'Error cargando duelo.');
   const [rivalId, setRivalId] = useState<string>('fb-inverted');

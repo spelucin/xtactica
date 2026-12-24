@@ -1,3 +1,4 @@
+import { withBase } from '../lib/paths';
 export type SheetStatus = 'published' | 'upcoming';
 
 export interface ChapterSheet {
@@ -28,12 +29,12 @@ export const CURRICULUM: Chapter[] = [
   {
     number: 1,
     code: '01',
-    slug: '01-field-geometry-and-zones',
+    slug: 'geometria-de-campo-y-zonas',
     title: 'Field Geometry and Zones',
     scopeTag: 'Coordenadas 120×80, carriles, Zona 14, xT y tracking 25 Hz',
     centralQuestion:
       '¿Cómo convertimos coordenadas crudas (x, y) de distintos proveedores en particiones espaciales y modelos de valor que describan el peligro real?',
-    keySheetSlug: '01-field-geometry-and-zones/06-maup-y-expected-threat',
+    keySheetSlug: 'geometria-de-campo-y-zonas/maup-y-amenaza-esperada',
     summary:
       'Del estándar StatsBomb 120×80 y las macrozonas hasta los 5 carriles, Zona 14, microzonas del área, Expected Threat (xT), espacio defensivo y tracking 25 Hz.',
     sheets: [
@@ -42,7 +43,7 @@ export const CURRICULUM: Chapter[] = [
         order: '1.1',
         title: 'El estándar StatsBomb 120×80 y los sistemas de proveedores',
         shortTitle: 'Coordenadas 120×80 y proveedores',
-        slug: '01-field-geometry-and-zones/01-coordenadas-y-proveedores',
+        slug: 'geometria-de-campo-y-zonas/coordenadas-y-proveedores',
         status: 'published',
         metrics: ['StatsBomb 120×80', 'IFAB', 'Opta', 'Wyscout', 'Understat', 'Metrica'],
         keywords: [
@@ -61,11 +62,11 @@ export const CURRICULUM: Chapter[] = [
           'Cómo proyectar canchas reales (IFAB) y normalizar Opta, Wyscout, Understat, Metrica y tracking al estándar único StatsBomb 120×80.',
       },
       {
-        id: 'tercios-cuatro-zonas-y-field-tilt',
+        id: 'tercios-cuatro-zonas-y-inclinacion-de-campo',
         order: '1.2',
         title: 'División longitudinal: tercios, 4 zonas y Field Tilt',
         shortTitle: 'Tercios, 4 zonas y Field Tilt',
-        slug: '01-field-geometry-and-zones/02-tercios-cuatro-zonas-y-field-tilt',
+        slug: 'geometria-de-campo-y-zonas/tercios-cuatro-zonas-y-inclinacion-de-campo',
         status: 'published',
         metrics: ['Tercios', 'Field Tilt', '4 zonas UEFA'],
         keywords: [
@@ -84,11 +85,11 @@ export const CURRICULUM: Chapter[] = [
           'Tercios horizontales, medición de dominio territorial mediante Field Tilt y subdivisión en 4 zonas operativas de entrenamiento.',
       },
       {
-        id: 'carriles-half-spaces-y-20-zonas',
+        id: 'carriles-espacios-intermedios-y-20-zonas',
         order: '1.3',
         title: 'Los 5 carriles verticales, Half-Spaces y la cuadrícula de 20 zonas',
         shortTitle: '5 carriles, Half-Spaces y 20 zonas',
-        slug: '01-field-geometry-and-zones/03-carriles-half-spaces-y-20-zonas',
+        slug: 'geometria-de-campo-y-zonas/carriles-espacios-intermedios-y-20-zonas',
         status: 'published',
         metrics: ['5 carriles', 'Half-Spaces', '20 zonas'],
         keywords: [
@@ -110,7 +111,7 @@ export const CURRICULUM: Chapter[] = [
         order: '1.4',
         title: 'El modelo de 18 zonas, Zona 14 y el desplazamiento a Z13 y Z15',
         shortTitle: '18 zonas y Zona 14 (Z13 y Z15)',
-        slug: '01-field-geometry-and-zones/04-18-zonas-y-zona-14',
+        slug: 'geometria-de-campo-y-zonas/18-zonas-y-zona-14',
         status: 'published',
         metrics: ['18 zonas', 'Zona 14', 'Zonas 13 y 15'],
         keywords: [
@@ -133,7 +134,7 @@ export const CURRICULUM: Chapter[] = [
         order: '1.5',
         title: 'Microzonas del área y probabilidad de gol (finalización)',
         shortTitle: 'Microzonas del área y finalización',
-        slug: '01-field-geometry-and-zones/05-microzonas-del-area',
+        slug: 'geometria-de-campo-y-zonas/microzonas-del-area',
         status: 'published',
         metrics: ['Área chica', 'Zona Dorada', 'Cutback', 'xG'],
         keywords: [
@@ -151,11 +152,11 @@ export const CURRICULUM: Chapter[] = [
           'Las 5 microzonas críticas dentro y alrededor del área: Área chica, Zona Dorada, Cutbacks, Ángulos muertos y Medialuna sobre datos reales.',
       },
       {
-        id: 'maup-y-expected-threat',
+        id: 'maup-y-amenaza-esperada',
         order: '1.6',
         title: 'Fronteras rígidas (MAUP) y valoración espacial Expected Threat (xT)',
         shortTitle: 'MAUP y Expected Threat (xT)',
-        slug: '01-field-geometry-and-zones/06-maup-y-expected-threat',
+        slug: 'geometria-de-campo-y-zonas/maup-y-amenaza-esperada',
         status: 'published',
         metrics: ['MAUP', 'xT', 'ΔxT', 'Markov 12×8'],
         keywords: [
@@ -173,11 +174,11 @@ export const CURRICULUM: Chapter[] = [
           'Por qué las cajas fijas distorsionan los límites (MAUP) y cómo las cadenas de Markov de Expected Threat asignan valor matemático a cada celda 12×8.',
       },
       {
-        id: 'espacio-defensivo-bloque-y-tracking',
+        id: 'espacio-defensivo-bloque-y-seguimiento',
         order: '1.7',
         title: 'Espacio defensivo (PPDA), bloque relativo y tracking 25 Hz',
         shortTitle: 'Espacio defensivo, bloque y tracking',
-        slug: '01-field-geometry-and-zones/07-espacio-defensivo-bloque-y-tracking',
+        slug: 'geometria-de-campo-y-zonas/espacio-defensivo-bloque-y-seguimiento',
         status: 'published',
         metrics: ['PPDA', 'Convex Hull', 'Packing', 'Voronoi', 'Pitch Control', 'EPV'],
         keywords: [
@@ -202,12 +203,12 @@ export const CURRICULUM: Chapter[] = [
   {
     number: 2,
     code: '02',
-    slug: '02-formaciones',
+    slug: 'formaciones',
     title: 'Formaciones y estructura colectiva',
     scopeTag: 'Familias Back 4/3-5, mutación por fase, grafos y EM 25 Hz',
     centralQuestion:
       '¿Por qué falla el código de formación en Starting XI y cómo reconstruimos la geometría real con y sin balón mediante redes de pases y tracking?',
-    keySheetSlug: '02-formaciones/05-redes-de-pases-y-grafos',
+    keySheetSlug: 'formaciones/redes-de-pases-y-grafos',
     summary:
       'Del código de Starting XI y las familias Back 4 / Back 3-5 hasta la mutación con/sin balón, emparejamientos, compacidad, redes de pases y detección automática con tracking 25 Hz.',
     sheets: [
@@ -216,7 +217,7 @@ export const CURRICULUM: Chapter[] = [
         order: '2.1',
         title: 'Modelo de juego, sistema y taxonomía de formaciones',
         shortTitle: 'Taxonomía y familias de sistemas',
-        slug: '02-formaciones/01-taxonomia-y-familias',
+        slug: 'formaciones/taxonomia-y-familias',
         status: 'published',
         metrics: ['Starting XI', 'Modelo de juego', 'Back 4 / Back 3-5', 'Formas 3-2-5'],
         keywords: [
@@ -244,7 +245,7 @@ export const CURRICULUM: Chapter[] = [
         order: '2.2',
         title: 'Mutación dinámica: planeada vs. formas con y sin balón',
         shortTitle: 'Mutación con y sin balón',
-        slug: '02-formaciones/02-mutacion-con-y-sin-balon',
+        slug: 'formaciones/mutacion-con-y-sin-balon',
         status: 'published',
         metrics: ['In vs. Out of Possession', 'Rest Defense', '3-2-5 / 5-4-1', 'Δx_fase'],
         keywords: [
@@ -271,7 +272,7 @@ export const CURRICULUM: Chapter[] = [
         order: '2.3',
         title: 'Emparejamientos, asimetrías y Tactical Shifts',
         shortTitle: 'Emparejamientos y Tactical Shifts',
-        slug: '02-formaciones/03-emparejamientos-y-cambios',
+        slug: 'formaciones/emparejamientos-y-cambios',
         status: 'published',
         metrics: ['Emparejamiento en espejo', 'Asimetría lateral', 'Tactical Shift', 'Game State'],
         keywords: [
@@ -293,11 +294,11 @@ export const CURRICULUM: Chapter[] = [
           'Emparejamientos en espejo vs. desajustes, medición de asimetrías laterales, sesgo de Game State y Tactical Shift real al minuto 45 en Perú vs. Canadá (Copa América 2024).',
       },
       {
-        id: 'lineas-compacidad-y-convex-hull',
+        id: 'lineas-compacidad-y-envolvente-convexa',
         order: '2.4',
         title: 'Líneas, compacidad, espacio entre líneas y envolventes convexas',
         shortTitle: 'Líneas, compacidad y Convex Hull',
-        slug: '02-formaciones/04-lineas-compacidad-y-convex-hull',
+        slug: 'formaciones/lineas-compacidad-y-envolvente-convexa',
         status: 'published',
         metrics: ['Compacidad Δx / Δy', 'Compacidad recortada', 'Zwischenlinienraum', 'Convex Hull'],
         keywords: [
@@ -323,7 +324,7 @@ export const CURRICULUM: Chapter[] = [
         order: '2.5',
         title: 'Reconstruir la forma real: redes de pases y teoría de grafos',
         shortTitle: 'Redes de pases y teoría de grafos',
-        slug: '02-formaciones/05-redes-de-pases-y-grafos',
+        slug: 'formaciones/redes-de-pases-y-grafos',
         status: 'published',
         metrics: ['Pass Networks', 'Betweenness C_B', 'Closeness / Clustering', 'Aristas ΔxT', 'Elipses σ'],
         keywords: [
@@ -350,11 +351,11 @@ export const CURRICULUM: Chapter[] = [
           'Pipeline de ventana limpia, métricas de grafos, ponderación volumen vs. ΔxT y elipses de dispersión σ sobre Eslovenia vs. Dinamarca (Euro 2024) y Lorient vs. Bordeaux (Ligue 1).',
       },
       {
-        id: 'deteccion-automatica-y-tracking',
+        id: 'deteccion-automatica-y-seguimiento',
         order: '2.6',
         title: 'La frontera con Tracking 25 Hz: detección automática de formaciones',
         shortTitle: 'Tracking 25 Hz y detección automática',
-        slug: '02-formaciones/06-deteccion-automatica-y-tracking',
+        slug: 'formaciones/deteccion-automatica-y-seguimiento',
         status: 'published',
         metrics: ['Tracking 25 Hz', 'Algoritmo húngaro (EM)', 'Distancia de Wasserstein', 'CNN por fase'],
         keywords: [
@@ -381,21 +382,21 @@ export const CURRICULUM: Chapter[] = [
   {
     number: 3,
     code: '03',
-    slug: '03-roles',
+    slug: 'roles',
     title: 'Posiciones y roles tácticos',
     scopeTag: '21 perfiles KDE, radares 6 ejes, banda derecha y pares',
     centralQuestion:
       '¿Cómo separamos posición nominal de rol táctico real para construir radares de percentiles y grupos de pares que no mientan en scouting?',
-    keySheetSlug: '03-roles/03-dosier-global-de-roles',
+    keySheetSlug: 'roles/dosier-global-de-roles',
     summary:
       'Separación entre etiqueta nominal y rol táctico con mapas de calor KDE 120×80, radares de percentiles reales (6 ejes por posición), dosier global de 21 perfiles (con 2 extremos izq. y 3 der.) y grupos de pares.',
     sheets: [
       {
-        id: 'posiciones-vs-roles',
+        id: 'posiciones-frente-a-roles',
         order: '3.1',
         title: 'El mapa de posiciones vs. la realidad de los roles',
         shortTitle: 'Posiciones nominales vs. roles',
-        slug: '03-roles/01-posiciones-vs-roles',
+        slug: 'roles/posiciones-frente-a-roles',
         status: 'published',
         metrics: ['Posición vs. Rol', 'GROUP BY position', 'KDE 120×80', 'Radar 6 ejes'],
         keywords: [
@@ -419,7 +420,7 @@ export const CURRICULUM: Chapter[] = [
         order: '3.2',
         title: 'Cómo se clasifican los roles tácticos desde los datos',
         shortTitle: 'Clasificación de roles tácticos',
-        slug: '03-roles/02-anatomia-de-un-rol',
+        slug: 'roles/anatomia-de-un-rol',
         status: 'published',
         metrics: ['Taxonomías de roles', 'Clasificación 3 ejes', 'Banda derecha (y > 50)', 'KDE 30×20'],
         keywords: [
@@ -449,7 +450,7 @@ export const CURRICULUM: Chapter[] = [
         order: '3.3',
         title: 'Dosier global de roles tácticos (21 perfiles reales)',
         shortTitle: 'Dosier global (21 perfiles)',
-        slug: '03-roles/03-dosier-global-de-roles',
+        slug: 'roles/dosier-global-de-roles',
         status: 'published',
         metrics: ['21 perfiles reales', '8 competiciones · 424 PJ', 'Comparador A vs. B'],
         keywords: [
@@ -483,7 +484,7 @@ export const CURRICULUM: Chapter[] = [
         order: '3.4',
         title: 'Detectar roles con datos: grupos de pares, roles híbridos y trampas',
         shortTitle: 'Grupos de pares y trampas',
-        slug: '03-roles/04-grupos-de-pares-y-trampas',
+        slug: 'roles/grupos-de-pares-y-trampas',
         status: 'published',
         metrics: ['Peer Groups', 'Clustering conductual', 'Roles híbridos', 'Team-Style Bias'],
         keywords: [
@@ -507,12 +508,12 @@ export const CURRICULUM: Chapter[] = [
   {
     number: 4,
     code: '04',
-    slug: '04-momentos-del-juego',
+    slug: 'momentos-del-juego',
     title: 'Los 4 momentos del juego y balón parado',
     scopeTag: 'Field Tilt/ΔxT, xG/Monte Carlo, PPDA/PAdj, Game State y ABP',
     centralQuestion:
       '¿Qué métricas y controles de sesgo (varianza, PAdj, Game State y separación de ABP) permiten diagnosticar con rigor cada momento del partido?',
-    keySheetSlug: '04-momentos-del-juego/02-creacion-y-finalizacion',
+    keySheetSlug: 'momentos-del-juego/creacion-y-finalizacion',
     summary:
       'Salida y progresión (Field Tilt y ΔxT), creación y varianza de finalización (xG, PSxG y Monte Carlo), organización defensiva (PPDA y PAdj), transiciones bajo Game State y balón parado (ABP) sobre 5 partidos y un corpus de 115 jornadas.',
     sheets: [
@@ -521,7 +522,7 @@ export const CURRICULUM: Chapter[] = [
         order: '4.1',
         title: 'Organización ofensiva: salida y progresión',
         shortTitle: 'Salida, Field Tilt y ΔxT',
-        slug: '04-momentos-del-juego/01-salida-y-progresion',
+        slug: 'momentos-del-juego/salida-y-progresion',
         status: 'published',
         metrics: ['Field Tilt', 'ΔxT (12×8)', 'Pases/Cond. progresivas', 'Event vs. Tracking'],
         keywords: [
@@ -548,7 +549,7 @@ export const CURRICULUM: Chapter[] = [
         order: '4.2',
         title: 'Organización ofensiva: creación y finalización',
         shortTitle: 'Creación, xG y varianza',
-        slug: '04-momentos-del-juego/02-creacion-y-finalizacion',
+        slug: 'momentos-del-juego/creacion-y-finalizacion',
         status: 'published',
         metrics: ['xG / npxG', 'npxG/tiro', 'xA / PSxG', 'Monte Carlo (xPts)'],
         keywords: [
@@ -579,7 +580,7 @@ export const CURRICULUM: Chapter[] = [
         order: '4.3',
         title: 'Organización defensiva: presión, bloques y PAdj',
         shortTitle: 'Presión, PPDA y PAdj',
-        slug: '04-momentos-del-juego/03-organizacion-defensiva-y-ppda',
+        slug: 'momentos-del-juego/organizacion-defensiva-y-ppda',
         status: 'published',
         metrics: ['PPDA (x ≥ 48)', 'Altura defensiva', 'Recup. altas', 'PAdj'],
         keywords: [
@@ -603,11 +604,11 @@ export const CURRICULUM: Chapter[] = [
           'Disparadores de presión, sombras de cobertura, umbral PPDA (x ≥ 48), recuperaciones altas e inversión de ranking por ajuste de posesión (PAdj) en Camerún 1–1 Guinea (AFCON 2023).',
       },
       {
-        id: 'transiciones-y-game-state',
+        id: 'transiciones-y-estado-del-marcador',
         order: '4.4',
         title: 'Transiciones: ataque-defensa, defensa-ataque y Game State',
         shortTitle: 'Transiciones y Game State',
-        slug: '04-momentos-del-juego/04-transiciones-y-game-state',
+        slug: 'momentos-del-juego/transiciones-y-estado-del-marcador',
         status: 'published',
         metrics: ['Contrapresión', 'Rest Defense', 'Velocidad directa', 'Game State'],
         keywords: [
@@ -633,7 +634,7 @@ export const CURRICULUM: Chapter[] = [
         order: '4.5',
         title: 'Balón parado (ABP) y contaminación de datasets',
         shortTitle: 'Balón parado (ABP)',
-        slug: '04-momentos-del-juego/05-balon-parado-abp',
+        slug: 'momentos-del-juego/balon-parado-abp',
         status: 'published',
         metrics: ['Córners (1,117)', 'TL directos/indirectos', 'Saques banda', 'ABP vs. Open Play'],
         keywords: [
@@ -692,7 +693,7 @@ export function getPublishedSheets(): Array<
 }
 
 export function getChapterHref(slug: string): string {
-  return `/cuaderno/${slug}`;
+  return withBase(`/cuaderno/${slug}`);
 }
 
 export function getChapterBySlug(slug: string): Chapter | undefined {

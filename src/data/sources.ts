@@ -1,3 +1,4 @@
+import { withBase } from '../lib/paths';
 export interface PitchReferenceRow {
   label: string;
   coordX: string;
@@ -12,10 +13,10 @@ export interface SourceCitation {
   url?: string;
 }
 
-const CH01 = '/cuaderno/01-field-geometry-and-zones';
-const CH02 = '/cuaderno/02-formaciones';
-const CH03 = '/cuaderno/03-roles';
-const CH04 = '/cuaderno/04-momentos-del-juego';
+const CH01 = withBase('/cuaderno/geometria-de-campo-y-zonas');
+const CH02 = withBase('/cuaderno/formaciones');
+const CH03 = withBase('/cuaderno/roles');
+const CH04 = withBase('/cuaderno/momentos-del-juego');
 
 export const PITCH_REFERENCE_ROWS: PitchReferenceRow[] = [
   {
@@ -23,42 +24,42 @@ export const PITCH_REFERENCE_ROWS: PitchReferenceRow[] = [
     coordX: '0–40–80–120 · cada 30 yd',
     coordY: '0–80',
     usage: 'Altura de bloque, fases de juego y Field Tilt',
-    sheets: [{ order: '1.2', href: `${CH01}/02-tercios-cuatro-zonas-y-field-tilt` }],
+    sheets: [{ order: '1.2', href: `${CH01}/tercios-cuatro-zonas-y-inclinacion-de-campo` }],
   },
   {
     label: '5 carriles y Half-Spaces',
     coordX: '0–120',
     coordY: '18–30 y 50–62 (12 yd)',
     usage: 'Recepciones diagonales y cuadrícula de 20 zonas',
-    sheets: [{ order: '1.3', href: `${CH01}/03-carriles-half-spaces-y-20-zonas` }],
+    sheets: [{ order: '1.3', href: `${CH01}/carriles-espacios-intermedios-y-20-zonas` }],
   },
   {
     label: 'Zona 14 (18 zonas)',
     coordX: '80–100',
     coordY: '26.7–53.3 (equid.) · 18–62 (táct.)',
     usage: 'Filtración central y desplazamiento a Z13 / Z15',
-    sheets: [{ order: '1.4', href: `${CH01}/04-18-zonas-y-zona-14` }],
+    sheets: [{ order: '1.4', href: `${CH01}/18-zonas-y-zona-14` }],
   },
   {
     label: 'Microzonas del área',
     coordX: '94–102 · 102–114 · 114–120',
     coordY: '18–30 · 30–50 · 50–62',
     usage: 'Área chica, Zona Dorada, cutbacks y ángulos muertos',
-    sheets: [{ order: '1.5', href: `${CH01}/05-microzonas-del-area` }],
+    sheets: [{ order: '1.5', href: `${CH01}/microzonas-del-area` }],
   },
   {
     label: 'Matriz xT (12×8)',
     coordX: '12 columnas de 10 yd',
     coordY: '8 filas de 10 yd',
     usage: 'Valoración por cadenas de Markov y ΔxT',
-    sheets: [{ order: '1.6', href: `${CH01}/06-maup-y-expected-threat` }],
+    sheets: [{ order: '1.6', href: `${CH01}/maup-y-amenaza-esperada` }],
   },
   {
     label: 'Umbral PPDA (60%)',
     coordX: '≥ 48 (rival ≤ 72)',
     coordY: '0–80',
     usage: 'Intensidad de presión alta y geometría de bloque',
-    sheets: [{ order: '1.7', href: `${CH01}/07-espacio-defensivo-bloque-y-tracking` }],
+    sheets: [{ order: '1.7', href: `${CH01}/espacio-defensivo-bloque-y-seguimiento` }],
   },
   {
     label: 'Formaciones, fases y Shifts',
@@ -66,9 +67,9 @@ export const PITCH_REFERENCE_ROWS: PitchReferenceRow[] = [
     coordY: '0–80 (rival en 120−x, 80−y)',
     usage: 'Familias, mutación con/sin balón y Tactical Shifts',
     sheets: [
-      { order: '2.1', href: `${CH02}/01-taxonomia-y-familias` },
-      { order: '2.2', href: `${CH02}/02-mutacion-con-y-sin-balon` },
-      { order: '2.3', href: `${CH02}/03-emparejamientos-y-cambios` },
+      { order: '2.1', href: `${CH02}/taxonomia-y-familias` },
+      { order: '2.2', href: `${CH02}/mutacion-con-y-sin-balon` },
+      { order: '2.3', href: `${CH02}/emparejamientos-y-cambios` },
     ],
   },
   {
@@ -77,9 +78,9 @@ export const PITCH_REFERENCE_ROWS: PitchReferenceRow[] = [
     coordY: 'Elipses σ, mediana y roles EM',
     usage: 'Bloque recortado, aristas ΔxT y algoritmo húngaro',
     sheets: [
-      { order: '2.4', href: `${CH02}/04-lineas-compacidad-y-convex-hull` },
-      { order: '2.5', href: `${CH02}/05-redes-de-pases-y-grafos` },
-      { order: '2.6', href: `${CH02}/06-deteccion-automatica-y-tracking` },
+      { order: '2.4', href: `${CH02}/lineas-compacidad-y-envolvente-convexa` },
+      { order: '2.5', href: `${CH02}/redes-de-pases-y-grafos` },
+      { order: '2.6', href: `${CH02}/deteccion-automatica-y-seguimiento` },
     ],
   },
   {
@@ -88,10 +89,10 @@ export const PITCH_REFERENCE_ROWS: PitchReferenceRow[] = [
     coordY: 'Con/sin balón · 6 ejes p90',
     usage: 'Posiciones vs. roles, clasificación 4 capas, banda derecha, dosier 21 perfiles y scatter',
     sheets: [
-      { order: '3.1', href: `${CH03}/01-posiciones-vs-roles` },
-      { order: '3.2', href: `${CH03}/02-anatomia-de-un-rol` },
-      { order: '3.3', href: `${CH03}/03-dosier-global-de-roles` },
-      { order: '3.4', href: `${CH03}/04-grupos-de-pares-y-trampas` },
+      { order: '3.1', href: `${CH03}/posiciones-frente-a-roles` },
+      { order: '3.2', href: `${CH03}/anatomia-de-un-rol` },
+      { order: '3.3', href: `${CH03}/dosier-global-de-roles` },
+      { order: '3.4', href: `${CH03}/grupos-de-pares-y-trampas` },
     ],
   },
   {
@@ -100,11 +101,11 @@ export const PITCH_REFERENCE_ROWS: PitchReferenceRow[] = [
     coordY: '5 carriles · 6 zonas ABP · ≤15 s',
     usage: 'Progresión ΔxT, xG/Monte Carlo, defensa PAdj, transiciones por Game State y corpus ABP (115 PJ)',
     sheets: [
-      { order: '4.1', href: `${CH04}/01-salida-y-progresion` },
-      { order: '4.2', href: `${CH04}/02-creacion-y-finalizacion` },
-      { order: '4.3', href: `${CH04}/03-organizacion-defensiva-y-ppda` },
-      { order: '4.4', href: `${CH04}/04-transiciones-y-game-state` },
-      { order: '4.5', href: `${CH04}/05-balon-parado-abp` },
+      { order: '4.1', href: `${CH04}/salida-y-progresion` },
+      { order: '4.2', href: `${CH04}/creacion-y-finalizacion` },
+      { order: '4.3', href: `${CH04}/organizacion-defensiva-y-ppda` },
+      { order: '4.4', href: `${CH04}/transiciones-y-estado-del-marcador` },
+      { order: '4.5', href: `${CH04}/balon-parado-abp` },
     ],
   },
 ];

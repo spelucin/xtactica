@@ -8,24 +8,25 @@ import {
 } from '../data/curriculum';
 import { normalizeSearchText } from '../lib/search';
 
+
 interface Props {
   currentSlug?: string;
   currentChapterSlug?: string;
   currentPath?: string;
 }
 
-const { currentSlug = '', currentChapterSlug = '', currentPath = Astro.url.pathname } = Astro.props;
+const { currentSlug = '', currentChapterSlug = '', currentPath = stripBase(Astro.url.pathname) } = Astro.props;
 const totals = getTotalSheetCounts();
-const isChapters = currentPath.startsWith('/chapters') || currentPath.startsWith('/cuaderno');
+const isChapters = currentPath.startsWith('/capitulos') || currentPath.startsWith('/cuaderno');
 const isGlosario = currentPath.startsWith('/glosario');
 const isVideoteca = currentPath.startsWith('/videoteca');
 const isFuentes = currentPath.startsWith('/fuentes');
 
 const mobilePrimaryRoutes = [
-  { label: 'Capítulos', href: '/chapters', active: isChapters },
-  { label: 'Glosario', href: '/glosario', active: isGlosario },
-  { label: 'Videoteca', href: '/videoteca', active: isVideoteca },
-  { label: 'Fuentes', href: '/fuentes', active: isFuentes },
+  { label: 'Capítulos', href: withBase('/capitulos'), active: isChapters },
+  { label: 'Glosario', href: withBase('/glosario'), active: isGlosario },
+  { label: 'Videoteca', href: withBase('/videoteca'), active: isVideoteca },
+  { label: 'Fuentes', href: withBase('/fuentes'), active: isFuentes },
 ];
 
 const chapterItems = CURRICULUM.map((chapter) => {
@@ -40,6 +41,8 @@ const defaultStatusText =
   totals.published === totals.total
     ? `${totals.published} ${totals.published === 1 ? 'ficha disponible' : 'fichas disponibles'}`
     : `${totals.published} de ${totals.total} fichas disponibles`;
+
+import { stripBase, withBase } from '../lib/paths';
 ---
 
 <div class="sidebar-backdrop" data-sidebar-backdrop hidden></div>
@@ -49,7 +52,7 @@ const defaultStatusText =
     <!-- Brand masthead (persistent on desktop, drawer header on mobile) -->
     <div class="sidebar__brand-bar">
       <a
-        href="/"
+        href={withBase('/')}
         rel="home"
         class="sidebar__brand"
         aria-label="xTactica — Portada del cuaderno"
@@ -186,7 +189,7 @@ const defaultStatusText =
                   <li class="sidebar__item" data-sheet data-search={searchBlob}>
                     {isPublished ? (
                       <a
-                        href={`/cuaderno/${sheet.slug}`}
+                        href={withBase(`/cuaderno/${sheet.slug}`)}
                         class:list={['sidebar__link', { 'is-active': isActive }]}
                         aria-current={isActive ? 'page' : undefined}
                         data-sidebar-link

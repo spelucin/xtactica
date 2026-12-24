@@ -1,5 +1,7 @@
 import type { EntityId } from './entities';
 
+import { withBase } from '../lib/paths';
+
 export type MatchChapterCode = '01' | '02' | '04';
 
 export interface MatchSheetLink {
@@ -38,9 +40,9 @@ export interface CompetitionPoolEntry {
   profilesCount: number;
 }
 
-const CH01 = '/cuaderno/01-field-geometry-and-zones';
-const CH02 = '/cuaderno/02-formaciones';
-const CH04 = '/cuaderno/04-momentos-del-juego';
+const CH01 = withBase('/cuaderno/geometria-de-campo-y-zonas');
+const CH02 = withBase('/cuaderno/formaciones');
+const CH04 = withBase('/cuaderno/momentos-del-juego');
 
 export const VIDEOTECA_CHAPTER_FILTERS: Array<{ value: 'all' | MatchChapterCode; label: string }> = [
   { value: 'all', label: 'Todos' },
@@ -69,15 +71,15 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
       { label: 'FIFA+', url: 'https://www.fifa.com/en/watch/63XwuAOoqYgNW0Q3E9PxJG' },
     ],
     sheets: [
-      { order: '1.1', href: `${CH01}/01-coordenadas-y-proveedores` },
-      { order: '1.2', href: `${CH01}/02-tercios-cuatro-zonas-y-field-tilt` },
-      { order: '1.3', href: `${CH01}/03-carriles-half-spaces-y-20-zonas` },
-      { order: '1.4', href: `${CH01}/04-18-zonas-y-zona-14` },
-      { order: '1.5', href: `${CH01}/05-microzonas-del-area` },
-      { order: '1.6', href: `${CH01}/06-maup-y-expected-threat` },
-      { order: '1.7', href: `${CH01}/07-espacio-defensivo-bloque-y-tracking` },
+      { order: '1.1', href: `${CH01}/coordenadas-y-proveedores` },
+      { order: '1.2', href: `${CH01}/tercios-cuatro-zonas-y-inclinacion-de-campo` },
+      { order: '1.3', href: `${CH01}/carriles-espacios-intermedios-y-20-zonas` },
+      { order: '1.4', href: `${CH01}/18-zonas-y-zona-14` },
+      { order: '1.5', href: `${CH01}/microzonas-del-area` },
+      { order: '1.6', href: `${CH01}/maup-y-amenaza-esperada` },
+      { order: '1.7', href: `${CH01}/espacio-defensivo-bloque-y-seguimiento` },
     ],
-    dataUrl: '/data/arg-fra-2022/shots.json',
+    dataUrl: withBase('/data/arg-fra-2022/shots.json'),
   },
   {
     id: 'nap-tor-2016',
@@ -95,8 +97,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen Serie A (YouTube)', url: 'https://www.youtube.com/watch?v=VQ9_vIEkTRw' },
     ],
-    sheets: [{ order: '2.1', href: `${CH02}/01-taxonomia-y-familias` }],
-    dataUrl: '/data/cap2-formaciones/2-1-serie-a-taxonomia.json',
+    sheets: [{ order: '2.1', href: `${CH02}/taxonomia-y-familias` }],
+    dataUrl: withBase('/data/cap2-formaciones/2-1-serie-a-taxonomia.json'),
   },
   {
     id: 'sam-fro-2016',
@@ -115,8 +117,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen Serie A (YouTube)', url: 'https://www.youtube.com/watch?v=S5GWhma9kmY' },
     ],
-    sheets: [{ order: '2.1', href: `${CH02}/01-taxonomia-y-familias` }],
-    dataUrl: '/data/cap2-formaciones/2-1-serie-a-taxonomia.json',
+    sheets: [{ order: '2.1', href: `${CH02}/taxonomia-y-familias` }],
+    dataUrl: withBase('/data/cap2-formaciones/2-1-serie-a-taxonomia.json'),
   },
   {
     id: 'lev-bvb-2023',
@@ -135,8 +137,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen Bundesliga (YouTube)', url: 'https://www.youtube.com/watch?v=Dv_-Vh_BYjY' },
     ],
-    sheets: [{ order: '2.2', href: `${CH02}/02-mutacion-con-y-sin-balon` }],
-    dataUrl: '/data/cap2-formaciones/2-2-bundesliga-mutacion.json',
+    sheets: [{ order: '2.2', href: `${CH02}/mutacion-con-y-sin-balon` }],
+    dataUrl: withBase('/data/cap2-formaciones/2-2-bundesliga-mutacion.json'),
   },
   {
     id: 'per-can-2024',
@@ -155,8 +157,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen Copa América (YouTube)', url: 'https://www.youtube.com/watch?v=D7uXj6TKmeo' },
     ],
-    sheets: [{ order: '2.3', href: `${CH02}/03-emparejamientos-y-cambios` }],
-    dataUrl: '/data/cap2-formaciones/2-3-copa-america-shift.json',
+    sheets: [{ order: '2.3', href: `${CH02}/emparejamientos-y-cambios` }],
+    dataUrl: withBase('/data/cap2-formaciones/2-3-copa-america-shift.json'),
   },
   {
     id: 'kbfc-cfc-2022',
@@ -178,8 +180,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
         url: 'https://www.indiansuperleague.com/videos/highlights---kerala-blasters-fc-3-0-chennaiyin-fc---match-101-hero-isl-2021-22',
       },
     ],
-    sheets: [{ order: '2.4', href: `${CH02}/04-lineas-compacidad-y-convex-hull` }],
-    dataUrl: '/data/cap2-formaciones/2-4-isl-compacidad.json',
+    sheets: [{ order: '2.4', href: `${CH02}/lineas-compacidad-y-envolvente-convexa` }],
+    dataUrl: withBase('/data/cap2-formaciones/2-4-isl-compacidad.json'),
   },
   {
     id: 'svn-den-2024',
@@ -198,8 +200,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen Euro 2024 (YouTube)', url: 'https://www.youtube.com/watch?v=P-y9DVTmmTc' },
     ],
-    sheets: [{ order: '2.5', href: `${CH02}/05-redes-de-pases-y-grafos` }],
-    dataUrl: '/data/cap2-formaciones/2-5-euro-2024-svn-den.json',
+    sheets: [{ order: '2.5', href: `${CH02}/redes-de-pases-y-grafos` }],
+    dataUrl: withBase('/data/cap2-formaciones/2-5-euro-2024-svn-den.json'),
   },
   {
     id: 'lor-bdx-2015',
@@ -218,8 +220,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen Ligue 1 (YouTube)', url: 'https://www.youtube.com/watch?v=8JuWCrUU-3o' },
     ],
-    sheets: [{ order: '2.5', href: `${CH02}/05-redes-de-pases-y-grafos` }],
-    dataUrl: '/data/cap2-formaciones/2-5-ligue1-2015-lor-bdx.json',
+    sheets: [{ order: '2.5', href: `${CH02}/redes-de-pases-y-grafos` }],
+    dataUrl: withBase('/data/cap2-formaciones/2-5-ligue1-2015-lor-bdx.json'),
   },
   {
     id: 'metrica-sg2',
@@ -236,8 +238,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Repositorio Metrica (GitHub)', url: 'https://github.com/metrica-sports/sample-data' },
     ],
-    sheets: [{ order: '2.6', href: `${CH02}/06-deteccion-automatica-y-tracking` }],
-    dataUrl: '/data/cap2-formaciones/2-6-metrica-tracking-roles.json',
+    sheets: [{ order: '2.6', href: `${CH02}/deteccion-automatica-y-seguimiento` }],
+    dataUrl: withBase('/data/cap2-formaciones/2-6-metrica-tracking-roles.json'),
   },
   {
     id: 'lev-rbl-2023',
@@ -256,8 +258,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen Bundesliga (YouTube)', url: 'https://www.youtube.com/watch?v=FEeOAD2OB1U' },
     ],
-    sheets: [{ order: '4.1', href: `${CH04}/01-salida-y-progresion` }],
-    dataUrl: '/data/cap4-momentos/4-1-progresion-xt.json',
+    sheets: [{ order: '4.1', href: `${CH04}/salida-y-progresion` }],
+    dataUrl: withBase('/data/cap4-momentos/4-1-progresion-xt.json'),
   },
   {
     id: 'ven-mex-2024',
@@ -276,8 +278,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen Copa América (YouTube)', url: 'https://www.youtube.com/watch?v=cXpjdhToIL0' },
     ],
-    sheets: [{ order: '4.2', href: `${CH04}/02-creacion-y-finalizacion` }],
-    dataUrl: '/data/cap4-momentos/4-2-finalizacion-xg-upset.json',
+    sheets: [{ order: '4.2', href: `${CH04}/creacion-y-finalizacion` }],
+    dataUrl: withBase('/data/cap4-momentos/4-2-finalizacion-xg-upset.json'),
   },
   {
     id: 'cmr-gui-2024',
@@ -296,8 +298,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen CAF TV (YouTube)', url: 'https://www.youtube.com/watch?v=xm_oVEmo25U' },
     ],
-    sheets: [{ order: '4.3', href: `${CH04}/03-organizacion-defensiva-y-ppda` }],
-    dataUrl: '/data/cap4-momentos/4-3-defensa-ppda-padj.json',
+    sheets: [{ order: '4.3', href: `${CH04}/organizacion-defensiva-y-ppda` }],
+    dataUrl: withBase('/data/cap4-momentos/4-3-defensa-ppda-padj.json'),
   },
   {
     id: 'om-asm-2015',
@@ -316,8 +318,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen Ligue 1 (YouTube)', url: 'https://www.youtube.com/watch?v=ZN9OqvbdE7c' },
     ],
-    sheets: [{ order: '4.4', href: `${CH04}/04-transiciones-y-game-state` }],
-    dataUrl: '/data/cap4-momentos/4-4-transiciones-game-state.json',
+    sheets: [{ order: '4.4', href: `${CH04}/transiciones-y-estado-del-marcador` }],
+    dataUrl: withBase('/data/cap4-momentos/4-4-transiciones-game-state.json'),
   },
   {
     id: 'ofc-cfc-2022',
@@ -336,8 +338,8 @@ export const FEATURED_MATCHES: VideotecaMatch[] = [
     videoLinks: [
       { label: 'Resumen ISL (YouTube)', url: 'https://www.youtube.com/watch?v=Igomf-YUFs8' },
     ],
-    sheets: [{ order: '4.5', href: `${CH04}/05-balon-parado-abp` }],
-    dataUrl: '/data/cap4-momentos/4-5-balon-parado-abp.json',
+    sheets: [{ order: '4.5', href: `${CH04}/balon-parado-abp` }],
+    dataUrl: withBase('/data/cap4-momentos/4-5-balon-parado-abp.json'),
   },
 ];
 

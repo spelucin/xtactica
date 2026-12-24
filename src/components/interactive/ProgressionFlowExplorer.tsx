@@ -11,6 +11,8 @@ import type { ECOption } from '../charts/echartsCore';
 import { escapeHtml, XT_COLORS, XT_FONT_FAMILY, xtTooltipBase } from '../charts/xtacticaTheme';
 import type { EntityId } from '../../data/entities';
 
+import { withBase } from '../../lib/paths';
+
 interface ProgressiveAction {
   id: string;
   player: string;
@@ -100,7 +102,7 @@ function arrowHeadPoints(x1: number, y1: number, x2: number, y2: number, size = 
 }
 
 export function ProgressionFlowExplorer({
-  dataUrl = '/data/cap4-momentos/4-1-progresion-xt.json',
+  dataUrl = withBase('/data/cap4-momentos/4-1-progresion-xt.json'),
 }: {
   dataUrl?: string;
 }) {

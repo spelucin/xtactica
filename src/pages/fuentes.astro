@@ -9,6 +9,8 @@ import {
   PITCH_REFERENCE_ROWS,
   TACTICAL_SOURCES,
 } from '../data/sources';
+
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout
@@ -29,7 +31,7 @@ import {
         <span class="text-subtle" aria-hidden="true">·</span>
         <a href="#bibliografia" class="source-link">Bibliografía</a>
         <span class="text-subtle" aria-hidden="true">·</span>
-        <a href="/videoteca" class="source-link">Ver partidos en Videoteca →</a>
+        <a href={withBase('/videoteca')} class="source-link">Ver partidos en Videoteca →</a>
       </nav>
     </header>
 
@@ -217,9 +219,9 @@ import {
       <p class="text-sm text-muted">
         Los créditos y licencias de retratos de jugadores, banderas, escudos, proveedores de datos
         abiertos y software se centralizan en{' '}
-        <a href="/atribuciones" class="source-link">Atribuciones y licencias</a>. Los partidos
+        <a href={withBase('/atribuciones')} class="source-link">Atribuciones y licencias</a>. Los partidos
         reales analizados con sus enlaces de vídeo están en{' '}
-        <a href="/videoteca" class="source-link">Videoteca</a>.
+        <a href={withBase('/videoteca')} class="source-link">Videoteca</a>.
       </p>
     </aside>
   </div>

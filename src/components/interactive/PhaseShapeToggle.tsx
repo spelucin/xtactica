@@ -7,6 +7,8 @@ import { EntityMark } from './EntityMark';
 import { useJsonData } from './useJsonData';
 import { FIVE_LANES_ZONES, pitchToSvgPoint } from './pitchMath';
 import { teamNameToEntity } from '../../data/entities';
+import { withBase } from '../../lib/paths';
+
 import {
   classifyLane,
   formatAttribution,
@@ -31,7 +33,7 @@ export interface PhaseShapeToggleProps {
 }
 
 export function PhaseShapeToggle({
-  dataUrl = '/data/cap2-formaciones/2-2-bundesliga-mutacion.json',
+  dataUrl = withBase('/data/cap2-formaciones/2-2-bundesliga-mutacion.json'),
 }: PhaseShapeToggleProps) {
   const { data, error } = useJsonData<PhaseDataset>(dataUrl, 'Error cargando fases.');
 

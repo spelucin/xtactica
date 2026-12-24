@@ -7,6 +7,8 @@ import { useJsonData } from './useJsonData';
 import { computeConvexHull, FIVE_LANES_ZONES, pitchToSvgPoint, polygonArea } from './pitchMath';
 import type { Cap2Source } from './formationHelpers';
 
+import { withBase } from '../../lib/paths';
+
 interface FixedAvgPlayer {
   jersey: string;
   x: number;
@@ -67,7 +69,7 @@ export interface RoleAssignmentDemoProps {
 }
 
 export function RoleAssignmentDemo({
-  dataUrl = '/data/cap2-formaciones/2-6-metrica-tracking-roles.json',
+  dataUrl = withBase('/data/cap2-formaciones/2-6-metrica-tracking-roles.json'),
 }: RoleAssignmentDemoProps) {
   const { data, error } = useJsonData<TrackingDataset>(dataUrl, 'Error cargando tracking.');
 

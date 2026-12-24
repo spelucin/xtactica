@@ -4,6 +4,8 @@ import { Pitch120x80 } from './Pitch120x80';
 import { SegmentedControl } from './SegmentedControl';
 import { EntityMark } from './EntityMark';
 import { useJsonData } from './useJsonData';
+import { withBase } from '../../lib/paths';
+
 import {
   computeConvexHull,
   computeVoronoiPolygons,
@@ -61,7 +63,7 @@ export interface SpatialBlockExplorerProps {
 }
 
 export function SpatialBlockExplorer({
-  dataUrl = '/data/arg-fra-2022/pass_network.json',
+  dataUrl = withBase('/data/arg-fra-2022/pass_network.json'),
 }: SpatialBlockExplorerProps) {
   const { data, error } = useJsonData<PassDataset>(dataUrl, 'Error al cargar datos.');
   const [team, setTeam] = useState<TeamKey>('Argentina');

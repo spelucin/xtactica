@@ -6,6 +6,8 @@ import { EntityMark } from './EntityMark';
 import { useJsonData } from './useJsonData';
 import { pitchToSvgPoint } from './pitchMath';
 
+import { withBase } from '../../lib/paths';
+
 interface DefensiveAction {
   minute: number;
   period: number;
@@ -56,7 +58,7 @@ const TYPE_COLOR: Record<string, string> = {
 };
 
 export function DefensiveMap({
-  dataUrl = '/data/arg-fra-2022/defensive_actions.json',
+  dataUrl = withBase('/data/arg-fra-2022/defensive_actions.json'),
 }: DefensiveMapProps) {
   const { data, error } = useJsonData<DefensiveDataset>(dataUrl, 'Error cargando acciones defensivas.');
   const [team, setTeam] = useState<TeamKey>('Argentina');

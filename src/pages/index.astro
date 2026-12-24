@@ -14,7 +14,7 @@ const totalSources =
 const notebookSections = [
   {
     title: 'Índice de capítulos',
-    href: '/chapters',
+    href: withBase('/capitulos'),
     meta: `${CURRICULUM.length} capítulos · ${totals.published} fichas`,
     description:
       'Recorrido completo del cuaderno desde la geometría de cancha 120×80 y las formaciones hasta los roles tácticos y los cuatro momentos del juego.',
@@ -22,7 +22,7 @@ const notebookSections = [
   },
   {
     title: 'Glosario',
-    href: '/glosario',
+    href: withBase('/glosario'),
     meta: `${GLOSSARY_ENTRIES.length} términos · ${GLOSSARY_NOTATIONS.length} símbolos`,
     description:
       'Definiciones operativas de métricas, zonas, estructuras y notación común, filtrables por capítulo, categoría o índice alfabético con enlace a su ficha.',
@@ -30,7 +30,7 @@ const notebookSections = [
   },
   {
     title: 'Videoteca de partidos',
-    href: '/videoteca',
+    href: withBase('/videoteca'),
     meta: `${FEATURED_MATCHES.length} partidos · ${CHAPTER03_POOL_SUMMARY.length} ligas y torneos`,
     description:
       'Encuentros reales analizados con su match_id verificable en StatsBomb o Metrica, qué patrón táctico observar en vídeo y enlaces a resúmenes oficiales.',
@@ -38,13 +38,15 @@ const notebookSections = [
   },
   {
     title: 'Metodología y fuentes',
-    href: '/fuentes',
+    href: withBase('/fuentes'),
     meta: `${LOCAL_DATASETS.length} datasets JSON · ${totalSources} referencias`,
     description:
       'Coordenadas de referencia del plano único StatsBomb 120×80, archivos JSON locales listos para auditar sin scraping y bibliografía táctica y académica.',
     cta: 'Revisar metodología y fuentes',
   },
 ];
+
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout
@@ -61,11 +63,11 @@ const notebookSections = [
       </p>
 
       <div class="home-hero__actions">
-        <a href="/chapters" class="home-btn home-btn--primary">
+        <a href={withBase('/capitulos')} class="home-btn home-btn--primary">
           Explorar capítulos
         </a>
         {firstSheet && (
-          <a href={`/cuaderno/${firstSheet.slug}`} class="home-btn home-btn--secondary">
+          <a href={withBase(`/cuaderno/${firstSheet.slug}`)} class="home-btn home-btn--secondary">
             <span>Empezar en <span class="tabular">{firstSheet.order}</span></span>
           </a>
         )}
@@ -92,7 +94,7 @@ const notebookSections = [
           Cada ficha trabaja con partidos y futbolistas reales sobre coordenadas{' '}
           <span class="tabular">StatsBomb 120×80</span>, advierte las trampas estadísticas de cada
           métrica y cierra con su traducción a lenguaje de vestuario. Puedes revisar el mapa
-          completo en el <a href="/chapters">índice de capítulos</a> o saltar a cualquier concepto
+          completo en el <a href={withBase('/capitulos')}>índice de capítulos</a> o saltar a cualquier concepto
           desde el menú lateral y el buscador (<span class="tabular">⌘K</span>).
         </p>
       </div>
@@ -144,8 +146,8 @@ const notebookSections = [
           Se edita de forma independiente y abierta, sin registro, publicidad ni rastreadores, a
           partir de muestras públicas verificables y software libre. Consulta el detalle de
           proveedores, licencias gráficas y paquetes en{' '}
-          <a href="/atribuciones">Atribuciones y licencias</a> y el funcionamiento técnico del sitio
-          en <a href="/privacidad">Privacidad</a>.
+          <a href={withBase('/atribuciones')}>Atribuciones y licencias</a> y el funcionamiento técnico del sitio
+          en <a href={withBase('/privacidad')}>Privacidad</a>.
         </p>
       </div>
     </section>

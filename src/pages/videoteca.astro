@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { VideotecaExplorer } from '../components/interactive/VideotecaExplorer';
 import { CHAPTER03_POOL_SUMMARY, FEATURED_MATCHES } from '../data/matches';
+
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout
@@ -29,11 +31,11 @@ import { CHAPTER03_POOL_SUMMARY, FEATURED_MATCHES } from '../data/matches';
         <span class="tabular">21</span> perfiles y <span class="tabular">987</span> pares{' '}
         <span class="tabular">≥ 270&apos;</span>) en lugar de encuentros aislados. Puedes explorar
         esos perfiles en el{' '}
-        <a href="/cuaderno/03-roles/03-dosier-global-de-roles" class="source-link">
+        <a href={withBase('/cuaderno/roles/dosier-global-de-roles')} class="source-link">
           Dosier global de roles (3.3)
         </a>{' '}
         o auditar los conjuntos de datos en{' '}
-        <a href="/fuentes#datasets" class="source-link">
+        <a href={withBase('/fuentes#datasets')} class="source-link">
           Metodología y fuentes
         </a>
         .

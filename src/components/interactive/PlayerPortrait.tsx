@@ -1,3 +1,4 @@
+import { withBase } from '../../lib/paths';
 /**
  * Retrato editorial de los 21 futbolistas (Capítulo 03) con miniaturas WebP @2x
  * pre-generadas mediante Lanczos (`scripts/build_player_thumbnails.py`) para evitar
@@ -74,8 +75,8 @@ export function PlayerPortrait({
   }
 
   const spec = SIZE_SPECS[size];
-  const webpSrc = `/assets/players/${spec.folder}/${roleId}.webp`;
-  const fallbackSrc = `/assets/players/${roleId}.jpg`;
+  const webpSrc = withBase(`/assets/players/${spec.folder}/${roleId}.webp`);
+  const fallbackSrc = withBase(`/assets/players/${roleId}.jpg`);
 
   return (
     <span class={cls}>

@@ -11,6 +11,8 @@ import { XT_COLORS, XT_FONT_FAMILY } from '../charts/xtacticaTheme';
 import { pitchToSvgPoint, type PitchOrientation } from './pitchMath';
 import type { EntityId } from '../../data/entities';
 
+import { withBase } from '../../lib/paths';
+
 interface Cap4Shot {
   id: string;
   team: string;
@@ -123,7 +125,7 @@ function shotRadius(xg: number): number {
 }
 
 export function ShotCreationExplorer({
-  dataUrl = '/data/cap4-momentos/4-2-finalizacion-xg-upset.json',
+  dataUrl = withBase('/data/cap4-momentos/4-2-finalizacion-xg-upset.json'),
 }: {
   dataUrl?: string;
 }) {

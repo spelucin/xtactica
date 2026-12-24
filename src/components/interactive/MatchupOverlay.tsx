@@ -6,6 +6,8 @@ import { EntityMark } from './EntityMark';
 import { useJsonData } from './useJsonData';
 import { FIVE_LANES_ZONES, pitchToSvgPoint } from './pitchMath';
 import { teamNameToEntity } from '../../data/entities';
+import { withBase } from '../../lib/paths';
+
 import {
   formatAttribution,
   positionLabelEs,
@@ -62,7 +64,7 @@ const LANE_KEYS: Array<{ key: keyof Cap2TeamNetwork['final_third_by_lane']; labe
 ];
 
 export function MatchupOverlay({
-  dataUrl = '/data/cap2-formaciones/2-3-copa-america-shift.json',
+  dataUrl = withBase('/data/cap2-formaciones/2-3-copa-america-shift.json'),
 }: MatchupOverlayProps) {
   const { data, error } = useJsonData<MatchupDataset>(dataUrl, 'Error cargando emparejamiento.');
 

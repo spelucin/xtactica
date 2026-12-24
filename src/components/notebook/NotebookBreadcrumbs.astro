@@ -9,12 +9,14 @@ interface Props {
 }
 
 const { chapterCode, chapterTitle, chapterHref, sheetOrder } = Astro.props;
+
+import { withBase } from '../../lib/paths';
 ---
 
 <nav class="nb-crumbs" aria-label="Ruta de navegación" data-crumbs>
   <ol class="nb-crumbs__list text-sm tabular">
-    <li class="nb-crumbs__item nb-crumbs__item--home"><a href="/">Inicio</a></li>
-    <li class="nb-crumbs__item"><a href="/chapters">Capítulos</a></li>
+    <li class="nb-crumbs__item nb-crumbs__item--home"><a href={withBase('/')}>Inicio</a></li>
+    <li class="nb-crumbs__item"><a href={withBase('/capitulos')}>Capítulos</a></li>
     <li class="nb-crumbs__item nb-crumbs__item--chapter">
       <a href={chapterHref} title={`Capítulo ${chapterCode} · ${chapterTitle}`}>
         Cap. {chapterCode}<span class="nb-crumbs__chapter-title"> · {chapterTitle}</span>

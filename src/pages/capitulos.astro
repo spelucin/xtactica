@@ -8,6 +8,8 @@ import {
 } from '../data/curriculum';
 
 const totals = getTotalSheetCounts();
+
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout
@@ -46,7 +48,7 @@ const totals = getTotalSheetCounts();
               {chapter.sheets.map((sheet) => (
                 <li class="chap-dir__sheet-item">
                   {sheet.status === 'published' ? (
-                    <a href={`/cuaderno/${sheet.slug}`} class="chap-dir__sheet-link">
+                    <a href={withBase(`/cuaderno/${sheet.slug}`)} class="chap-dir__sheet-link">
                       <span class="chap-dir__sheet-order tabular">{sheet.order}</span>
                       <span class="chap-dir__sheet-title">{sheet.title}</span>
                     </a>

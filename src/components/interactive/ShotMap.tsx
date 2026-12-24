@@ -8,6 +8,8 @@ import { EntityMark } from './EntityMark';
 import { useJsonData } from './useJsonData';
 import { pitchToSvgPoint, type PitchOrientation } from './pitchMath';
 
+import { withBase } from '../../lib/paths';
+
 export interface ShotRecord {
   id: string;
   team: string;
@@ -119,7 +121,7 @@ function shotRadius(xg: number): number {
 }
 
 export function ShotMap({
-  dataUrl = '/data/arg-fra-2022/shots.json',
+  dataUrl = withBase('/data/arg-fra-2022/shots.json'),
   showRaceChart = true,
   defaultScope = 'all',
 }: ShotMapProps) {

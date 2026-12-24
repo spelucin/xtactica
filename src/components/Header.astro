@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { stripBase } from '../lib/paths';
 
 interface Props {
   currentPath?: string;
@@ -9,7 +10,7 @@ interface Props {
 }
 
 const {
-  currentPath = Astro.url.pathname,
+  currentPath = stripBase(Astro.url.pathname),
   hasSidebar = true,
   showBrandOnDesktop = false,
   contextLabel = '',
@@ -18,31 +19,33 @@ const {
 const navItems = [
   {
     label: 'Capítulos',
-    href: '/chapters',
-    active: currentPath.startsWith('/chapters') || currentPath.startsWith('/cuaderno'),
+    href: withBase('/capitulos'),
+    active: currentPath.startsWith('/capitulos') || currentPath.startsWith('/cuaderno'),
   },
   {
     label: 'Glosario',
-    href: '/glosario',
+    href: withBase('/glosario'),
     active: currentPath.startsWith('/glosario'),
   },
   {
     label: 'Videoteca',
-    href: '/videoteca',
+    href: withBase('/videoteca'),
     active: currentPath.startsWith('/videoteca'),
   },
   {
     label: 'Fuentes',
-    href: '/fuentes',
+    href: withBase('/fuentes'),
     active: currentPath.startsWith('/fuentes'),
   },
 ];
+
+import { withBase } from '../lib/paths';
 ---
 
 <header class:list={['site-header', { 'site-header--standalone': !hasSidebar }]}>
   <div class="site-header__inner">
     <a
-      href="/"
+      href={withBase('/')}
       rel="home"
       class:list={['site-header__brand', { 'site-header__brand--always': showBrandOnDesktop }]}
       aria-label="xTactica — Portada del cuaderno"

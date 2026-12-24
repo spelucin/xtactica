@@ -33,19 +33,21 @@ const {
 } = Astro.props;
 
 const fullTitle = title === 'xTactica' ? 'xTactica — Expected Tactics' : `${title} · xTactica`;
-const currentPath = Astro.url.pathname;
+const currentPath = stripBase(Astro.url.pathname);
 const footerLinks = [
   {
     label: 'Atribuciones y licencias',
-    href: '/atribuciones',
+    href: withBase('/atribuciones'),
     active: currentPath.startsWith('/atribuciones'),
   },
   {
     label: 'Privacidad',
-    href: '/privacidad',
+    href: withBase('/privacidad'),
     active: currentPath.startsWith('/privacidad'),
   },
 ];
+
+import { stripBase, withBase } from '../lib/paths';
 ---
 
 <!doctype html>
@@ -54,7 +56,7 @@ const footerLinks = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

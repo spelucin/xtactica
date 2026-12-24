@@ -10,6 +10,8 @@ import type { ECOption } from '../charts/echartsCore';
 import { escapeHtml, XT_COLORS, XT_FONT_FAMILY, xtTooltipBase } from '../charts/xtacticaTheme';
 import type { EntityId } from '../../data/entities';
 
+import { withBase } from '../../lib/paths';
+
 interface GoalEvent {
   minute: number;
   second: number;
@@ -110,7 +112,7 @@ function arrowHead(x1: number, y1: number, x2: number, y2: number, size = 1.7): 
 }
 
 export function TransitionExplorer({
-  dataUrl = '/data/cap4-momentos/4-4-transiciones-game-state.json',
+  dataUrl = withBase('/data/cap4-momentos/4-4-transiciones-game-state.json'),
 }: {
   dataUrl?: string;
 }) {

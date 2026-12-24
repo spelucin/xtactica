@@ -11,6 +11,8 @@ import type { ECOption } from '../charts/echartsCore';
 import { escapeHtml, XT_COLORS, XT_FONT_FAMILY, xtTooltipBase } from '../charts/xtacticaTheme';
 import type { EntityId } from '../../data/entities';
 
+import { withBase } from '../../lib/paths';
+
 interface DefensiveAction {
   minute: number;
   period: number;
@@ -84,7 +86,7 @@ interface DefenseDataset {
 type LayerFilter = 'all' | 'pressure' | 'high_turnover' | 'tackle_int';
 
 export function PressingBlockExplorer({
-  dataUrl = '/data/cap4-momentos/4-3-defensa-ppda-padj.json',
+  dataUrl = withBase('/data/cap4-momentos/4-3-defensa-ppda-padj.json'),
 }: {
   dataUrl?: string;
 }) {

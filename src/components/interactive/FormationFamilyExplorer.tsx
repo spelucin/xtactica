@@ -11,6 +11,8 @@ import { EntityMark } from './EntityMark';
 import { useJsonData } from './useJsonData';
 import { FIVE_LANES_ZONES, pitchToSvgPoint } from './pitchMath';
 import type { EntityId } from '../../data/entities';
+import { withBase } from '../../lib/paths';
+
 import {
   classifyLane,
   positionLabelEs,
@@ -63,7 +65,7 @@ export interface FormationFamilyExplorerProps {
 }
 
 export function FormationFamilyExplorer({
-  dataUrl = '/data/cap2-formaciones/2-1-serie-a-taxonomia.json',
+  dataUrl = withBase('/data/cap2-formaciones/2-1-serie-a-taxonomia.json'),
 }: FormationFamilyExplorerProps) {
   const { data, error } = useJsonData<TaxonomyDataset>(dataUrl, 'Error cargando taxonomía.');
 

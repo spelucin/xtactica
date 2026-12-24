@@ -8,6 +8,8 @@ import { SegmentedControl } from './SegmentedControl';
 import { useJsonData } from './useJsonData';
 import type { ScatterDataset, ScatterPoint } from './roleTypes';
 
+import { withBase } from '../../lib/paths';
+
 type ScatterPosKey = 'ST' | 'FB' | 'CB' | 'MF' | 'W';
 
 export interface RoleScatterMapProps {
@@ -41,7 +43,7 @@ interface ScatterDatum {
  * - Hover/click sincronizado bidireccionalmente con el panel lateral de inspección.
  */
 export function RoleScatterMap({
-  dataUrl = '/data/cap3-roles/role_scatter_pool.json',
+  dataUrl = withBase('/data/cap3-roles/role_scatter_pool.json'),
   initialPos = 'ST',
 }: RoleScatterMapProps) {
   const { data, error } = useJsonData<ScatterDataset>(dataUrl, 'Error cargando scatter.');

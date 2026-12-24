@@ -8,6 +8,8 @@ import type { SearchIndexItem, SearchIndexPayload } from '../lib/search';
 import rolesDossier from '../../public/data/cap3-roles/roles_dossier.json';
 import wikimediaManifest from '../../public/assets/wikimedia-manifest.json';
 
+import { withBase } from '../lib/paths';
+
 interface RawRoleEntry {
   role_id: string;
   pos_group: string;
@@ -42,7 +44,7 @@ export const GET: APIRoute = () => {
       title: sheet.title,
       subtitle: `Capítulo ${sheet.chapterCode} · ${sheet.chapterTitle}`,
       description: sheet.summary,
-      href: `/cuaderno/${sheet.slug}`,
+      href: withBase(`/cuaderno/${sheet.slug}`),
       badge: sheet.order,
       tags: sheet.metrics ?? [],
       keywords: [
@@ -68,13 +70,13 @@ export const GET: APIRoute = () => {
       subtitle: `${r.role_name_es} · ${r.team} (${r.competition})`,
       description: r.anatomy.function_es,
       trap: r.anatomy.trap_es,
-      href: `/cuaderno/03-roles/03-dosier-global-de-roles?role=${encodeURIComponent(r.role_id)}`,
+      href: withBase(`/cuaderno/roles/dosier-global-de-roles?role=${encodeURIComponent(r.role_id)}`),
       badge: r.pos_group,
       roleId: r.role_id,
       entity: r.entity,
       sheetRef: {
         order: '3.3',
-        href: `/cuaderno/03-roles/03-dosier-global-de-roles?role=${encodeURIComponent(r.role_id)}`,
+        href: withBase(`/cuaderno/roles/dosier-global-de-roles?role=${encodeURIComponent(r.role_id)}`),
       },
       tags: [
         r.pos_label_es,
@@ -103,7 +105,7 @@ export const GET: APIRoute = () => {
       subtitle: `${g.category} · Cap ${g.chapterCode}`,
       description: g.definition,
       trap: g.trap,
-      href: `/glosario?q=${encodeURIComponent(g.term)}`,
+      href: withBase(`/glosario?q=${encodeURIComponent(g.term)}`),
       badge: `Ficha ${g.sheetOrder}`,
       sheetRef: { order: g.sheetOrder, href: g.sheetHref },
       tags: [g.category, `Capítulo ${g.chapterCode}`],
@@ -123,7 +125,7 @@ export const GET: APIRoute = () => {
       title: matchTitle,
       subtitle: `${m.competition} · ${m.date}`,
       description: m.whatToWatch,
-      href: `/videoteca?q=${encodeURIComponent(m.matchId)}`,
+      href: withBase(`/videoteca?q=${encodeURIComponent(m.matchId)}`),
       badge: m.matchId,
       entities,
       sheetRef: firstSheet,
@@ -192,19 +194,19 @@ export const GET: APIRoute = () => {
       title: 'Portada del cuaderno',
       subtitle: 'xTactica · Prefacio y secciones',
       description: 'Prefacio del cuaderno y acceso directo al índice de capítulos, glosario, videoteca y metodología sobre StatsBomb 120×80.',
-      href: '/',
+      href: withBase('/'),
       badge: 'Inicio',
       keywords: 'inicio portada home prefacio secciones acerca sobre autor cuaderno xtactica',
     },
     {
-      id: 'page:chapters',
+      id: 'page:capitulos',
       kind: 'page',
       title: 'Capítulos del cuaderno',
       subtitle: `${CURRICULUM.length} capítulos · ${publishedCount} fichas ordenadas`,
       description: 'Índice estructurado de los 4 capítulos con preguntas guía, conteos reales y acceso a las 22 fichas.',
-      href: '/chapters',
+      href: withBase('/capitulos'),
       badge: `${CURRICULUM.length} Cap.`,
-      keywords: 'capitulos chapters indice recorrido cuaderno modulos fichas',
+      keywords: 'capitulos indice recorrido cuaderno modulos fichas',
     },
     ...chapterPages,
     {
@@ -213,7 +215,7 @@ export const GET: APIRoute = () => {
       title: 'Glosario de métricas',
       subtitle: `${glossCount} conceptos + convenciones de símbolos`,
       description: 'Definiciones operativas de todos los conceptos espaciales, estructurales, de roles y momentos del juego.',
-      href: '/glosario',
+      href: withBase('/glosario'),
       badge: String(glossCount),
       keywords: 'glosario definiciones simbolos siglas n p90 npxg xa z14 ppda padj abp',
     },
@@ -223,7 +225,7 @@ export const GET: APIRoute = () => {
       title: 'Videoteca de partidos',
       subtitle: `${matchCount} partidos verificados + pool de 424 partidos`,
       description: 'Índice de partidos reales citados con match_id verificable, qué observar y enlaces oficiales de vídeo.',
-      href: '/videoteca',
+      href: withBase('/videoteca'),
       badge: `${matchCount} PJ`,
       keywords: 'videoteca videos partidos resumenes youtube match_id highlights',
     },
@@ -233,7 +235,7 @@ export const GET: APIRoute = () => {
       title: 'Metodología y fuentes',
       subtitle: `Estándar 120×80 · ${datasetCount} JSON · Bibliografía`,
       description: 'Plano StatsBomb 120×80, tabla de datasets locales verificados y bibliografía táctica y académica.',
-      href: '/fuentes',
+      href: withBase('/fuentes'),
       badge: `${datasetCount} JSON`,
       keywords: 'fuentes metodologia bibliografia datasets estandar statsbomb',
     },
@@ -243,7 +245,7 @@ export const GET: APIRoute = () => {
       title: 'Atribuciones y licencias',
       subtitle: `Datos abiertos · ${roles.length} retratos · ${svgCount} SVG · OSS`,
       description: 'Créditos y licencias de StatsBomb, Metrica, Wikimedia Commons, fotografías de futbolistas y software libre.',
-      href: '/atribuciones',
+      href: withBase('/atribuciones'),
       badge: 'Créditos',
       keywords: 'atribuciones licencias creditos wikimedia retratos escudos banderas oss',
     },
@@ -253,7 +255,7 @@ export const GET: APIRoute = () => {
       title: 'Privacidad',
       subtitle: 'Sitio estático sin cookies ni rastreadores',
       description: 'Arquitectura estática, ausencia de cookies y seguimiento, carga de tipografía Google Fonts y enlaces externos.',
-      href: '/privacidad',
+      href: withBase('/privacidad'),
       badge: 'Legal',
       keywords: 'privacidad cookies datos personales google fonts legal',
     },

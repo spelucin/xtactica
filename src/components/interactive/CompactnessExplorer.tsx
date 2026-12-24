@@ -6,6 +6,8 @@ import { EntityMark } from './EntityMark';
 import { useJsonData } from './useJsonData';
 import { computeConvexHull, pitchToSvgPoint, polygonArea } from './pitchMath';
 import { teamNameToEntity } from '../../data/entities';
+import { withBase } from '../../lib/paths';
+
 import {
   formatAttribution,
   LINE_ES,
@@ -30,7 +32,7 @@ export interface CompactnessExplorerProps {
 }
 
 export function CompactnessExplorer({
-  dataUrl = '/data/cap2-formaciones/2-4-isl-compacidad.json',
+  dataUrl = withBase('/data/cap2-formaciones/2-4-isl-compacidad.json'),
 }: CompactnessExplorerProps) {
   const { data, error } = useJsonData<CompactnessDataset>(dataUrl, 'Error cargando compacidad.');
 

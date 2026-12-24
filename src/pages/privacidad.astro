@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EditorialDeck from '../components/notebook/EditorialDeck.astro';
 import EditorialCard from '../components/notebook/EditorialCard.astro';
+
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout
@@ -60,9 +62,9 @@ import EditorialCard from '../components/notebook/EditorialCard.astro';
       <section class="priv-block" aria-labelledby="priv-links-heading">
         <h2 id="priv-links-heading">3. Enlaces externos y plataformas de vídeo</h2>
         <p class="prose text-muted">
-          La <a href="/videoteca" class="source-link">Videoteca</a>, la página de{' '}
-          <a href="/fuentes" class="source-link">Fuentes</a> y{' '}
-          <a href="/atribuciones" class="source-link">Atribuciones y licencias</a> enlazan a
+          La <a href={withBase('/videoteca')} class="source-link">Videoteca</a>, la página de{' '}
+          <a href={withBase('/fuentes')} class="source-link">Fuentes</a> y{' '}
+          <a href={withBase('/atribuciones')} class="source-link">Atribuciones y licencias</a> enlazan a
           recursos externos como YouTube, FIFA+, Indian Super League, GitHub (StatsBomb y Metrica
           Sports) y Wikimedia Commons. xTactica no incrusta reproductores de vídeo de terceros en sus
           páginas: la conexión con esos servicios solo ocurre si decides abrir un enlace externo,
@@ -85,7 +87,7 @@ import EditorialCard from '../components/notebook/EditorialCard.astro';
     <aside class="ref-crossbar" aria-label="Páginas relacionadas">
       <p class="text-sm text-muted">
         Consulta también el detalle completo de licencias de datos, retratos y software en{' '}
-        <a href="/atribuciones" class="source-link">Atribuciones y licencias</a>.
+        <a href={withBase('/atribuciones')} class="source-link">Atribuciones y licencias</a>.
       </p>
     </aside>
   </div>

@@ -28,7 +28,9 @@ const {
 } = Astro.props;
 const { prev, next } = getAdjacentSheets(currentSlug);
 const chapter = getChapterByCode(chapterCode);
-const chapterHref = chapter ? getChapterHref(chapter.slug) : '/chapters';
+const chapterHref = chapter ? getChapterHref(chapter.slug) : withBase('/capitulos');
+
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout title={title} description={description} currentSlug={currentSlug}>
@@ -62,7 +64,7 @@ const chapterHref = chapter ? getChapterHref(chapter.slug) : '/chapters';
       <nav class="notebook-pager" aria-label="Navegación entre fichas">
         <div class="notebook-pager__cell">
           {prev && (
-            <a href={`/cuaderno/${prev.slug}`} class="notebook-pager__link">
+            <a href={withBase(`/cuaderno/${prev.slug}`)} class="notebook-pager__link">
               <span class="text-sm text-muted tabular">Anterior · {prev.order}</span>
               <span class="notebook-pager__title">{prev.shortTitle}</span>
             </a>
@@ -70,7 +72,7 @@ const chapterHref = chapter ? getChapterHref(chapter.slug) : '/chapters';
         </div>
         <div class="notebook-pager__cell notebook-pager__cell--next">
           {next && (
-            <a href={`/cuaderno/${next.slug}`} class="notebook-pager__link">
+            <a href={withBase(`/cuaderno/${next.slug}`)} class="notebook-pager__link">
               <span class="text-sm text-muted tabular">Siguiente · {next.order}</span>
               <span class="notebook-pager__title">{next.shortTitle}</span>
             </a>

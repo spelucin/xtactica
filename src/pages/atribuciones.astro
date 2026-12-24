@@ -100,6 +100,8 @@ const softwareAndFonts = [
     url: 'https://fonts.google.com/',
   },
 ];
+
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout
@@ -165,7 +167,7 @@ const softwareAndFonts = [
         Retratos descargados localmente y reescalados en miniaturas WebP sin hotlinking externo.
         Manifiesto completo:{' '}
         <a
-          href="/assets/players-manifest.json"
+          href={withBase('/assets/players-manifest.json')}
           target="_blank"
           rel="noopener noreferrer"
           class="source-link"
@@ -192,11 +194,11 @@ const softwareAndFonts = [
                     <span class="attr-thumb">
                       <picture>
                         <source
-                          srcset={`/assets/players/thumb-xs/${player.role_id}.webp`}
+                          srcset={withBase(`/assets/players/thumb-xs/${player.role_id}.webp`)}
                           type="image/webp"
                         />
                         <img
-                          src={player.localPath}
+                          src={withBase(player.localPath)}
                           alt={`Retrato de ${player.name}`}
                           width="30"
                           height="30"
@@ -241,7 +243,7 @@ const softwareAndFonts = [
         Wikimedia (<code>scripts/fetch-wikimedia-assets.mjs</code>) y se sirven desde{' '}
         <code>public/assets/</code> sin hotlinking externo. Manifiesto público:{' '}
         <a
-          href="/assets/wikimedia-manifest.json"
+          href={withBase('/assets/wikimedia-manifest.json')}
           target="_blank"
           rel="noopener noreferrer"
           class="source-link"

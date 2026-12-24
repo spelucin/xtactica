@@ -38,10 +38,10 @@ const SCOPE_OPTIONS: Array<{ value: ScopeFilter; label: string }> = [
 ];
 
 const FEATURED_QUICK_IDS = [
-  'sheet:01-field-geometry-and-zones/04-18-zonas-y-zona-14',
-  'sheet:01-field-geometry-and-zones/06-maup-y-expected-threat',
-  'sheet:02-formaciones/03-emparejamientos-y-cambios',
-  'sheet:03-roles/03-dosier-global-de-roles',
+  'sheet:geometria-de-campo-y-zonas/18-zonas-y-zona-14',
+  'sheet:geometria-de-campo-y-zonas/maup-y-amenaza-esperada',
+  'sheet:formaciones/emparejamientos-y-cambios',
+  'sheet:roles/dosier-global-de-roles',
   'match:arg-fra-2022',
   'role:w-rw-playmaker',
   'page:glosario',
