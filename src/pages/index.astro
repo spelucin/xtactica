@@ -1,14 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {
-  CURRICULUM,
-  getChapterCounts,
-  getChapterHref,
-  getTotalSheetCounts,
-} from '../data/curriculum';
+import { CURRICULUM, getTotalSheetCounts } from '../data/curriculum';
+import { GLOSSARY_ENTRIES, GLOSSARY_NOTATIONS } from '../data/glossary';
+import { CHAPTER03_POOL_SUMMARY, FEATURED_MATCHES } from '../data/matches';
+import { LOCAL_DATASETS } from '../data/datasets';
+import { ANALYTICS_SOURCES, OPEN_DATA_SOURCES, TACTICAL_SOURCES } from '../data/sources';
 
 const totals = getTotalSheetCounts();
 const firstSheet = CURRICULUM[0]?.sheets[0];
+const totalSources =
+  OPEN_DATA_SOURCES.length + TACTICAL_SOURCES.length + ANALYTICS_SOURCES.length;
+
+const notebookSections = [
+  {
+    title: 'Índice de capítulos',
+    href: '/chapters',
+    meta: `${CURRICULUM.length} capítulos · ${totals.published} fichas`,
+    description:
+      'Recorrido completo del cuaderno desde la geometría de cancha 120×80 y las formaciones hasta los roles tácticos y los cuatro momentos del juego.',
+    cta: 'Abrir índice de capítulos',
+  },
+  {
+    title: 'Glosario',
+    href: '/glosario',
+    meta: `${GLOSSARY_ENTRIES.length} términos · ${GLOSSARY_NOTATIONS.length} símbolos`,
+    description:
+      'Definiciones operativas de métricas, zonas, estructuras y notación común, filtrables por capítulo, categoría o índice alfabético con enlace a su ficha.',
+    cta: 'Consultar glosario',
+  },
+  {
+    title: 'Videoteca de partidos',
+    href: '/videoteca',
+    meta: `${FEATURED_MATCHES.length} partidos · ${CHAPTER03_POOL_SUMMARY.length} ligas y torneos`,
+    description:
+      'Encuentros reales analizados con su match_id verificable en StatsBomb o Metrica, qué patrón táctico observar en vídeo y enlaces a resúmenes oficiales.',
+    cta: 'Explorar videoteca',
+  },
+  {
+    title: 'Metodología y fuentes',
+    href: '/fuentes',
+    meta: `${LOCAL_DATASETS.length} datasets JSON · ${totalSources} referencias`,
+    description:
+      'Coordenadas de referencia del plano único StatsBomb 120×80, archivos JSON locales listos para auditar sin scraping y bibliografía táctica y académica.',
+    cta: 'Revisar metodología y fuentes',
+  },
+];
 ---
 
 <BaseLayout
@@ -20,52 +56,98 @@ const firstSheet = CURRICULUM[0]?.sheets[0];
     <header class="home-hero">
       <h1>Cuaderno táctico de datos de fútbol</h1>
       <p class="home-hero__lead text-muted">
-        Manual de referencia sobre <span class="tabular">StatsBomb 120×80</span> con partidos
-        reales, pizarras interactivas y criterio para interpretar métricas sin sesgos.
+        Manual de consulta sobre <span class="tabular">StatsBomb 120×80</span> para conectar
+        análisis de datos con lectura táctica real de partido.
       </p>
 
       <div class="home-hero__actions">
         <a href="/chapters" class="home-btn home-btn--primary">
-          <span>Explorar capítulos</span>
-          <span aria-hidden="true">→</span>
+          Explorar capítulos
         </a>
         {firstSheet && (
           <a href={`/cuaderno/${firstSheet.slug}`} class="home-btn home-btn--secondary">
-            <span>Empezar en {firstSheet.order}</span>
+            <span>Empezar en <span class="tabular">{firstSheet.order}</span></span>
           </a>
         )}
       </div>
     </header>
 
-    <section class="home-section" aria-labelledby="home-chapters-heading">
-      <div class="home-section__head">
-        <h2 id="home-chapters-heading">Capítulos</h2>
-        <span class="text-sm text-muted tabular">
-          {CURRICULUM.length} capítulos · {totals.published} fichas
-        </span>
+    <section class="home-preface" aria-labelledby="home-preface-heading">
+      <div class="home-preface__aside">
+        <h2 id="home-preface-heading">Prefacio</h2>
+        <p class="home-preface__note text-sm text-muted tabular">
+          Estándar 120×80 · Datos reales
+        </p>
       </div>
 
-      <ol class="home-chapters">
-        {CURRICULUM.map((chapter) => {
-          const counts = getChapterCounts(chapter);
-          return (
-            <li class="home-chapter-item">
-              <a href={getChapterHref(chapter.slug)} class="home-chapter-row">
-                <span class="home-chapter-row__code tabular">{chapter.code}</span>
-                <div class="home-chapter-row__body">
-                  <span class="home-chapter-row__title">{chapter.title}</span>
-                  <span class="home-chapter-row__scope text-sm text-muted">
-                    {chapter.scopeTag}
-                  </span>
-                </div>
-                <span class="home-chapter-row__meta text-sm text-muted tabular">
-                  {counts.published} fichas <span class="home-chapter-row__arrow" aria-hidden="true">→</span>
+      <div class="home-preface__body prose">
+        <p>
+          <strong>xTactica</strong> está escrito para analistas que ya manejan Python, SQL o
+          herramientas de BI, pero necesitan criterio táctico para formular mejores preguntas sobre
+          el juego. No funciona como un blog cronológico ni como un tutorial de código: es un
+          cuaderno permanente organizado por espacio, estructura colectiva, roles y momentos del
+          partido.
+        </p>
+        <p>
+          Cada ficha trabaja con partidos y futbolistas reales sobre coordenadas{' '}
+          <span class="tabular">StatsBomb 120×80</span>, advierte las trampas estadísticas de cada
+          métrica y cierra con su traducción a lenguaje de vestuario. Puedes revisar el mapa
+          completo en el <a href="/chapters">índice de capítulos</a> o saltar a cualquier concepto
+          desde el menú lateral y el buscador (<span class="tabular">⌘K</span>).
+        </p>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="home-sections-heading">
+      <div class="home-section__head">
+        <h2 id="home-sections-heading">Secciones del cuaderno</h2>
+      </div>
+
+      <ul class="home-ledger">
+        {notebookSections.map((section) => (
+          <li class="home-ledger__item">
+            <a href={section.href} class="home-ledger__link">
+              <div class="home-ledger__aside">
+                <h3 class="home-ledger__title">{section.title}</h3>
+                <span class="home-ledger__meta text-sm text-muted tabular">
+                  {section.meta}
                 </span>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
+              </div>
+
+              <div class="home-ledger__body">
+                <p class="home-ledger__desc">{section.description}</p>
+                <span class="home-ledger__cta text-sm">{section.cta}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="home-about" aria-labelledby="home-about-heading">
+      <div class="home-about__aside">
+        <h2 id="home-about-heading">Acerca de</h2>
+        <p class="home-about__note text-sm text-muted">
+          Autoría y edición
+        </p>
+      </div>
+
+      <!-- Bio genérica provisional: sustituir por nombre, perfil personal y enlaces definitivos -->
+      <div class="home-about__body prose">
+        <p>
+          Desarrollado por un analista de datos dedicado al modelado estadístico, la ingeniería de
+          datos y la visualización espacial aplicada al fútbol. El proyecto nació a partir de
+          apuntes propios de estudio para traducir conceptos de cuerpo técnico a métricas y
+          estructuras reproducibles.
+        </p>
+        <p>
+          Se edita de forma independiente y abierta, sin registro, publicidad ni rastreadores, a
+          partir de muestras públicas verificables y software libre. Consulta el detalle de
+          proveedores, licencias gráficas y paquetes en{' '}
+          <a href="/atribuciones">Atribuciones y licencias</a> y el funcionamiento técnico del sitio
+          en <a href="/privacidad">Privacidad</a>.
+        </p>
+      </div>
     </section>
   </div>
 </BaseLayout>
