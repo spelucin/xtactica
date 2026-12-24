@@ -13,6 +13,7 @@ interface Props {
   sheetOrder: string;
   currentSlug: string;
   outline?: OutlineItem[];
+  readingMinutes?: number;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   sheetOrder,
   currentSlug,
   outline = [],
+  readingMinutes,
 } = Astro.props;
 const { prev, next } = getAdjacentSheets(currentSlug);
 const chapter = getChapterByCode(chapterCode);
@@ -40,6 +42,11 @@ const chapterHref = chapter ? getChapterHref(chapter.slug) : '/chapters';
 
     <header class="notebook-header">
       <h1>{title}</h1>
+      {readingMinutes && (
+        <p class="notebook-reading-time text-sm text-muted tabular">
+          {readingMinutes} min de lectura
+        </p>
+      )}
       {description && <p class="notebook-lead text-muted">{description}</p>}
     </header>
 

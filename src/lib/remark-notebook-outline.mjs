@@ -82,6 +82,45 @@ const inlineText = (node, entities) => {
   return (node.children ?? []).map((child) => inlineText(child, entities)).join('');
 };
 
+const SKIP_PROSE_TYPES = new Set([
+  'mdxjsEsm',
+  'code',
+  'html',
+  'yaml',
+  'definition',
+  'footnoteDefinition',
+]);
+
+const collectProseText = (node, entities, parts = []) => {
+  if (!node || SKIP_PROSE_TYPES.has(node.type)) return parts;
+  switch (node.type) {
+    case 'text':
+    case 'inlineCode':
+      parts.push(node.value ?? '');
+      return parts;
+    case 'mdxTextExpression': {
+      const m = /^\s*(['"`])(.*)\1\s*$/s.exec(node.value ?? '');
+      if (m) parts.push(m[2]);
+      return parts;
+    }
+    case 'mdxJsxTextElement':
+    case 'mdxJsxFlowElement':
+      if (node.name === 'EntityMark') {
+        const label = getAttr(node, 'label');
+        const id = getAttr(node, 'id');
+        parts.push(label || (id && entities?.[id]?.name) || '');
+        return parts;
+      }
+      break;
+    default:
+      break;
+  }
+  for (const child of node.children ?? []) collectProseText(child, entities, parts);
+  return parts;
+};
+
+const countWords = (text) => (text.match(/[^\W_]+(?:['’-][^\W_]+)*/gu) ?? []).length;
+
 const findFirst = (node, predicate) => {
   for (const child of node.children ?? []) {
     if (predicate(child)) return child;
@@ -187,8 +226,11 @@ export function remarkNotebookOutline(options = {}) {
       }
     }
 
+    const words = countWords(collectProseText(tree, entities).join(' '));
+
     file.data.astro ??= {};
     file.data.astro.frontmatter ??= {};
     file.data.astro.frontmatter.outline = outline;
+    file.data.astro.frontmatter.readingMinutes = Math.max(1, Math.round(words / 200));
   };
 }

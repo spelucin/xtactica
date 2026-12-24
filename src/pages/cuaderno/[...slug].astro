@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, remarkPluginFrontmatter } = await render(entry);
+const readingMinutes = (remarkPluginFrontmatter.readingMinutes as number | undefined) ?? 1;
 const outline: OutlineItem[] = [
   ...((remarkPluginFrontmatter.outline as OutlineItem[] | undefined) ?? []),
   { kind: 'section', id: 'fuentes', label: 'Fuentes y referencias', crumb: 'Fuentes' },
@@ -28,6 +29,7 @@ const outline: OutlineItem[] = [
   sheetOrder={entry.data.sheetOrder}
   currentSlug={entry.id}
   outline={outline}
+  readingMinutes={readingMinutes}
 >
   <div class="notebook-prose">
     <Content />
