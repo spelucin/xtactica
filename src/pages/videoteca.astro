@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EntityMark from '../components/ui/EntityMark.astro';
 import { VideotecaExplorer } from '../components/interactive/VideotecaExplorer';
 import { CHAPTER03_POOL_SUMMARY, FEATURED_MATCHES } from '../data/matches';
 ---
@@ -8,74 +7,41 @@ import { CHAPTER03_POOL_SUMMARY, FEATURED_MATCHES } from '../data/matches';
 <BaseLayout
   title="Videoteca de partidos"
   description="Índice de partidos reales citados en xTactica con su match_id verificable, qué patrón táctico observar y enlaces directos a resúmenes oficiales y fichas."
+  contextLabel={`${FEATURED_MATCHES.length} partidos verificados`}
 >
-  <div class="ref-page">
-    <header class="ref-header">
+  <div class="ref-page vid-page">
+    <header class="vid-page__header">
       <h1>Videoteca de partidos</h1>
-      <p class="text-muted ref-lead">
-        Partidos reales analizados en el cuaderno con su identificador exacto en StatsBomb o
-        Metrica, el comportamiento táctico clave a observar y el enlace al resumen oficial y a la
-        ficha interactiva.
-      </p>
-      <p class="text-sm text-muted">
-        Nota: los enlaces externos apuntan a canales oficiales de ligas y federaciones; algunos
-        vídeos pueden tener restricciones geográficas según el país del lector.
+      <p class="vid-page__lead text-muted">
+        <span class="tabular">{FEATURED_MATCHES.length}</span> encuentros reales analizados en el
+        cuaderno con su identificador verificable en StatsBomb o Metrica, la pauta táctica que
+        ilustran y acceso al resumen oficial, la ficha y el archivo JSON.
       </p>
     </header>
 
     <VideotecaExplorer client:load matches={FEATURED_MATCHES} />
 
-    <section class="ref-section" aria-labelledby="pool-cap3-heading">
-      <div class="ref-section__head">
-        <h2 id="pool-cap3-heading">Pool del Capítulo 03 · 8 competiciones (424 partidos)</h2>
-        <span class="xt-toolbar__meta tabular">21 perfiles · 987 pares ≥ 270&apos;</span>
-      </div>
-      <p class="prose text-muted">
-        El dosier de roles y los percentiles del Capítulo 03 agregan 424 partidos reales masculinos
-        de ocho competiciones en lugar de un único encuentro. Puedes auditar el conjunto completo en
-        el{' '}
+    <aside class="vid-footnotes" aria-label="Notas metodológicas de la videoteca">
+      <p>
+        <strong>Sobre el Capítulo 03:</strong> el análisis de posiciones y roles tácticos agrega un
+        corpus multicompetición de <span class="tabular">424</span> partidos reales en{' '}
+        <span class="tabular">{CHAPTER03_POOL_SUMMARY.length}</span> ligas y torneos (
+        <span class="tabular">21</span> perfiles y <span class="tabular">987</span> pares{' '}
+        <span class="tabular">≥ 270&apos;</span>) en lugar de encuentros aislados. Puedes explorar
+        esos perfiles en el{' '}
         <a href="/cuaderno/03-roles/03-dosier-global-de-roles" class="source-link">
           Dosier global de roles (3.3)
         </a>{' '}
-        o en{' '}
-        <a
-          href="/data/cap3-roles/roles_dossier.json"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="source-link"
-        >
-          roles_dossier.json
-        </a>.
+        o auditar los conjuntos de datos en{' '}
+        <a href="/fuentes#datasets" class="source-link">
+          Metodología y fuentes
+        </a>
+        .
       </p>
-
-      <div class="xt-table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Competición</th>
-              <th>Perfiles destacados en el dosier</th>
-              <th style="text-align: right;">Perfiles</th>
-            </tr>
-          </thead>
-          <tbody>
-            {CHAPTER03_POOL_SUMMARY.map((row) => (
-              <tr>
-                <td>
-                  <div class="vid-match-title">
-                    {row.entities.slice(0, 3).map((entityId) => (
-                      <EntityMark id={entityId} showLabel={false} />
-                    ))}
-                    <strong>{row.competition}</strong>
-                  </div>
-                  <div class="text-sm text-muted tabular">{row.season}</div>
-                </td>
-                <td>{row.players}</td>
-                <td class="tabular" style="text-align: right;">{row.profilesCount}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <p>
+        Los enlaces externos dirigen a canales oficiales de ligas y federaciones (YouTube, FIFA+ e
+        ISL); la disponibilidad de algunos vídeos puede variar según el país.
+      </p>
+    </aside>
   </div>
 </BaseLayout>
