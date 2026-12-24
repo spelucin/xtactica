@@ -1,12 +1,13 @@
 ---
 interface Props {
   label?: string;
+  id?: string;
 }
 
-const { label = 'La pregunta del analista' } = Astro.props;
+const { label = 'La pregunta del analista', id = 'pregunta' } = Astro.props;
 ---
 
-<section class="nb-block nb-question">
+<section class="nb-block nb-question" id={id}>
   <div class="nb-block__label">{label}</div>
   <div class="nb-question__body">
     <slot />

@@ -1,12 +1,13 @@
 ---
 interface Props {
   title?: string;
+  id?: string;
 }
 
-const { title = 'Lectura de vestuario' } = Astro.props;
+const { title = 'Lectura de vestuario', id = 'lectura-de-vestuario' } = Astro.props;
 ---
 
-<section class="nb-block nb-takeaway">
+<section class="nb-block nb-takeaway" id={id}>
   <div class="nb-takeaway__head">
     <span class="nb-takeaway__marker" aria-hidden="true"></span>
     <span class="nb-takeaway__title">{title}</span>

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import NotebookLayout from '../../layouts/NotebookLayout.astro';
 import SourcesFooter from '../../components/notebook/SourcesFooter.astro';
+import type { OutlineItem } from '../../components/notebook/outline';
 
 export async function getStaticPaths() {
   const entries = await getCollection('cuaderno');
@@ -12,7 +13,11 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, remarkPluginFrontmatter } = await render(entry);
+const outline: OutlineItem[] = [
+  ...((remarkPluginFrontmatter.outline as OutlineItem[] | undefined) ?? []),
+  { kind: 'section', id: 'fuentes', label: 'Fuentes y referencias', crumb: 'Fuentes' },
+];
 ---
 
 <NotebookLayout
@@ -22,6 +27,7 @@ const { Content } = await render(entry);
   chapterTitle={entry.data.chapterTitle}
   sheetOrder={entry.data.sheetOrder}
   currentSlug={entry.id}
+  outline={outline}
 >
   <div class="notebook-prose">
     <Content />

@@ -8,14 +8,15 @@ export interface SourceReference {
 
 interface Props {
   sources: SourceReference[];
+  id?: string;
 }
 
-const { sources } = Astro.props;
+const { sources, id = 'fuentes' } = Astro.props;
 const dataSources = sources.filter((s) => s.type === 'data');
 const theorySources = sources.filter((s) => s.type === 'theory');
 ---
 
-<footer class="nb-sources">
+<footer class="nb-sources" id={id}>
   <h2 class="nb-sources__heading">Fuentes y referencias</h2>
 
   <div class="nb-sources__grid">

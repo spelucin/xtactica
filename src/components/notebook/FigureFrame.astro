@@ -3,12 +3,15 @@ interface Props {
   figureNumber: string;
   caption: string;
   source?: string;
+  id?: string;
+  /** Etiqueta para la tabla de contenidos; solo la lee remark-notebook-outline. */
+  tocLabel?: string;
 }
 
-const { figureNumber, caption, source } = Astro.props;
+const { figureNumber, caption, source, id } = Astro.props;
 ---
 
-<figure class="nb-figure">
+<figure class="nb-figure" id={id}>
   <div class="nb-figure__content">
     <slot />
   </div>

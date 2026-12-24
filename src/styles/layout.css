@@ -945,28 +945,66 @@
     max-width: var(--prose-max);
   }
 
-  .notebook-meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    margin-bottom: var(--space-4);
+  /* Breadcrumbs fijos + índice «En esta ficha» (columna lateral en pantallas anchas) */
+  :root {
+    --crumbs-height: 2.75rem;
+    --toc-width: 15rem;
+    --toc-gap: 2.5rem;
+    --anchor-offset: calc(var(--header-height) + var(--crumbs-height) + 1.5rem);
   }
 
-  .notebook-crumbs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
+  .notebook-article.notebook-article--with-toc {
+    padding-top: 0;
   }
 
-  .notebook-crumb {
-    color: var(--text-muted);
-    transition: color var(--dur-fast) var(--ease-snap);
+  .notebook-article--with-toc > .nb-toc--rail {
+    display: none;
   }
 
-  .notebook-crumb:hover {
-    color: var(--accent-green);
+  @media (min-width: 1440px) {
+    .notebook-article--with-toc {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--toc-width);
+      column-gap: var(--toc-gap);
+      align-items: start;
+    }
+
+    .notebook-article--with-toc > .nb-crumbs {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    .notebook-article--with-toc > .notebook-header {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .notebook-article--with-toc > .notebook-body {
+      grid-column: 1;
+      grid-row: 3;
+    }
+
+    .notebook-article--with-toc > .nb-toc--rail {
+      display: block;
+      grid-column: 2;
+      grid-row: 2 / span 2;
+      align-self: start;
+      position: sticky;
+      top: var(--anchor-offset);
+      max-height: calc(100vh - var(--anchor-offset) - 1.5rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+
+    .notebook-article--with-toc > .nb-toc--inline {
+      display: none;
+    }
+
+    .notebook-article--with-toc > .notebook-pager {
+      grid-column: 1 / -1;
+      grid-row: 4;
+    }
   }
 
   .notebook-lead {
@@ -1021,6 +1059,10 @@
   @media (max-width: 900px) {
     .notebook-article {
       padding: 2.25rem var(--stage-gutter) 4rem;
+    }
+
+    .notebook-article.notebook-article--with-toc {
+      padding-top: 0;
     }
   }
 

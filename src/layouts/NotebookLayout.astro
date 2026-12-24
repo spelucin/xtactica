@@ -1,5 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import NotebookBreadcrumbs from '../components/notebook/NotebookBreadcrumbs.astro';
+import NotebookToc from '../components/notebook/NotebookToc.astro';
+import type { OutlineItem } from '../components/notebook/outline';
 import { getAdjacentSheets, getChapterByCode, getChapterHref } from '../data/curriculum';
 
 interface Props {
@@ -9,39 +12,44 @@ interface Props {
   chapterTitle: string;
   sheetOrder: string;
   currentSlug: string;
+  outline?: OutlineItem[];
 }
 
-const { title, description, chapterCode, chapterTitle, sheetOrder, currentSlug } = Astro.props;
+const {
+  title,
+  description,
+  chapterCode,
+  chapterTitle,
+  sheetOrder,
+  currentSlug,
+  outline = [],
+} = Astro.props;
 const { prev, next } = getAdjacentSheets(currentSlug);
 const chapter = getChapterByCode(chapterCode);
 const chapterHref = chapter ? getChapterHref(chapter.slug) : '/chapters';
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
-  currentSlug={currentSlug}
-  contextLabel={`Capítulo ${chapterCode} · Ficha ${sheetOrder}`}
->
-  <article class="notebook-article">
+<BaseLayout title={title} description={description} currentSlug={currentSlug}>
+  <article class="notebook-article notebook-article--with-toc">
+    <NotebookBreadcrumbs
+      chapterCode={chapterCode}
+      chapterTitle={chapterTitle}
+      chapterHref={chapterHref}
+      sheetOrder={sheetOrder}
+    />
+
     <header class="notebook-header">
-      <div class="notebook-meta text-sm text-muted tabular">
-        <nav class="notebook-crumbs" aria-label="Ruta del cuaderno">
-          <a href="/chapters" class="notebook-crumb">Capítulos</a>
-          <span aria-hidden="true">/</span>
-          <a href={chapterHref} class="notebook-crumb">
-            Capítulo {chapterCode} · {chapterTitle}
-          </a>
-        </nav>
-        <span>Ficha {sheetOrder}</span>
-      </div>
       <h1>{title}</h1>
       {description && <p class="notebook-lead text-muted">{description}</p>}
     </header>
 
+    <NotebookToc items={outline} variant="inline" />
+
     <div class="notebook-body">
       <slot />
     </div>
+
+    <NotebookToc items={outline} variant="rail" />
 
     {(prev || next) && (
       <nav class="notebook-pager" aria-label="Navegación entre fichas">
