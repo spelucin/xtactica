@@ -15,14 +15,13 @@ const totals = getTotalSheetCounts();
   description="Índice estructurado de los 4 capítulos y 22 fichas del cuaderno táctico xTactica sobre StatsBomb 120×80."
   contextLabel={`${CURRICULUM.length} capítulos · ${totals.published} fichas`}
 >
-  <div class="ref-page">
-    <header class="ref-header">
-      <h1>Capítulos del cuaderno</h1>
-      <p class="ref-lead text-muted">
-        Recorrido progresivo en <span class="tabular">{CURRICULUM.length}</span> capítulos y{' '}
-        <span class="tabular">{totals.published}</span> fichas sobre{' '}
-        <span class="tabular">StatsBomb 120×80</span>: espacio, estructura colectiva, roles y los
-        cuatro momentos del juego.
+  <div class="ref-page chap-index">
+    <header class="chap-index__header">
+      <h1>Capítulos</h1>
+      <p class="chap-index__lead text-muted">
+        <span class="tabular">{CURRICULUM.length}</span> capítulos y{' '}
+        <span class="tabular">{totals.published}</span> fichas ordenadas sobre el plano único{' '}
+        <span class="tabular">StatsBomb 120×80</span>.
       </p>
     </header>
 
@@ -31,27 +30,32 @@ const totals = getTotalSheetCounts();
         const counts = getChapterCounts(chapter);
         return (
           <section class="chap-dir__block" aria-labelledby={`chapter-dir-${chapter.code}`}>
-            <div class="chap-dir__aside">
-              <span class="chap-dir__code tabular">
+            <a href={getChapterHref(chapter.slug)} class="chap-dir__aside">
+              <h2 id={`chapter-dir-${chapter.code}`} class="chap-dir__title">
+                {chapter.title}
+              </h2>
+              <span class="chap-dir__meta text-sm text-muted tabular">
                 Capítulo {chapter.code} · {counts.published} fichas
               </span>
-              <h2 id={`chapter-dir-${chapter.code}`} class="chap-dir__title">
-                <a href={getChapterHref(chapter.slug)}>{chapter.title}</a>
-              </h2>
-              <p class="chap-dir__scope text-sm text-muted">{chapter.scopeTag}</p>
-              <a href={getChapterHref(chapter.slug)} class="chap-dir__cta text-sm">
-                Abrir capítulo {chapter.code} <span aria-hidden="true">→</span>
-              </a>
-            </div>
+              <span class="chap-dir__cta text-sm tabular">
+                Ver capítulo {chapter.code}
+              </span>
+            </a>
 
             <ol class="chap-dir__sheets">
               {chapter.sheets.map((sheet) => (
                 <li class="chap-dir__sheet-item">
-                  <a href={`/cuaderno/${sheet.slug}`} class="chap-dir__sheet-link">
-                    <span class="chap-dir__sheet-order tabular">{sheet.order}</span>
-                    <span class="chap-dir__sheet-title">{sheet.title}</span>
-                    <span class="chap-dir__sheet-arrow" aria-hidden="true">→</span>
-                  </a>
+                  {sheet.status === 'published' ? (
+                    <a href={`/cuaderno/${sheet.slug}`} class="chap-dir__sheet-link">
+                      <span class="chap-dir__sheet-order tabular">{sheet.order}</span>
+                      <span class="chap-dir__sheet-title">{sheet.title}</span>
+                    </a>
+                  ) : (
+                    <span class="chap-dir__sheet-link chap-dir__sheet-link--upcoming" aria-disabled="true">
+                      <span class="chap-dir__sheet-order tabular">{sheet.order}</span>
+                      <span class="chap-dir__sheet-title">{sheet.title}</span>
+                    </span>
+                  )}
                 </li>
               ))}
             </ol>
