@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import preact from '@astrojs/preact';
+import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { remarkNotebookOutline } from './src/lib/remark-notebook-outline.mjs';
@@ -18,6 +19,7 @@ export default defineConfig({
       rehypePlugins: [rehypeKatex],
     }),
     preact(),
+    sitemap(),
   ],
   vite: {
     resolve: {
