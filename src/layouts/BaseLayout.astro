@@ -16,7 +16,10 @@ import { GlobalSearch } from '../components/interactive/GlobalSearch';
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
   currentSlug?: string;
   currentChapterSlug?: string;
   showSidebar?: boolean;
@@ -25,14 +28,23 @@ interface Props {
 
 const {
   title,
-  description = 'Expected Tactics: cuaderno táctico de datos de fútbol.',
+  seoTitle,
+  description = 'Expected Tactics: cuaderno táctico de datos de fútbol sobre StatsBomb 120×80.',
+  ogImage,
+  ogType = 'website',
   currentSlug = '',
   currentChapterSlug = '',
   showSidebar = true,
   contextLabel = '',
 } = Astro.props;
 
-const fullTitle = title === 'xTactica' ? 'xTactica — Expected Tactics' : `${title} · xTactica`;
+const resolvedTitle = seoTitle ?? title;
+const fullTitle =
+  title === 'xTactica' && !seoTitle
+    ? 'xTactica: cuaderno táctico de datos de fútbol'
+    : `${resolvedTitle} · xTactica`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = new URL(ogImage ?? withBase('/og/default.png'), Astro.site).href;
 const currentPath = stripBase(Astro.url.pathname);
 const footerLinks = [
   {
@@ -55,7 +67,26 @@ import { stripBase, withBase } from '../lib/paths';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="xTactica" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={resolvedTitle} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -63,7 +94,6 @@ import { stripBase, withBase } from '../lib/paths';
       href="https://fonts.googleapis.com/css2?family=Anybody:wght@600;700;800&family=Golos+Text:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>{fullTitle}</title>
   </head>
   <body>
     <div class="reading-progress" aria-hidden="true">

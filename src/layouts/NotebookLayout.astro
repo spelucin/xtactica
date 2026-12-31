@@ -7,7 +7,9 @@ import { getAdjacentSheets, getChapterByCode, getChapterHref } from '../data/cur
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description?: string;
+  seoDescription?: string;
   chapterCode: string;
   chapterTitle: string;
   sheetOrder: string;
@@ -18,7 +20,9 @@ interface Props {
 
 const {
   title,
+  seoTitle,
   description,
+  seoDescription,
   chapterCode,
   chapterTitle,
   sheetOrder,
@@ -33,7 +37,14 @@ const chapterHref = chapter ? getChapterHref(chapter.slug) : withBase('/capitulo
 import { withBase } from '../lib/paths';
 ---
 
-<BaseLayout title={title} description={description} currentSlug={currentSlug}>
+<BaseLayout
+  title={title}
+  seoTitle={seoTitle}
+  description={seoDescription ?? description}
+  ogType="article"
+  ogImage={withBase(`/og/cuaderno/${currentSlug}.png`)}
+  currentSlug={currentSlug}
+>
   <article class="notebook-article notebook-article--with-toc">
     <NotebookBreadcrumbs
       chapterCode={chapterCode}

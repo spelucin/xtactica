@@ -10,6 +10,8 @@ const cuaderno = defineCollection({
     sheetOrder: z.string(),
     title: z.string(),
     summary: z.string(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
     metrics: z.array(z.string()).default([]),
     sources: z
       .array(

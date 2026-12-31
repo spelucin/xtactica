@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { GlossaryExplorer } from '../components/interactive/GlossaryExplorer';
 import { GLOSSARY_ENTRIES, GLOSSARY_NOTATIONS } from '../data/glossary';
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout
   title="Glosario"
-  description="Léxico técnico de las métricas, zonas y conceptos estructurales de xTactica con acceso directo a cada ficha del cuaderno."
+  seoTitle="Glosario de métricas y táctica de fútbol"
+  description="Definiciones operativas de xT, xG, PPDA, Field Tilt, Half-Spaces, roles y estructuras tácticas con acceso directo a cada ficha."
+  ogImage={withBase('/og/glosario.png')}
 >
   <div class="ref-page">
     <header class="ref-header">
